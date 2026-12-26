@@ -26,12 +26,12 @@ Ingest Markdown/YAML/JSON from the repository; validate schemas, source provenan
 ### AI service
 Provider abstraction; retrieval filtered by workspace, permissions, locale and knowledge release. AI receives structured chart facts and evaluator evidence, not raw birth data by default. Validate returned citations against retrieved IDs. Record model, prompt version, token usage and cost. Never cache personalized results across tenants.
 
-### SaaS
-Workspace-scoped subscriptions, plans, entitlements, usage ledger, invoices and webhooks. Backend enforces all entitlements. Usage ledger is append-only and idempotent.
+### Consumer SaaS
+Account-scoped subscriptions, plans, entitlements, usage ledger, invoices and webhooks. Backend enforces all entitlements. Usage ledger is append-only and idempotent. The initial release is personal-account B2C; professional multi-tenant workspaces, team roles and astrologer CRM are deferred.
 
 ## Main data flow
-1. User submits profile and calculation settings.
-2. API checks ownership, consent, permissions and entitlements.
+1. Consumer submits profile and calculation settings.
+2. API checks account ownership, consent, permissions and entitlements.
 3. Persist immutable input snapshot and normalize time/location.
 4. Calculation engine computes and stores result with provenance.
 5. User requests one system/domain.
@@ -61,11 +61,11 @@ Capture question, category, confirmed timestamp/timezone and location. Generate 
 Web deployment; API container; worker container; managed PostgreSQL with encrypted backups/PITR; object storage for reports; managed secrets; centralized logs/metrics/traces. Mobile apps call the same versioned API and never access the database directly.
 
 ## Security
-Tenant ID derived from authenticated membership. PostgreSQL RLS as defense in depth. Composite tenant foreign keys. Signed expiring object URLs. Rate limits by user/workspace/provider cost. Audit sensitive actions. PII redaction in logs. Verify webhook signatures and idempotency. Test restore procedures.
+Account ownership derived from authenticated identity. PostgreSQL RLS as defense in depth where applicable. Composite ownership constraints. Signed expiring object URLs. Rate limits by user/account/provider cost. Audit sensitive actions. PII redaction in logs. Verify webhook signatures and idempotency. Test restore procedures. Design the data model so professional workspaces can be added later without weakening personal-data isolation.
 
 ## Architecture decisions
 - Modular monolith first for delivery speed and simpler transactions.
 - Three independent interpretation engines to preserve tradition-specific rules.
 - Immutable knowledge releases for historical reproducibility.
 - LLM is an explanation layer, not a calculation engine.
-- Multi-tenancy from day one for professional client isolation.
+- Account-level privacy and ownership from day one; defer professional multi-tenancy until the B2C product has validated demand.
