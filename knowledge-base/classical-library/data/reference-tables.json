@@ -1,0 +1,1171 @@
+{
+ "_sources": {
+  "signs": "Brihat Jataka I.4, I.6, I.11; triplicity elements are standard modern usage",
+  "planets": "Brihat Jataka I.13-14 (verse text). The same signs of exaltation appear in Tetrabiblos I.22. The table in the notes to I.13 prints 8 for the Moon and 29 for Mars in the OCR; the verse gives 3 and 28.",
+  "nakshatras": "equal 13°20' divisions; Vimshottari lords from https://en.wikipedia.org/wiki/Dasha_(astrology)",
+  "ashtakavarga": "Brihat Jataka IX.1-7: benefic houses counted from each reference point",
+  "egyptian_terms": "Tetrabiblos I.23"
+ },
+ "signs": [
+  {
+   "sign": "Aries",
+   "sanskrit": "Mesha",
+   "lord": "Mars",
+   "modality": "movable",
+   "gender": "masculine",
+   "triplicity": "fire"
+  },
+  {
+   "sign": "Taurus",
+   "sanskrit": "Vrishabha",
+   "lord": "Venus",
+   "modality": "fixed",
+   "gender": "feminine",
+   "triplicity": "earth"
+  },
+  {
+   "sign": "Gemini",
+   "sanskrit": "Mithuna",
+   "lord": "Mercury",
+   "modality": "dual",
+   "gender": "masculine",
+   "triplicity": "air"
+  },
+  {
+   "sign": "Cancer",
+   "sanskrit": "Kataka",
+   "lord": "Moon",
+   "modality": "movable",
+   "gender": "feminine",
+   "triplicity": "water"
+  },
+  {
+   "sign": "Leo",
+   "sanskrit": "Simha",
+   "lord": "Sun",
+   "modality": "fixed",
+   "gender": "masculine",
+   "triplicity": "fire"
+  },
+  {
+   "sign": "Virgo",
+   "sanskrit": "Kanya",
+   "lord": "Mercury",
+   "modality": "dual",
+   "gender": "feminine",
+   "triplicity": "earth"
+  },
+  {
+   "sign": "Libra",
+   "sanskrit": "Tula",
+   "lord": "Venus",
+   "modality": "movable",
+   "gender": "masculine",
+   "triplicity": "air"
+  },
+  {
+   "sign": "Scorpio",
+   "sanskrit": "Vrischika",
+   "lord": "Mars",
+   "modality": "fixed",
+   "gender": "feminine",
+   "triplicity": "water"
+  },
+  {
+   "sign": "Sagittarius",
+   "sanskrit": "Dhanus",
+   "lord": "Jupiter",
+   "modality": "dual",
+   "gender": "masculine",
+   "triplicity": "fire"
+  },
+  {
+   "sign": "Capricorn",
+   "sanskrit": "Makara",
+   "lord": "Saturn",
+   "modality": "movable",
+   "gender": "feminine",
+   "triplicity": "earth"
+  },
+  {
+   "sign": "Aquarius",
+   "sanskrit": "Kumbha",
+   "lord": "Saturn",
+   "modality": "fixed",
+   "gender": "masculine",
+   "triplicity": "air"
+  },
+  {
+   "sign": "Pisces",
+   "sanskrit": "Meena",
+   "lord": "Jupiter",
+   "modality": "dual",
+   "gender": "feminine",
+   "triplicity": "water"
+  }
+ ],
+ "planets": [
+  {
+   "planet": "Sun",
+   "rules": [
+    "Leo"
+   ],
+   "exaltation": "Aries",
+   "deep_exaltation_degree": 10,
+   "fall": "Libra",
+   "moolatrikona": "Leo"
+  },
+  {
+   "planet": "Moon",
+   "rules": [
+    "Cancer"
+   ],
+   "exaltation": "Taurus",
+   "deep_exaltation_degree": 3,
+   "fall": "Scorpio",
+   "moolatrikona": "Taurus"
+  },
+  {
+   "planet": "Mars",
+   "rules": [
+    "Aries",
+    "Scorpio"
+   ],
+   "exaltation": "Capricorn",
+   "deep_exaltation_degree": 28,
+   "fall": "Cancer",
+   "moolatrikona": "Aries"
+  },
+  {
+   "planet": "Mercury",
+   "rules": [
+    "Gemini",
+    "Virgo"
+   ],
+   "exaltation": "Virgo",
+   "deep_exaltation_degree": 15,
+   "fall": "Pisces",
+   "moolatrikona": "Virgo"
+  },
+  {
+   "planet": "Jupiter",
+   "rules": [
+    "Sagittarius",
+    "Pisces"
+   ],
+   "exaltation": "Cancer",
+   "deep_exaltation_degree": 5,
+   "fall": "Capricorn",
+   "moolatrikona": "Sagittarius"
+  },
+  {
+   "planet": "Venus",
+   "rules": [
+    "Taurus",
+    "Libra"
+   ],
+   "exaltation": "Pisces",
+   "deep_exaltation_degree": 27,
+   "fall": "Virgo",
+   "moolatrikona": "Libra"
+  },
+  {
+   "planet": "Saturn",
+   "rules": [
+    "Capricorn",
+    "Aquarius"
+   ],
+   "exaltation": "Libra",
+   "deep_exaltation_degree": 20,
+   "fall": "Aries",
+   "moolatrikona": "Aquarius"
+  }
+ ],
+ "nakshatras": [
+  {
+   "number": 1,
+   "nakshatra": "Ashwini",
+   "start": "Aries 0°00'",
+   "start_degrees": 0.0,
+   "vimshottari_lord": "Ketu",
+   "years": 7
+  },
+  {
+   "number": 2,
+   "nakshatra": "Bharani",
+   "start": "Aries 13°20'",
+   "start_degrees": 13.3333,
+   "vimshottari_lord": "Venus",
+   "years": 20
+  },
+  {
+   "number": 3,
+   "nakshatra": "Krittika",
+   "start": "Aries 26°40'",
+   "start_degrees": 26.6667,
+   "vimshottari_lord": "Sun",
+   "years": 6
+  },
+  {
+   "number": 4,
+   "nakshatra": "Rohini",
+   "start": "Taurus 10°00'",
+   "start_degrees": 40.0,
+   "vimshottari_lord": "Moon",
+   "years": 10
+  },
+  {
+   "number": 5,
+   "nakshatra": "Mrigashira",
+   "start": "Taurus 23°20'",
+   "start_degrees": 53.3333,
+   "vimshottari_lord": "Mars",
+   "years": 7
+  },
+  {
+   "number": 6,
+   "nakshatra": "Ardra",
+   "start": "Gemini 6°40'",
+   "start_degrees": 66.6667,
+   "vimshottari_lord": "Rahu",
+   "years": 18
+  },
+  {
+   "number": 7,
+   "nakshatra": "Punarvasu",
+   "start": "Gemini 20°00'",
+   "start_degrees": 80.0,
+   "vimshottari_lord": "Jupiter",
+   "years": 16
+  },
+  {
+   "number": 8,
+   "nakshatra": "Pushya",
+   "start": "Cancer 3°20'",
+   "start_degrees": 93.3333,
+   "vimshottari_lord": "Saturn",
+   "years": 19
+  },
+  {
+   "number": 9,
+   "nakshatra": "Ashlesha",
+   "start": "Cancer 16°40'",
+   "start_degrees": 106.6667,
+   "vimshottari_lord": "Mercury",
+   "years": 17
+  },
+  {
+   "number": 10,
+   "nakshatra": "Magha",
+   "start": "Leo 0°00'",
+   "start_degrees": 120.0,
+   "vimshottari_lord": "Ketu",
+   "years": 7
+  },
+  {
+   "number": 11,
+   "nakshatra": "Purva-Phalguni",
+   "start": "Leo 13°20'",
+   "start_degrees": 133.3333,
+   "vimshottari_lord": "Venus",
+   "years": 20
+  },
+  {
+   "number": 12,
+   "nakshatra": "Uttara-Phalguni",
+   "start": "Leo 26°40'",
+   "start_degrees": 146.6667,
+   "vimshottari_lord": "Sun",
+   "years": 6
+  },
+  {
+   "number": 13,
+   "nakshatra": "Hasta",
+   "start": "Virgo 10°00'",
+   "start_degrees": 160.0,
+   "vimshottari_lord": "Moon",
+   "years": 10
+  },
+  {
+   "number": 14,
+   "nakshatra": "Chitra",
+   "start": "Virgo 23°20'",
+   "start_degrees": 173.3333,
+   "vimshottari_lord": "Mars",
+   "years": 7
+  },
+  {
+   "number": 15,
+   "nakshatra": "Swati",
+   "start": "Libra 6°40'",
+   "start_degrees": 186.6667,
+   "vimshottari_lord": "Rahu",
+   "years": 18
+  },
+  {
+   "number": 16,
+   "nakshatra": "Vishakha",
+   "start": "Libra 20°00'",
+   "start_degrees": 200.0,
+   "vimshottari_lord": "Jupiter",
+   "years": 16
+  },
+  {
+   "number": 17,
+   "nakshatra": "Anuradha",
+   "start": "Scorpio 3°20'",
+   "start_degrees": 213.3333,
+   "vimshottari_lord": "Saturn",
+   "years": 19
+  },
+  {
+   "number": 18,
+   "nakshatra": "Jyeshtha",
+   "start": "Scorpio 16°40'",
+   "start_degrees": 226.6667,
+   "vimshottari_lord": "Mercury",
+   "years": 17
+  },
+  {
+   "number": 19,
+   "nakshatra": "Mula",
+   "start": "Sagittarius 0°00'",
+   "start_degrees": 240.0,
+   "vimshottari_lord": "Ketu",
+   "years": 7
+  },
+  {
+   "number": 20,
+   "nakshatra": "Purva-Ashadha",
+   "start": "Sagittarius 13°20'",
+   "start_degrees": 253.3333,
+   "vimshottari_lord": "Venus",
+   "years": 20
+  },
+  {
+   "number": 21,
+   "nakshatra": "Uttara-Ashadha",
+   "start": "Sagittarius 26°40'",
+   "start_degrees": 266.6667,
+   "vimshottari_lord": "Sun",
+   "years": 6
+  },
+  {
+   "number": 22,
+   "nakshatra": "Shravana",
+   "start": "Capricorn 10°00'",
+   "start_degrees": 280.0,
+   "vimshottari_lord": "Moon",
+   "years": 10
+  },
+  {
+   "number": 23,
+   "nakshatra": "Dhanishtha",
+   "start": "Capricorn 23°20'",
+   "start_degrees": 293.3333,
+   "vimshottari_lord": "Mars",
+   "years": 7
+  },
+  {
+   "number": 24,
+   "nakshatra": "Shatabhisha",
+   "start": "Aquarius 6°40'",
+   "start_degrees": 306.6667,
+   "vimshottari_lord": "Rahu",
+   "years": 18
+  },
+  {
+   "number": 25,
+   "nakshatra": "Purva-Bhadrapada",
+   "start": "Aquarius 20°00'",
+   "start_degrees": 320.0,
+   "vimshottari_lord": "Jupiter",
+   "years": 16
+  },
+  {
+   "number": 26,
+   "nakshatra": "Uttara-Bhadrapada",
+   "start": "Pisces 3°20'",
+   "start_degrees": 333.3333,
+   "vimshottari_lord": "Saturn",
+   "years": 19
+  },
+  {
+   "number": 27,
+   "nakshatra": "Revati",
+   "start": "Pisces 16°40'",
+   "start_degrees": 346.6667,
+   "vimshottari_lord": "Mercury",
+   "years": 17
+  }
+ ],
+ "vimshottari_order": [
+  [
+   "Ketu",
+   7
+  ],
+  [
+   "Venus",
+   20
+  ],
+  [
+   "Sun",
+   6
+  ],
+  [
+   "Moon",
+   10
+  ],
+  [
+   "Mars",
+   7
+  ],
+  [
+   "Rahu",
+   18
+  ],
+  [
+   "Jupiter",
+   16
+  ],
+  [
+   "Saturn",
+   19
+  ],
+  [
+   "Mercury",
+   17
+  ]
+ ],
+ "ashtakavarga": {
+  "Sun": {
+   "Sun": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Mars": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Saturn": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Venus": [
+    6,
+    7,
+    12
+   ],
+   "Jupiter": [
+    5,
+    6,
+    9,
+    11
+   ],
+   "Moon": [
+    3,
+    6,
+    10,
+    11
+   ],
+   "Mercury": [
+    3,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "Lagna": [
+    3,
+    4,
+    6,
+    10,
+    11,
+    12
+   ]
+  },
+  "Moon": {
+   "Lagna": [
+    3,
+    6,
+    10,
+    11
+   ],
+   "Mars": [
+    2,
+    3,
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "Moon": [
+    1,
+    3,
+    6,
+    7,
+    10,
+    11
+   ],
+   "Sun": [
+    3,
+    6,
+    7,
+    8,
+    10,
+    11
+   ],
+   "Saturn": [
+    3,
+    5,
+    6,
+    11
+   ],
+   "Mercury": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+   ],
+   "Jupiter": [
+    1,
+    4,
+    7,
+    8,
+    10,
+    11,
+    12
+   ],
+   "Venus": [
+    3,
+    4,
+    5,
+    7,
+    9,
+    10,
+    11
+   ]
+  },
+  "Mars": {
+   "Sun": [
+    3,
+    5,
+    6,
+    10,
+    11
+   ],
+   "Lagna": [
+    1,
+    3,
+    6,
+    10,
+    11
+   ],
+   "Moon": [
+    3,
+    6,
+    11
+   ],
+   "Mars": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    10,
+    11
+   ],
+   "Saturn": [
+    1,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Mercury": [
+    3,
+    5,
+    6,
+    11
+   ],
+   "Venus": [
+    6,
+    8,
+    11,
+    12
+   ],
+   "Jupiter": [
+    6,
+    10,
+    11,
+    12
+   ]
+  },
+  "Mercury": {
+   "Venus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11
+   ],
+   "Saturn": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Mars": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Jupiter": [
+    6,
+    8,
+    11,
+    12
+   ],
+   "Sun": [
+    5,
+    6,
+    9,
+    11,
+    12
+   ],
+   "Mercury": [
+    1,
+    3,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "Moon": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    11
+   ],
+   "Lagna": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    10,
+    11
+   ]
+  },
+  "Jupiter": {
+   "Mars": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    10,
+    11
+   ],
+   "Jupiter": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    10,
+    11
+   ],
+   "Sun": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Venus": [
+    2,
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "Moon": [
+    2,
+    5,
+    7,
+    9,
+    11
+   ],
+   "Saturn": [
+    3,
+    5,
+    6,
+    12
+   ],
+   "Mercury": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "Lagna": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11
+   ]
+  },
+  "Venus": {
+   "Lagna": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11
+   ],
+   "Moon": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    12
+   ],
+   "Venus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Saturn": [
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Sun": [
+    8,
+    11,
+    12
+   ],
+   "Jupiter": [
+    5,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Mercury": [
+    3,
+    5,
+    6,
+    9,
+    11
+   ],
+   "Mars": [
+    3,
+    5,
+    6,
+    9,
+    11,
+    12
+   ]
+  },
+  "Saturn": {
+   "Saturn": [
+    3,
+    5,
+    6,
+    11
+   ],
+   "Mars": [
+    3,
+    5,
+    6,
+    10,
+    11,
+    12
+   ],
+   "Sun": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    10,
+    11
+   ],
+   "Lagna": [
+    1,
+    3,
+    4,
+    6,
+    10,
+    11
+   ],
+   "Mercury": [
+    6,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "Moon": [
+    3,
+    6,
+    11
+   ],
+   "Venus": [
+    6,
+    11,
+    12
+   ],
+   "Jupiter": [
+    5,
+    6,
+    11,
+    12
+   ]
+  }
+ },
+ "egyptian_terms": {
+  "Aries": [
+   [
+    "Jupiter",
+    6
+   ],
+   [
+    "Venus",
+    6
+   ],
+   [
+    "Mercury",
+    8
+   ],
+   [
+    "Mars",
+    5
+   ],
+   [
+    "Saturn",
+    5
+   ]
+  ],
+  "Taurus": [
+   [
+    "Venus",
+    8
+   ],
+   [
+    "Mercury",
+    6
+   ],
+   [
+    "Jupiter",
+    8
+   ],
+   [
+    "Saturn",
+    5
+   ],
+   [
+    "Mars",
+    3
+   ]
+  ],
+  "Gemini": [
+   [
+    "Mercury",
+    6
+   ],
+   [
+    "Jupiter",
+    6
+   ],
+   [
+    "Venus",
+    5
+   ],
+   [
+    "Mars",
+    7
+   ],
+   [
+    "Saturn",
+    6
+   ]
+  ],
+  "Cancer": [
+   [
+    "Mars",
+    7
+   ],
+   [
+    "Venus",
+    6
+   ],
+   [
+    "Mercury",
+    6
+   ],
+   [
+    "Jupiter",
+    7
+   ],
+   [
+    "Saturn",
+    4
+   ]
+  ],
+  "Leo": [
+   [
+    "Jupiter",
+    6
+   ],
+   [
+    "Venus",
+    5
+   ],
+   [
+    "Saturn",
+    7
+   ],
+   [
+    "Mercury",
+    6
+   ],
+   [
+    "Mars",
+    6
+   ]
+  ],
+  "Virgo": [
+   [
+    "Mercury",
+    7
+   ],
+   [
+    "Venus",
+    10
+   ],
+   [
+    "Jupiter",
+    4
+   ],
+   [
+    "Mars",
+    7
+   ],
+   [
+    "Saturn",
+    2
+   ]
+  ],
+  "Libra": [
+   [
+    "Saturn",
+    6
+   ],
+   [
+    "Mercury",
+    8
+   ],
+   [
+    "Jupiter",
+    7
+   ],
+   [
+    "Venus",
+    7
+   ],
+   [
+    "Mars",
+    2
+   ]
+  ],
+  "Scorpio": [
+   [
+    "Mars",
+    7
+   ],
+   [
+    "Venus",
+    4
+   ],
+   [
+    "Mercury",
+    8
+   ],
+   [
+    "Jupiter",
+    5
+   ],
+   [
+    "Saturn",
+    6
+   ]
+  ],
+  "Sagittarius": [
+   [
+    "Jupiter",
+    12
+   ],
+   [
+    "Venus",
+    5
+   ],
+   [
+    "Mercury",
+    4
+   ],
+   [
+    "Saturn",
+    5
+   ],
+   [
+    "Mars",
+    4
+   ]
+  ],
+  "Capricorn": [
+   [
+    "Mercury",
+    7
+   ],
+   [
+    "Jupiter",
+    7
+   ],
+   [
+    "Venus",
+    8
+   ],
+   [
+    "Saturn",
+    4
+   ],
+   [
+    "Mars",
+    4
+   ]
+  ],
+  "Aquarius": [
+   [
+    "Mercury",
+    7
+   ],
+   [
+    "Venus",
+    6
+   ],
+   [
+    "Jupiter",
+    7
+   ],
+   [
+    "Mars",
+    5
+   ],
+   [
+    "Saturn",
+    5
+   ]
+  ],
+  "Pisces": [
+   [
+    "Venus",
+    12
+   ],
+   [
+    "Jupiter",
+    4
+   ],
+   [
+    "Mercury",
+    3
+   ],
+   [
+    "Mars",
+    9
+   ],
+   [
+    "Saturn",
+    2
+   ]
+  ]
+ }
+}

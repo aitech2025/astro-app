@@ -19,6 +19,7 @@ A source-traceable, English-first knowledge and software foundation for **Parā�
 - `knowledge-base/kp/` — KP concepts and workflows.
 - `knowledge-base/prashna/` — horary concepts and workflows.
 - `knowledge-base/life-events/` — domain indexes; each system's judgment remains separate.
+- `knowledge-base/classical-library/` — public-domain and openly licensed Vedic and Western texts, study notes and search data; [index](knowledge-base/classical-library/README.md).
 - `knowledge-base/sources/` — bibliography and source verification register.
 - `knowledge-base/case-studies/` — consented, provenance-rich research cases.
 - `data/` — versioned reference data; derived values must state their generation method.

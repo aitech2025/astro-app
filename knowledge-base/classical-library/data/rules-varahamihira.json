@@ -1,0 +1,2525 @@
+{
+ "_attribution": "Extracted from maximally0/jyotisha-corpus (https://github.com/maximally0/jyotisha-corpus), CC BY 4.0. Changes: kept only rules from the two public-domain books held here, re-checked each quotation against the text, removed confidence scores.",
+ "rules": [
+  {
+   "rule_id": "JYO-PAR-BJ-000001",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 1",
+   "condition": "Sun occupies the Ascendant (1st house) at birth",
+   "interpretation": "The person will be fond of fight, slow at work, without sight (weak eyesight) and without mercy.",
+   "exceptions": "If Aries rises with the Sun in it, the person is rich but afflicted with eye diseases; if Leo rises, he is blind at night; if Libra rises, blind and poor; if Cancer rises, he has a mote in his eye.",
+   "timing": "",
+   "source_quote": "If at the time of birth of a person, the Sun occupy the Ascendant, the person will be fond of fight, slow at work, without sight and without mercy"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000002",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 1",
+   "condition": "Sun occupies the 2nd house from the Ascendant",
+   "interpretation": "The person will be greatly rich, but his wealth will be carried away by the king and he will suffer from diseases in the face.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the Sun occupy the 2nd house from the Ascen- daut, the person will be greatly rich, will have his wealth carried away by the king and will suffer from diseases in the face."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000003",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 3",
+   "condition": "Sun occupies the 7th house from the Ascendant",
+   "interpretation": "The person will suffer disgrace at the hands of women.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If, at the time of birth of a person, the Sun occupy the 7th house from the Ascendant, the person will suffer disgrace at the hands of women"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000004",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 3",
+   "condition": "Sun occupies the 11th house from the Ascendant",
+   "interpretation": "The person will be very rich.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the llth house, the person will be very rich"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000005",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 3",
+   "condition": "Sun occupies the 12th house from the Ascendant",
+   "interpretation": "The person will become an apostate.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 12th house he will become an apostate."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000006",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 4",
+   "condition": "Moon occupies the Ascendant at birth",
+   "interpretation": "The person will become dumb, mad, an idiot, blind or deaf; he will do mean deeds or become a slave.",
+   "exceptions": "If the rising sign occupied by the Moon is Cancer, Aries or Taurus, the person will be rich, have many sons, or be wealthy respectively.",
+   "timing": "",
+   "source_quote": "If at the time of birth of a person the Moon occupy the ascendant such person will become dumb or mad or an idiot or blind or deaf; he will do mean deeds or will become a slave"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000007",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 4",
+   "condition": "Moon occupies the 6th house from the Ascendant",
+   "interpretation": "The person will have numerous enemies, be of soft body, have a dull appetite, be sparing in sexual union, be cruel and slow at work.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If she occupy the 6th house, the person will have numerous enemies, will be of soft body, will have a dull appetite, will be sparing in sexual union, will be cruel and will be slow at work."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000008",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 5",
+   "condition": "Moon occupies the 10th house from the Ascendant",
+   "interpretation": "The person will be successful in all places, virtuous, wealthy, intelligent and valorous.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If she occupy the 10th house, he will be successful in all places, will be virtuous, wealthy, intelligent and valorous."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000009",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mars occupies the Ascendant at birth",
+   "interpretation": "The person will possess a wounded body.",
+   "exceptions": "If Mars occupies the 2nd house the person eats low meals; if in the 9th he is a sinner; in the remaining houses Mars produces the same effects as the Sun in those places.",
+   "timing": "",
+   "source_quote": "If at the time of birth of a person Mars occupy the ascendant, such person will possess a wounded body"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000010",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 8",
+   "condition": "Venus occupies the 7th house from the Ascendant",
+   "interpretation": "The person will be fond of quarrels and of sexual union.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if Venus occupy the 7th house, the person will be fond of quarrels and of sexual union"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000011",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 9",
+   "condition": "Saturn occupies the Ascendant at birth",
+   "interpretation": "The person will be poor, afflicted with diseases and sexual passion, dirty, will suffer much from diseases while young, and will be of indistinct speech.",
+   "exceptions": "If the Ascendant occupied by Saturn is Libra, Sagittari, Capricorn, Aquarius or Pisces, the person will be as happy as a king, rule over a village or town, be learned and possess fine limbs.",
+   "timing": "",
+   "source_quote": "If at the time of birth of a person Saturn occupy the Ascendant, such person will be poor, will be afflicted with diseases and sexual passion, will be dirty, will suffer much from diseases while young, and will be of indistinct speech."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000012",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 10",
+   "condition": "Benefic or malefic planets occupy houses from the Ascendant",
+   "interpretation": "Benefic planets promote the Bhavas (house significations) while malefic planets reduce them; in the cases of the 6th, 8th and 12th houses the reverse is the case.",
+   "exceptions": "Per the notes: a benefic in the 6th ruins enemies, a malefic increases them; a benefic in the 8th frees from dangers to life, a malefic increases danger; a benefic in the 12th prevents loss, a malefic increases loss.",
+   "timing": "",
+   "source_quote": "Again, according to Satyachariar, benefic planets promote the Bhavas while malefic ones reduce them ; but in the cases of the 6th, 8th and 12th houses, the reverse is the case"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000013",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 11",
+   "condition": "Good effects assigned to planets occupying various dignities",
+   "interpretation": "Good effects come fully when the planet is in exaltation; three-fourths in Moolatrikona; one-half in own house; one-quarter in a friendly sign; less than one-quarter in an inimical sign; and wholly fail in depression signs or when the planet is Astangata (combust).",
+   "exceptions": "If the effects be bad, the scale is reversed: depression/Astangata gives full evil effects, inimical three-fourths, friendly one-half, own house one-quarter, Moolatrikona less than a quarter, and exaltation cancels the evil effects.",
+   "timing": "",
+   "source_quote": "If the planets to which goad effects have been assigned occupy their exaltation signs, such effects will fully come to pass. If they occupy their Moolatrikona (a) signs, only three-fourths of such effects will come to pass ; if they occupy their own houses, one-half of such effects will come to pass ; if they occupy their friendly signs, one- quarter of such effects will come to pass ; if they occupy their inimical signs, less than one-quarter of such effects will come to pass and if the planets occupy their depression signs or if they happen to be Astangata planets (b], the good effects described will wholly fail."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000014",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 1",
+   "condition": "Moon occupies Aries and is aspected by Mars at birth",
+   "interpretation": "The person will become a king.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If at the time of birth, the Moon occupy sign Aries and be aspected by Mars, the person will become a king"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000015",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 1",
+   "condition": "Moon occupies Gemini and is aspected by Mercury at birth",
+   "interpretation": "The person will become a king.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If at the time of birth the Moon occupy sign Gemini and be aspected by Mars, the person will sell weapons ; if she be aspected by Mercury, he will become a king;"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000016",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 3",
+   "condition": "Moon occupies Capricorn and is aspected by Mercury at birth",
+   "interpretation": "The person will be the king of kings.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If at the time of biith, the Moon occupy sign Capri- corn and be aspected by Mercury, the person will be the king of kings;"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000017",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 9",
+   "condition": "Moon occupies a Vargottama position, her own Navamsa, or other Navamsas, aspected by planets",
+   "interpretation": "The benefic effects described for the Moon occupying the several Navamsas and being aspected by planets will respectively be full, imperfect and small; the malefic effects will respectively be small, imperfect and full.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the Moon occupy a Vargottama position, her own Navamsa, or other Navanisas, the benefic effects described for the Moon occupying the several Navamsas and being aspected by planets will respectively be full, imperfect and small"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000018",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 1",
+   "condition": "Sun and Moon occupy the same sign of the Zodiac at birth",
+   "interpretation": "The person born will be a maker of fire engines (engines of destruction per the Commentator) and will work in stones.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If, at the time of birth, the Sun and the Moon occupy together a sign of the Zodiac, the person born will be a maker of fire engines (a) and will work in stones"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000019",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 1",
+   "condition": "Sun and Mercury occupy the same sign at birth",
+   "interpretation": "The person will be skilled in work, intelligent and famous, and will live in comfort.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if the Sun and Mercury occupy a sign together, the person will be skilled in work, will be intelligent and famous, and will live in comfort"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000020",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 1",
+   "condition": "Sun and Jupiter occupy the same sign at birth",
+   "interpretation": "The person will be cruel and will work for other men.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if the Sun and Jupiter occupy a sign together, the person will be cruel and will work for other men;"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000021",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 2",
+   "condition": "Moon and Mars occupy the same sign at birth",
+   "interpretation": "The person will earn money by the sale of works of art, of women, of liquor, and of pots, and will give trouble to his mother.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the double planets, occupying together a sign of the Zodiac, at the time of birth, be the Moon and Mars, the person will earn money by the sale of works of art, of women, of liquor, and of pots and will give trouble to his mother"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000022",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 2",
+   "condition": "Moon and Jupiter occupy the same sign at birth",
+   "interpretation": "The person will defeat his enemies, be an important person in his family, be not of firm views, and be greatly rich.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they be the Moon and Jupiter, the person will defeat his enemies, will be an im- portant person in his family, will not be of firm views and will be greatly rich"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000023",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 2",
+   "condition": "Moon and Saturn occupy the same sign at birth",
+   "interpretation": "The person will be the son of a re-married woman (a woman who quits her husband out of sexual passion and marries another of her own caste).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they be the Moon and Saturn, the person will be the son of a re-married woman (£)."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000024",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 3",
+   "condition": "Mars and Jupiter occupy the same sign at birth",
+   "interpretation": "The person will be the chief of a town or a king, or a wealthy Brahmin (learned, per another reading).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they be Mars and Jupiter, the person will be the chief of a town or a king, or a wealthy Brahmin (b)"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000025",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 3",
+   "condition": "Mars and Saturn occupy the same sign at birth",
+   "interpretation": "The person will be afflicted with grief, be a liar, and be despised by others.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they be Mars and Saturn, the person will be afflicted with grief, will be a liar, and will be despised by others."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000026",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 4",
+   "condition": "Mercury and Jupiter occupy the same sign at birth",
+   "interpretation": "The person will be skilled in duels, fond of music, and learned in dance.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the double planets occupying together a sign of the Zodiac at the time of birth be Mercury and Jupiter, the person will be skilled in duels, will be fond of music and learned in dance"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000027",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 4",
+   "condition": "Mercury and Venus occupy the same sign at birth",
+   "interpretation": "The person will be one of good speech, and will be a ruler over countries and over men.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they be Mercury and Venus, the person will be one of good speech, and will be a ruler over countries and over men"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000028",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 4",
+   "condition": "Mercury and Saturn occupy the same sign at birth",
+   "interpretation": "The person will be skilled in deceiving others, and will reject the advice of his preceptor.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they be Mercury and Saturn, the person will be skilled in deceiving others, and will reject the advice of his preceptor;"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000029",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 4",
+   "condition": "Jupiter and Saturn occupy the same sign at birth",
+   "interpretation": "The person will be a barber, a potman or a cook.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they be Jupiter and Saturn, the person will be a barber, a potman or a cook."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000030",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 5",
+   "condition": "Venus and Saturn occupy the same sign at birth",
+   "interpretation": "The person will be short-sighted, will have an increase of wealth through the friendship of a young woman, and will be skilled in writing and painting.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the double planets occupying together a sign of the Zodiac at the time of birth be Venus and Saturn, the person will be short-sighted,"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000031",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XI (On Raja Yoga or the Birth of Kings), Sloka 1",
+   "condition": "Three or more malefic planets occupy their exaltation signs at birth",
+   "interpretation": "The person becomes a tyrannical king (per the Yavanas).",
+   "exceptions": "If the exalting planets be benefic the person becomes a good king; if mixed, both a good and bad king. Jeevasanna holds such a person never becomes a king but only rich, angry and fond of quarrels.",
+   "timing": "",
+   "source_quote": "According to the Yavanas, a person born when three or more malefic planets are in their exaltation signs becomes a tyrannical king (a)."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000032",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XI (On Raja Yoga or the Birth of Kings), Sloka 13",
+   "condition": "Three or more powerful planets occupy their exaltation or Moolatrikona signs at birth",
+   "interpretation": "The person becomes a king if he belongs to a king's family.",
+   "exceptions": "When five or more powerful planets occupy their exaltation or Moolatrikona signs, the person becomes a king even if born in a low family; with fewer than three (or five) powerful planets he becomes only rich, not a king.",
+   "timing": "",
+   "source_quote": "When three or more planets are powerful and occupy either their exaltation signs or their Moolatrikona signs, a person born becomes a king if he belongs to a king's family."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000033",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XI (On Raja Yoga or the Birth of Kings), Sloka 4",
+   "condition": "Saturn in Aquarius, Sun in Aries, Moon in Taurus, Mercury in Gemini, Jupiter in Leo and Mars in Scorpio",
+   "interpretation": "The person born becomes a king when the rising sign is Aquarius, Aries or Taurus.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "When Saturn occupies sign Aquarius, the Sun sign Aries, the Moon sign Taurus, Mercury sign Gemini, Jupiter sign Leo, and Mars sign Scorpio, a person born be- comes a king when the rising sign is Aquarius or when it is Aries or when it is Taurus."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000034",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XI (On Raja Yoga or the Birth of Kings), Sloka 5",
+   "condition": "Mars in Capricorn, Sun and Moon in Sagittari, Saturn in Capricorn, and Capricorn rising",
+   "interpretation": "The person born becomes a king.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "When Mars occupies sign Capricorn, the Sun and the Moon sign Sagittari, Saturn sign Capricorn and when the rising sign is also Capricorn, a person born be- comes a king."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000035",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XI (On Raja Yoga or the Birth of Kings), Sloka 7",
+   "condition": "Moon and Jupiter in Sagittari and Mars in Capricorn",
+   "interpretation": "The person born becomes a king when Pisces is the rising sign with Venus in it, or when Virgo rises with Mercury in it.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "When the Moon and Jupiter occupy sign Sagittari, and when Mars occupies sign Capricorn, a person born becomes a king when Pisces is the rising sign and Venus occupies it, or when Virgo is rising sign and Mercury occupies it."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000036",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 1",
+   "condition": "Moon occupies a Kendra, Panaphara or Apoklima house from the Sun at birth",
+   "interpretation": "The conduct, wealth, knowledge, intelligence and skill of the person will respectively be poor, moderate or excellent according as the Moon occupies the Kendra, the Panaphara or the Apoklima houses from the Sun.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "The conduct, wealth, knowledge, intelligence and skill of a person will be poor, moderate or excellent accord- ing as the Moon occupies the Kendra, the Panaphara or the Apoklima houses from the Sun"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000037",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 1",
+   "condition": "Moon occupies her own Navamsa or an Atimitra (very friendly) Navamsa",
+   "interpretation": "The person will be rich and will live in comfort, provided the Moon is aspected by Jupiter if the birth occurs by day, and by Venus if the birth occurs by night.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "a person will be rich and will live in comfort if the Moon occupy his own Navarnsa or an Atrnitra Navamsa (<5), provided she is aspected by Jupiter if the birth occur by day, and by Venus if the birth occur by night."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000038",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 2",
+   "condition": "Benefic planets (Mercury, Jupiter, Venus) occupy the 6th, 7th and 8th houses from the Moon (Adhi yoga)",
+   "interpretation": "The person born in this yoga will become a general, a minister or a king, and will be in the enjoyment of great pleasures and wealth, with subdued enemies, long life, and freedom from diseases and fear.",
+   "exceptions": "Per the notes: rank follows the power of Mercury, Jupiter and Venus; malefics in those houses give bad effects, and a mix gives both good and bad.",
+   "timing": "",
+   "source_quote": "A person born in this yoga will become a gene- ral, a minister or a king (c) and will be in the enjoyment of great pleasures and wealth with subdued enemies and long life and free from diseases and fear."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000039",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 3",
+   "condition": "Planets other than the Sun occupy the 2nd from the Moon",
+   "interpretation": "The yoga is known as Sunapha (planets in the 12th give Anapha; in both the 2nd and 12th, Durudhura).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Excepting the Sun, if the other planets occupy the 2nd, the 12th, or both the 2nd and the 12th houses from the Moon, the yogas are respectively known as Sunapha, Anapha or Durudhura"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000040",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 3",
+   "condition": "No planet other than the Sun occupies the 2nd or 12th from the Moon",
+   "interpretation": "The yoga is known as Kemadruma by numerous writers.",
+   "exceptions": "Per some (Garga and Parasara), the yoga ceases to be Kemadruma if the Moon occupies a Kendra from the ascendant or is accompanied by a planet.",
+   "timing": "",
+   "source_quote": "otherwise (a), the yoga is known as Kemadruma by numerous writers."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000041",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 5",
+   "condition": "Person born in a Sunapha yoga",
+   "interpretation": "The person will be possessed of self-acquired property, will be a king or resemble a king, and will be a man of intelligence, wealth and renown.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born in a Sunapha yoga will be possess- ed of self-acquired property,"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000042",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 5",
+   "condition": "Person born in an Anapha yoga",
+   "interpretation": "The person will be a man of influence and authority, free from diseases, with control over his passions, of great renown, in the enjoyment of all manner of pleasures, wearing neat dress and free from grief.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born in an Anapha yoga will be a man of influence and authority, will be free from diseases, will have a control over his passions, will be of great renown, will be in the enjoyment of all manner of pleasures, will wear neat dress and will be free from grief."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000043",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 6",
+   "condition": "Person born in a Durudhura yoga",
+   "interpretation": "The person will be in the enjoyment of all manner of pleasures, possessed of wealth and carriage, liberal in his gift, and have good servants.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born in a Durudhura yoga will be in the enjoyment of all manner of pleasures, will be possess- ed of wealth and carriage, will be liberal in his gift and will have good servants."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000044",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 6",
+   "condition": "Person born in a Kemadruma yoga",
+   "interpretation": "The person, though he may belong to a king's family, will be dirty, afflicted with grief, do deeds not suited to his rank in life, be poor, serve under others and be wicked.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born in a Kemadrunia yoga, though he may belong to a king's family, will be dirty, afflicted with grief, will do deeds not suited to his rank in life, will be poor, will serve under others and will be wicked."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000045",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 9",
+   "condition": "All the benefic planets (Mercury, Jupiter, Venus) occupy the Upachaya places (3rd, 6th, 10th, 11th) from the Ascendant",
+   "interpretation": "The person will be very rich; if they occupy the Upachaya places from the Moon, he will be moderately rich.",
+   "exceptions": "If two of the planets occupy the Upachaya places, the person is moderately wealthy; if one, he possesses small wealth; this yoga takes effect to the exclusion of malefic yogas such as Kemadruma.",
+   "timing": "",
+   "source_quote": "If all the benefic planets (a) occupy the Upachaya places (b) from the Ascendant at the time of birth, a person will be very rich and if they occupy the Upachaya places from the Moon, lie will be moderately rich."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000046",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 2",
+   "condition": "All the planets occupy movable, fixed or common signs",
+   "interpretation": "The yogas are respectively known as Rajju, Musala and Nala; these three form the group of Asraya yogas.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if all the planets occupy («) the movable, fixed or common signs, the yogas are respectively known as Rajju, Musala, and Nala and these three form the group of Asraya yogas."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000047",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 2",
+   "condition": "Benefic planets occupy the Kendras, or malefic planets occupy the Kendras",
+   "interpretation": "If the benefic planets (Mercury, Jupiter, Venus per Garga) occupy the Kendras the yoga is known as Srik (Mala); if malefic planets (Sun, Mars, Saturn per Garga) occupy them, the yoga is known as Sarpa. These two form the group of Dala yogas.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if the benefic planets (3) occupy the Kendras (c), the yoga is known as Srik or Mala ; and if malefic planets, (d) occupy the Kendras (e) the yoga is known as Sarpa."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000048",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 4",
+   "condition": "All the planets occupy any two adjacent Kendras",
+   "interpretation": "The yoga is known as Gada (per the note: ascendant with the 2nd, 3rd or 4th house).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If all the planets occupy any two adjacent Kendras, the yoga is known as Gada (a)."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000049",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 11",
+   "condition": "Person born under a Srik or a Sarpa yoga",
+   "interpretation": "A person born under a Srik yoga will live in comfort and luxury; one born under a Sarpa yoga will be miserable in many ways.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "a person born under a Srik yoga will live in comfort and luxury, and one born under a Sarpa yoga will be miserable in many ways (£)."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000050",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter II (Definitions and Elementary Principles continued - Planetary), Sloka 7",
+   "condition": "Caste attributions of the planets",
+   "interpretation": "Venus and Jupiter are Brahmins; Mars and the Sun are Kshatriyas; the Moon is a Vaisya; Mercury is a Sudra and Saturn is a Chandala.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Venus and Jupiter are Brahmins; Mars and the Sim are Kshatriyas ; the Moon is a Vaisya ; Mercury is a Sudra and Saturn is a Chandala."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000051",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter II (Definitions and Elementary Principles continued - Planetary), Sloka 13",
+   "condition": "Planetary aspect strengths",
+   "interpretation": "All the planets aspect the 3rd and 10th houses with a quarter sight, the 5th and 9th with half a sight, the 4th and 8th with three-quarters of a sight, and the 7th with a full sight; but Saturn aspects the 3rd and 10th with a full sight, Jupiter the 5th and 9th with a full sight, and Mars the 4th and 8th with a full sight.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "All the planets aspect the 3rd and 10th houses with a quarter sight; the 5th and 9th houses with half a sight, the 4th and 8th honses with three-quarters of a sight, and the 7th house with a full sight ; but Saturn aspects the 3rd and 10th houses with a full sight ; Jupiter aspects the 5th and 9th houses with a full sight, and Mars aspects the 4th and 8th houses with a full sight."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000052",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter II (Definitions and Elementary Principles continued - Planetary), Sloka 19",
+   "condition": "Directional (Dikbala) strength of planets",
+   "interpretation": "Mercury and Jupiter are powerful when in the East or rising sign; the Sun and Mars when on the South or tenth sign; Saturn when in the West or setting sign; and the Moon and Venus when in the North or the 4th sign (Patala).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Mercury and Jupiter are powerful when in the East (f ) or rising sign. The Sun and Mars are powerful when on the South or tenth sign. Saturn is powerful when in the West or setting sign, and the Moon and Venus are powerful when in the North or the 4th sign (Patala)."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000053",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter II (Definitions and Elementary Principles continued - Planetary), Sloka 21",
+   "condition": "Temporal (Kalabala) strength by time of day",
+   "interpretation": "The Moon, Mars and Saturn possess Kalabala at night; Mercury possesses it both day and night; and the Sun, Jupiter and Venus possess it by day.",
+   "exceptions": "Malefic planets possess Kalabala during the waning Moon (Krishna paksha) and benefic planets during the waxing Moon (Shukla paksha).",
+   "timing": "",
+   "source_quote": "The Aloon, Mars and Saturn possess Kalabala (temporal strength) at night ; Mercury possesses it both day and night ; and the other planets (a) possess it by day."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000054",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXII (On Miscellaneous Yogas), Sloka 4",
+   "condition": "Rising Navamsa is a Vargottama one, or the Moon occupies a Vargottama position",
+   "interpretation": "The person will be happy and prosperous.",
+   "exceptions": "The same remark applies when the 2nd house from the Sun is occupied by benefic planets, or when the Kendra houses are occupied by no planets at all, or when there are Karaka planets in the signs of the Zodiac.",
+   "timing": "",
+   "source_quote": "A person born when the rising Navamsa is a Vargottamaoneor when the Moon occupies a Vargottama position will be happy and prosperous."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000055",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXII (On Miscellaneous Yogas), Sloka 5",
+   "condition": "Lord of a dasa period occupies a Prishtodaya, Sirodaya or Sira-Prishtodaya sign at the commencement of the period",
+   "interpretation": "A dasa lord in a Prishtodaya sign produces his effects at the end of the period; in a Sirodaya sign at the commencement of the period; and in a Sira-Prishtodaya sign the effects are felt in the middle of the period.",
+   "exceptions": "The dasa period is divided into three equal parts; the sign types are defined in Stanza 10 of Chapter I.",
+   "timing": "Effects occur at the end, commencement or middle of the dasa period according to the sign type.",
+   "source_quote": "if at the time of commencement of a dasa period the lord of such period happy to occupy a Prishtodaya sign, he will produce his effects (a) at the end of the period."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000056",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXII (On Miscellaneous Yogas), Sloka 6",
+   "condition": "Planets transiting a sign",
+   "interpretation": "The Sun and Mars produce their effects immediately after entering a sign; Jupiter and Venus when passing through the middle of a sign; Saturn and the Moon before quitting a sign; and Mercury throughout his course.",
+   "exceptions": "The sign is divided into three equal parts of 10 degrees each.",
+   "timing": "Timing within the transit of a sign (beginning, middle or end) per planet.",
+   "source_quote": "The Sun and Mars produce their effects (a) imme- diately after entering a sign ; Jupiter and Venus when passing through the middle of a sign ; Saturn and the Moon before quitting a sign and Mercury throughout his course."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000057",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter VIII (On Planetary Divisions and Sub-Divisions of Life Known as Dasas and Antardasas), Sloka 1",
+   "condition": "Determining the order of dasa periods",
+   "interpretation": "Of the Rising Sign, the Sun and the Moon, whichever is most powerful has his period first; then follow the periods of the planets occupying the Kendra houses from it, then those in Panaphara houses, and lastly those in Apoklima houses.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "His period comes first. Then follow the periods of the planets occupying the Kendra houses, from such power- ful rising sign or the Sun or the Moon."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000058",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter VIII (On Planetary Divisions and Sub-Divisions of Life Known as Dasas and Antardasas), Sloka 2",
+   "condition": "Planets of equal power in the Kendra/Panaphara/Apoklima groups",
+   "interpretation": "The dasa period of the planet whose period is the longest comes first; if the planets be of equal power and period, the period of the planet which rises first comes first.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "but if the planets be of equal power (a], the Dasa period of the planet whose period is the longest comes first"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000059",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter VIII (On Planetary Divisions and Sub-Divisions of Life Known as Dasas and Antardasas), Sloka 3",
+   "condition": "Planets in various houses relative to the lord of the dasa period",
+   "interpretation": "The Antardasa period of the planet occupying the same house as the lord of the dasa period is one-half of the Antardasa period of such lord; the Antardasas of planets in the 5th and 9th houses are each one-third; those in the 7th house each one-seventh; and those in the 4th and 8th houses each one-fourth of the lord's Antardasa period.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "The period of the Antardasa (a) (sub-division of planetary period) of the planet (b} occupying the same house as the lord of the Dasa period, is one-half of the Antardasa period of such lord."
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000060",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter IX (On Ashtakavargas), Sloka 1",
+   "condition": "Benefic places of the Sun in the Ashtakavarga",
+   "interpretation": "The benefic places of the Sun are the 1st, 2nd, 4th, 7th, 8th, 9th, 10th and 11th houses from himself; the same houses from Mars and Saturn.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "The benefic places of the Sun are the 1st, 2nd, 4th, 7th, 8th, 9th, 10th and llth houses from himself;"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000061",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 2",
+   "condition": "Sun occupies the 3rd house from the Ascendant",
+   "interpretation": "The native is intelligent and powerful.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "the Sun occupy the 3rd house from the Ascendant, the person will be intelligent and powerful"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000062",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 2",
+   "condition": "Sun occupies the 4th house from the Ascendant",
+   "interpretation": "The native is afflicted with grief and mental suffering.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 4th house, the person will be afflicted with grief and mental sufferings"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000063",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 2",
+   "condition": "Sun occupies the 5th house from the Ascendant",
+   "interpretation": "The native has no sons and is poor.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 5th house, he will have no sons and will be poor"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000064",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 2",
+   "condition": "Sun occupies the 6th house from the Ascendant",
+   "interpretation": "The native is powerful but is subjugated by his enemy.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 6th house, the person will be powerful and be subjugated by his enemy"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000065",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 3",
+   "condition": "Sun occupies the 8th house from the Ascendant",
+   "interpretation": "The native has very few sons and becomes blind.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 8th house, the person will have very few sons and will become blind"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000066",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 3",
+   "condition": "Sun occupies the 9th house from the Ascendant",
+   "interpretation": "The native has sons, wealth and comfort.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 9th house, the person will have sons, wealth and comfort"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000067",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 3",
+   "condition": "Sun occupies the 10th house from the Ascendant",
+   "interpretation": "The native lives in comfort and is powerful.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 10th house, the person will live in comfort and will be powerful"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000068",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 1",
+   "condition": "Sun occupies Aries which is also the Ascendant",
+   "interpretation": "The native is rich and afflicted with diseases of the eye.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "but if Aries be the rising sign and the Sun occupy it, the person will be rich and afflicted with diseases of the eye"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000069",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 1",
+   "condition": "Sun occupies Leo which is also the Ascendant",
+   "interpretation": "The native is blind at night (night-blindness).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if Leo be the rising sign and the Sun occupy it, he will be blind at night"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000070",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 1",
+   "condition": "Sun occupies Libra which is also the Ascendant",
+   "interpretation": "The native is blind and poor.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if Libra be the rising sign and the Sun occupy it, the person will be blind and poor"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000071",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 1",
+   "condition": "Sun occupies Cancer which is also the Ascendant",
+   "interpretation": "The native has a spot or mole in the eye.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if Cancer be the rising sign and the Sun occupy it, he will have a inote in his eye"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000072",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 4",
+   "condition": "Moon occupies the 2nd house from the Ascendant",
+   "interpretation": "The native is a man of a large family.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the Moon occupy the 2nd house from the ascendant, the per- son will be a man of a large family"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000073",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 4",
+   "condition": "Moon occupies the 3rd house from the Ascendant",
+   "interpretation": "The native delights in torturing animals (cruel).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If she occupy the 3rd house, he will delight in torturing animals"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000074",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 4",
+   "condition": "Moon occupies the 4th or the 5th house from the Ascendant",
+   "interpretation": "The native is in the full enjoyment of what those houses signify (happiness, kinsmen, houses, learning; or intelligence and sons).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If she occupy the 4th or the 5th house, he wiil be in the full enjoyment of what the houses signify"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000075",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 5",
+   "condition": "Moon occupies the 7th house from the Ascendant",
+   "interpretation": "The native is jealous of the prosperity of other men and is lustful.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If at the time of birth the Moon occupy the 7th house from the ascendant, the person will be jealous of the prosperity of other men and will be lustful"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000076",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 5",
+   "condition": "Moon occupies the 8th house from the Ascendant",
+   "interpretation": "The native is fickle-minded and afflicted with diseases.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If she occupy the 8th house, the person will be fickle-minded and will be afflicted with diseases"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000077",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 5",
+   "condition": "Moon occupies the 9th house from the Ascendant",
+   "interpretation": "The native is liked by all and has sons, friends, kinsmen and wealth.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If she occupy the 9th house, the person will be liked by all and will have sons, friends, kinsmen and wealth"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000078",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 5",
+   "condition": "Moon occupies the 11th house from the Ascendant",
+   "interpretation": "The native is famous and gains wealth and the like.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If she occupy the llth house, the person will be famous and will gain wealth and the like"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000079",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 5",
+   "condition": "Moon occupies the 12th house from the Ascendant",
+   "interpretation": "The native is wicked and has defective limbs.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if she occupy the 12th house from the ascendant, the person will be wicked and of defective limbs"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000080",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mars occupies the 2nd house from the Ascendant",
+   "interpretation": "The native eats low or bad food.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 2nd house, the person will eat low meals"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000081",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mars occupies the 9th house from the Ascendant",
+   "interpretation": "The native commits sinful actions.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 9th house, the person will be a sinner"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000082",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mercury occupies the Ascendant (1st house)",
+   "interpretation": "The native is learned.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if at the time of birth of a person Mercury occupy the Ascendant, such person will be learned"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000083",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mercury occupies the 2nd house from the Ascendant",
+   "interpretation": "The native is wealthy.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 2nd house, the person will be wealthy"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000084",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mercury occupies the 3rd house from the Ascendant",
+   "interpretation": "The native is very wicked.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If he occupy the 3rd house the person will be very wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000085",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mercury occupies the 4th house from the Ascendant",
+   "interpretation": "The native is learned.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If he occupy the 4th house, the person will be learned"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000086",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mercury occupies the 5th house from the Ascendant",
+   "interpretation": "The native becomes a minister under a king.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If he occupy the 5th house, he will be a minister under a king"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000087",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mercury occupies the 6th house from the Ascendant",
+   "interpretation": "The native has no enemies.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if he occupy the 6th house, he will have no enemies"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000088",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mercury occupies the 7th house from the Ascendant",
+   "interpretation": "The native possesses a knowledge of the law.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If he occupy the 7th house, he will possess a' knowledge of the law"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000089",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mercury occupies the 8th house from the Ascendant",
+   "interpretation": "The native is renowned for his virtues.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If he occupy the 8th house, the person will be renowned for his virtues"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000090",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 6",
+   "condition": "Mercury occupies the 9th, 10th, 11th or 12th house from the Ascendant",
+   "interpretation": "The results are the same as those produced by the Sun in those houses.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If he occupy the 9th, 10th, llth and 12th houses he will produce the same effects as the Sun in those places"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000091",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 1st house from the Ascendant",
+   "interpretation": "The native is learned (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000092",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 2nd house from the Ascendant",
+   "interpretation": "The native is of good speech (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000093",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 3rd house from the Ascendant",
+   "interpretation": "The native is a niggard (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000094",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 4th house from the Ascendant",
+   "interpretation": "The native is lives in comfort (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000095",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 5th house from the Ascendant",
+   "interpretation": "The native is intelligent (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000096",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 6th house from the Ascendant",
+   "interpretation": "The native is has no enemies (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000097",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 7th house from the Ascendant",
+   "interpretation": "The native is possesses virtues superior to those of his father (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000098",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 8th house from the Ascendant",
+   "interpretation": "The native is does deeds unsuited to his rank in life (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000099",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 9th house from the Ascendant",
+   "interpretation": "The native is a devotee (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000100",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 10th house from the Ascendant",
+   "interpretation": "The native is possessed of wealth (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000101",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 11th house from the Ascendant",
+   "interpretation": "The native is full of gain (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000102",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 7",
+   "condition": "Jupiter occupies the 12th house from the Ascendant",
+   "interpretation": "The native is wicked (the 12 houses are given in order in this sloka).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Jupiter occupy the 12 signs from the Ascendant, such person will respec- 192 Brihat Jdtakd. [Cn. XX. tively be learned, of good speech, a niggard, will live in comfort, will be intelligent, will have no enemies, will possess virtues superior to those of his father, will do deeds unsuited to his rank in life, will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000103",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 8",
+   "condition": "Venus occupies the Ascendant (1st house)",
+   "interpretation": "The native is skilled in acts of love and lives in great comfort.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "Venus occupy the ascendant, such pers6n will be skilled in acts of love and will live in great comfort"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000104",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 8",
+   "condition": "Venus occupies the 5th house from the Ascendant",
+   "interpretation": "The native lives in comfort.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if Venus occupy the 5th house the person will live in comfort"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000106",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 8",
+   "condition": "Venus occupies the sign Pisces",
+   "interpretation": "The native becomes rich.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if Venus occupy sign Pisces at the time of birth, the person will become rich"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000107",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 9",
+   "condition": "Saturn occupies the Ascendant when it is Libra, Sagittari, Capricorn, Aquarius or Pisces",
+   "interpretation": "The native is as happy as a king, rules over a village or town, is learned and possesses fine limbs.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "But if the Ascendant occupied by Saturn be Libra Sagittari, Capricorn, Aquarius or Pisces, the person will be as happy as a king, will rule over a village or a town, will be learned and will possess fine limbs"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000108",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 9",
+   "condition": "Saturn occupies any house from the 2nd to the 12th",
+   "interpretation": "The effects are the same as those of the Sun in the same houses.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "But if Saturn occupy any of the other houses (from the 2nd to the 12th) the effects will be the same as those of the Sun in the same places"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000109",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 10",
+   "condition": "A benefic planet occupies the 6th house (and a malefic occupies it)",
+   "interpretation": "The enemies meet with ruin; if a malefic occupies instead, the enemies increase.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if a beuefic pianet occupy the 6th house, the enemies will meet with ruin and if a malefic planet occupy it, the enemies will increase"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000110",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 10",
+   "condition": "A benefic planet occupies the 8th house (and a malefic occupies it)",
+   "interpretation": "The native is freed from dangers to life; if a malefic occupies instead, danger to life increases.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if a benefic planet occupy the 8th house, a person will be freed from dangers to life and if a malefic planet occupy it, danger to life will increase"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000111",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 10",
+   "condition": "A benefic planet occupies the 12th house (and a malefic occupies it)",
+   "interpretation": "There is no loss to the native; if a malefic occupies instead, loss increases.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if a benefic planet occupy the 12th house, there will be no loss to the person and if a malefic planet occupy it, there will be an increase of loss"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000112",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 11",
+   "condition": "A planet to which good effects are assigned occupies its exaltation sign",
+   "interpretation": "The good effects fully come to pass.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the planets to which goad effects have been assigned occupy their exaltation signs, such effects will fully come to pass"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000113",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 11",
+   "condition": "Such a planet occupies its Moolatrikona sign",
+   "interpretation": "Only three-fourths of the good effects come to pass.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If they occupy their Moolatrikona (a) signs, only three-fourths of such effects will come to pass"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000114",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 11",
+   "condition": "Such a planet occupies its own house (Swakshetra)",
+   "interpretation": "Only one-half of the good effects come to pass.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they occupy their own houses, one-half of such effects will come to pass"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000115",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 11",
+   "condition": "Such a planet occupies a friendly sign",
+   "interpretation": "Only one-quarter of the good effects come to pass.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they occupy their friendly signs, one- quarter of such effects will come to pass"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000116",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 11",
+   "condition": "Such a planet occupies an inimical sign",
+   "interpretation": "Less than one-quarter of the good effects come to pass.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they occupy their inimical signs, less than one-quarter of such effects will come to pass"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000117",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 11",
+   "condition": "Such a planet occupies its depression sign or is combust (Astangata)",
+   "interpretation": "The good effects described wholly fail.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if the planets occupy their depression signs or if they happen to be Astangata planets (b], the good effects described will wholly fail"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000118",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 11",
+   "condition": "A planet with bad effects occupies its depression sign or is combust",
+   "interpretation": "The evil effects fully come to pass; the scale is reversed for the other dignities.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the effects be bad, then, if the planets occupy their 194 Brikat Jdtakd. [Cn. XXI. depression signs or if they be Astangata planets, the evil effects will fully come to pass"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000119",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XX (On the Planets in the Bhavas), Sloka 10",
+   "condition": "Planets occupy their exaltation, Moolatrikona, Swakshetra or friendly signs (Garga)",
+   "interpretation": "They promote the Bhavas occupied by them.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "According to Garga, planets in their exaltation, Moolatrikona, Swakshetra or Friendly signs promote the Bhavas occupied by them"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000120",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 1",
+   "condition": "Moon occupies the sign Aries at birth",
+   "interpretation": "The native has: round red eyes, fondness for vegetable food and hot meals, quick relenting, fondness for travels and sexual union, weak knees, no permanent wealth, fondness for fight and women, service under others, disfigured nails and a wounded head, haughtiness, eldest of brothers, a Sakti-shaped line in the hand, fickleness and fear of water.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Aries will have round red-eyes, will be fond of vegetable food and will eat hot meals but in a moderate degree ; will be of a quickly relenting nature, will be fond of travels and of sexual union ; will be of weak knees; will possess no permanent wealth ; will be fond of fight and of women ; will be skilled in serving under other men ; will have dis- figured nails and a wounded head ; will be haughty, will be the eldest of his brothers ; will have lines in his hand of the shape of the weapon known as Sakti; will be fickle- minded and will be afraid of water"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000121",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 2",
+   "condition": "Moon occupies the sign Taurus at birth",
+   "interpretation": "The native has: fine appearance and beautiful gait, large thighs and face, marks on back/face/sides, liberality, endurance of misfortunes, great influence and authority, a large hump on the neck, daughters, phlegmatic affections, separation from kinsmen, wealth and sons, being liked by all, patience, a great eater, fondness for women and attachment to friends.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Taurus will be of fine appearance and of beautiful gait; will possess large thighs and face ; will possess marks on his back, face or sides ; will be liberal in his gifts ; will bear misfortunes ; will possess great influence and authority ; will have a large hump on the neck ; will have daughters ; will suffer from phlegmatic affections ; will be separated from his kinsmen, wealth and sons ; will be liked by all men will be of patient nature ; will be a great eater ; will be fond of women ; will be attached to his friends and will be Jiappy both in middle age and old age"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000122",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 3",
+   "condition": "Moon occupies the sign Gemini at birth",
+   "interpretation": "The native has: fondness for women, skill in sexual union, red eyes, learning in the Sastras, carrying messages, curling hair and a sharp intellect, skill in wit and in discovering the thoughts of others and in game, beautiful features, sweet speech, being a great eater, fondness for music and skill in dance, union with hermaphrodites, an elevated nose.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Gemini will be fond of women, will be skilled in sexual union ; will possess red eyes ; will be learned in the Sastras ; will carry messages ; will possess curling hairs and a sharp intellect ; will be skilled in wit, in discovering the thoughts of other men and in game ; will possess beautiful features ; will be of sweet speech ; will be a great eater ; will be fond of music, and skilled in the rules of dance; will join in sexual union with hermaphrodities ; and will possess an elevated nose"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000123",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 4",
+   "condition": "Moon occupies the sign Cancer at birth",
+   "interpretation": "The native has: walking fast with the body bent, a high hip, subjection to the influence of women, an excellent friend, learning in Astrology, numerous houses, wealth that waxes and wanes like the Moon, shortness, a thick neck, being won over by kind words, attachment to friends and fondness for water and forests.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Cancer will walk fast with his body bent ; will have a high hip ; will be subject to the influence of women ; will have an excellent friend ; will be learned in Astrology ; will have numerous houses ; will have a wealth which will increase and decrease as the Moon ; will be short ; will possess a thick neck ; will be capable of being won over by kind words ; will be attached to his friends and will be fond of water and forests"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000124",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 5",
+   "condition": "Moon occupies the sign Leo at birth",
+   "interpretation": "The native has: an irascible temper, large cheeks, a broad face and brown eyes, very few sons, hatred of women, fondness for animal food, forests and hills, long-continued anger at trifles, pains from hunger, thirst, stomach-ache and tooth-ache as well as mental anxieties, liberality, boldness in fight, fixed principles, haughtiness and attachment to the mother.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Leo will be of irascible temper, of large cheeks, broad face and brotvn eyes; will have very few sons; will hate women ; will be fond of animal food, forests and hills; will continue angry at trifles for a longtime ; will be afflicted with pains caused by hunger, thirst, stomach-ache, tooth-ache as well as purely mental anxieties ; will be liberal in his gifts ; wii be bold in fight ; will be of fixed principles ; will be haughty and attached to his mother"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000125",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 6",
+   "condition": "Moon occupies the sign Virgo at birth",
+   "interpretation": "The native has: lovely eyes and a slow, modest gait, sunken shoulders and arms, living in comfort, a soft body and speech, truthfulness, skill in dance, music, painting and book-making, learning in the Sastras, virtue and intelligence, fondness for sexual union, enjoyment of the house and property of other men, living in foreign lands, sweet speech, daughters and very few sons.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Virgo will have lovely eyes and slow gait through modesty ; will have his shoulders and arms sunk or depressed; will live in comfort ; will have soft body and speech ; will be truthful, will be skilled in dance, music painting and book- making; will be learned in the Sastras; will be viituoijs tt 170 Brihat Jdtakd. [CH. XVII. and intelligent, will be fond of sexual union ; will enjoy .the house and property of other men ; will live in foreign lands ; will be of sweet speech ; and will have daughters and very few sons"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000126",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 7",
+   "condition": "Moon occupies the sign Libra at birth",
+   "interpretation": "The native has: respect for the Devas, Brahmins and holy men, intelligence, never coveting the property of others, learning in the Vedas, subjection to the influence of women, tallness, a raised nose, thin and defective limbs, fondness for travels, riches, being a trader, a Deva name coupled with an excellent surname, sickliness, protecting the family and disgrace from kinsmen.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Libra will respect the Devas, Brahmins, and holy men ; will be in- telligent (a) will never covet the property of other men ; will be learned in the Vedas ; will be subject to the influence of women ; will be tall ; will have a raised nose; will be of thin and defective limbs and fond of travels; will be rich ; will be a trader ; will bear the name of a Deva coupled with an excellent surname granted by a body of learned men ; will be sickly ; will protect his family and will be disgraced and rejected by his kinsmen"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000127",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 8",
+   "condition": "Moon occupies the sign Scorpio at birth",
+   "interpretation": "The native has: broad eyes, a broad breast and round shanks, thighs and knees, separation from parents and preceptors, disease in youth, respect from the king's family, brown colour, absence of a straightforward nature, fish-, Vajrayudha- or bird-shaped lines on hands and feet, and endeavouring to conceal his sins.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Scorpio will have broad eyes, a broad breast and round shanks, thighs and knees ; will be separated from his parents and precep- tors; will be afflicted with diseases when young; will be respected by the king's family ; will be of brown colour; will not be of a straightforward nature ; will have lines in his hand and feet of the shape of the fish, the Vajrayudha or a bird ; and will endeavor to conceal his sins"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000128",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 9",
+   "condition": "Moon occupies the sign Sagittari at birth",
+   "interpretation": "The native has: a long face and neck, inheriting the father's property, liberality, being a literary author, power and skill in speech, large teeth, ears, lips and nose, engaging in numerous works, skill in fine arts, indistinct shoulders, disfigured nails and large arms, a deep and inventive intellect, right understanding, hatred of kinsmen, and yielding only to kind treatment.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Sagittari will have a long face and neck ; will inherit his father's property; will be liberal in his gift ; will be a literary author ; will be powerful and skilled in speech ; will have large teeth, ears, lips and nose, will engage in numerous works ; will be skilled in fine arts ; will have indistinct shoulders, disfigured nails and large ^arms ; will be of a CH. XVII.] tirihat Jdtakd. 171 deep and inventive intellect, will be a man of right under- standing; will hate his kinsmen ; will never yield to com- pulsion but only to kind treatment"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000129",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 10",
+   "condition": "Moon occupies the sign Capricorn at birth",
+   "interpretation": "The native has: ever attached to wife and children, doing deeds of virtue for outward show, weak lower limbs, good eyes and a thin waist, ready understanding, being liked by all and slow at work, not bearing cold, a wandering nature, liberality or power, being a literary author, niggardliness, attachment to old women of low caste, shamelessness and mercilessness.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Capricorn will be ever attached to his wife and children ; will do deeds of virtue for outward show; will have weak lower limbs, good eyes and a thin waist; will readily under- stand what is spoken ; will be liked by all and slow at work ; will not bear cold ; will be of a wandering nature, liberal or powerful and a literary author; will be a nig- gard and will be attached to old women of low caste j will be shameless and merciless"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000130",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 11",
+   "condition": "Moon occupies the sign Aquarius at birth",
+   "interpretation": "The native has: a neck like a camel's, a body covered with muscles, rough and covered with hair, tallness, large feet, thighs, back, buttocks, face and lower belly, deafness, attachment to the wives and property of other men and wicked deeds, rising and falling by turns, fondness for flowers and perfumes, attachment to friends and walking without feeling tired.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Aquarius will have a neck like that of the camel, a body covered with muscles, rough and covered with hair; will be tall ; will have large feet, thighs, back, buttocks, face and lower belly ; will be deaf; will be attached to the wives and property of other men and do wicked deeds ; will rise and fall by turns ; will be fond of flowers and perfumes ; and will be attached to friends and will walk without feeling tired"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000131",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVII (On the Moon in the Several Signs of the Zodiac), Sloka 12",
+   "condition": "Moon occupies the sign Pisces at birth",
+   "interpretation": "The native has: dealing in the produce of the sea, enjoying the property of other men, fondness for wife and clothes, perfect limbs, a bright body, long nose and large head, disgracing enemies, subjection to the influence of women, beautiful eyes, fairness, enjoyment of hidden treasure, riches and learning.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Moon in sign Pisces will be a dealer in the produce of the sea and enjoy the property of other men ; will be fond of his wife and clothes will have perfect limbs, a bright body, long nose and large head, will put his enemies to disgrace, will be sub- ject to the influence of women, will have beautiful eyes, and will be fair; will enjoy hidden treasure; will be rich, and learned"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000132",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 1",
+   "condition": "Sun occupies the sign Aries at birth",
+   "interpretation": "The native has: wide-spread fame, wandering habits, small wealth and carrying weapons (when not in the exaltation degree).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in Aries but not in its exaltation degree (a^will be of wide-spread fame, abil- ty of wandering habits, possessed of small wealth and will carry weapons"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000133",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 1",
+   "condition": "Sun occupies the sign Taurus at birth",
+   "interpretation": "The native has: dealing in clothes, perfumes and other articles, hatred of women and skill in vocal and instrumental music.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in sign Taurus will deal in clothes, perfumes and other articles, will hate women and will be skilled in music, vocal and instrumental"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000134",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 2",
+   "condition": "Sun occupies the sign Gemini at birth",
+   "interpretation": "The native has: learning in grammar, being an Astrologer and riches.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in sign Gemini will be learned in grammar"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000135",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 2",
+   "condition": "Sun occupies the sign Cancer at birth",
+   "interpretation": "The native has: independence and fierceness, poverty, doing the work of other people and suffering the fatigue of foot-journeys.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in Cancer will be in* dependent and fierce, poor, will do the work of other people and will suffer fiolit the fatigue of foot -journey"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000136",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 2",
+   "condition": "Sun occupies the sign Leo at birth",
+   "interpretation": "The native has: fondness for living in forests, mountains and cow-sheds, power and foolishness.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in sign Leo will be fond of living in forests, mountains and cow-sheds, will be powerful and will be a fool"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000137",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 2",
+   "condition": "Sun occupies the sign Virgo at birth",
+   "interpretation": "The native has: skill in writing, painting, literary productions, mathematics and worldly knowledge, and a body resembling a woman's.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in sign Virgo will be skilled in writing, painting, in literary productions, in mathematics and in worldly knowledge, and will possess a body resembling that of a woman"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000138",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 3",
+   "condition": "Sun occupies the sign Libra at birth",
+   "interpretation": "The native has: fondness for or manufacture of liquor, a wandering nature, alchemy and wicked deeds.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in sign Libra will be fond of liquor or will manufacture it, will be of a wandering nature, will be an alchemist and will do wicked deeds"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000139",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 3",
+   "condition": "Sun occupies the sign Scorpio at birth",
+   "interpretation": "The native has: a fierce nature, thoughtless engagement in work, earning money by acts connected with poison, and vast learning in the use of arms.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in sign Scorpio will be of a fierce nature, will thoughtlessly engage in work, will earn money by acts connected with poison (<?), and will be vastly learned in the use of arms"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000140",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 3",
+   "condition": "Sun occupies the sign Sagittari at birth",
+   "interpretation": "The native has: respect from sages, riches, independence and learning in medicine and sculpture.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in Sagittari will be res- pected by sages, will be rich and independent and will be learned in medicine and sculpture"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000141",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 3",
+   "condition": "Sun occupies the sign Capricorn at birth",
+   "interpretation": "The native has: engagement in deeds unsuited to his rank, ignorance, dealing in mean articles, small wealth, avarice and enjoyment of the property of other men.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in sign Capricorn will engage in deeds unsuited to his rank in life, will be igno- rant, will deal in mean articles, will possess small wealth, will be avaricious and will enjoy the property of other men"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000142",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 4",
+   "condition": "Sun occupies the sign Aquarius at birth",
+   "interpretation": "The native has: engagement in deeds unsuited to his rank, poverty and absence of sons and property.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in sign Aquarius will engage in deeds unsuited to his rank in life, will be poor and will have no sons and no property"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000143",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XVIII (On the Sun, Mars and other Planets in the several Signs of the Zodiac), Sloka 4",
+   "condition": "Sun occupies the sign Pisces at birth",
+   "interpretation": "The native has: riches from dealing in the produce of water and respect from women.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born with the Sun in sign Pisces will be- come rich by dealing in the produce of water"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000144",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 1",
+   "condition": "Moon occupies Aries and is aspected by Jupiter",
+   "interpretation": "The native resembles a king.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if by Jupiter, he will resemble a king"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000145",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 1",
+   "condition": "Moon occupies Aries and is aspected by Venus",
+   "interpretation": "The native is a man of good conduct (or a trader according to another reading).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if by Venus, he will be a man of good conduct"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000146",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 1",
+   "condition": "Moon occupies Aries and is aspected by Saturn",
+   "interpretation": "The native becomes a thief.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if by Saturn, he will be a thief"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000147",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 1",
+   "condition": "Moon occupies Aries and is aspected by the Sun",
+   "interpretation": "The native becomes poor.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "and if by the Sun, he will be poor"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000148",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 1",
+   "condition": "Moon occupies Taurus and is aspected by Mars",
+   "interpretation": "The native becomes poor.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If at the time of birth the Moon occupy sign Taurus and be aspected by Mars, the person will be poor"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000149",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 2",
+   "condition": "Moon occupies Cancer and is aspected by Venus",
+   "interpretation": "The native becomes a king.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if by Venus, he will be a king"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000150",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 3",
+   "condition": "Moon occupies Capricorn and is aspected by Mercury",
+   "interpretation": "The native becomes the king of kings.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "and be aspected by Mercury, the person will be the king of kings"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000151",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 3",
+   "condition": "Moon occupies Pisces and is aspected by Saturn, the Sun or Mars",
+   "interpretation": "The native does wicked deeds.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if by Saturn, the Sun or Mars, he will do wicked deeds"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000152",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 4",
+   "condition": "Moon occupies the Solar or Lunar hora of a sign and is aspected by planets in the corresponding hora",
+   "interpretation": "She produces benefic effects.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "the Moon occupy the Solar or Lunar hora of a sign, she will produce benefic effects"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000153",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIX (On Planetary Aspects), Sloka 4",
+   "condition": "Moon is aspected by the lord of the Drekkana she occupies, or by lords of planets in friendly signs",
+   "interpretation": "She produces benefic effects (malefic if the aspecting lord is malefic or in an inimical sign).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the Moon be aspected (1) by the lord of the Drekkaua occupied by her (3), or (2) by the Lords of planets occupying friendly signs (c), she wijl produce beuefic effects"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000154",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Aries (other than a Vargottama Navamsa)",
+   "interpretation": "The native will be a thief.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born when the rising Navamsa (a) is that of Aries, will be a thief"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000155",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Taurus (other than a Vargottama Navamsa)",
+   "interpretation": "The native enjoys away his earnings.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Taurus, he will enjoy away his earnings"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000156",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Gemini (other than a Vargottama Navamsa)",
+   "interpretation": "The native is learned.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Gemini, the person will be learned"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000157",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Cancer (other than a Vargottama Navamsa)",
+   "interpretation": "The native is wealthy.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Cancer, he will be wealthy"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000158",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Leo (other than a Vargottama Navamsa)",
+   "interpretation": "The native is a king.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Leo, he will be a king"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000159",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Virgo (other than a Vargottama Navamsa)",
+   "interpretation": "The native is a hermaphrodite.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Virgo, he will be hermaphrodite"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000160",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Libra (other than a Vargottama Navamsa)",
+   "interpretation": "The native is bold in fight.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Libra, he will be bold in fight"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000161",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Scorpio (other than a Vargottama Navamsa)",
+   "interpretation": "The native earns his livelihood by carrying loads.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Scorpio, he will earn his livelihood by carrying loads"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000162",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Sagittari (other than a Vargottama Navamsa)",
+   "interpretation": "The native becomes a slave.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Sagittari, he will become a slave"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000163",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Capricorn (other than a Vargottama Navamsa)",
+   "interpretation": "The native is a sinner.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Capricorn he will be a sinner"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000164",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Aquarius (other than a Vargottama Navamsa)",
+   "interpretation": "The native is wicked.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Aquarius, he will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000165",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is that of Pisces (other than a Vargottama Navamsa)",
+   "interpretation": "The native is fearless.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "when it is that of Pisces, he will be fearless"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000166",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 7",
+   "condition": "The rising Navamsa is at the same time a Vargottama Navamsa",
+   "interpretation": "The native becomes the chief of the respective class of persons (e.g. chief of thieves).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "But if the rising Navamsa be at the same time a Vargottama Navamsa (b) the person born will be the chief of the respective classes of persons mentioned"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000167",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 6",
+   "condition": "Moon occupies a Vyala (serpent) Drekkana",
+   "interpretation": "The native is wicked.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "the Moon occupy a Vyala (serpent) Drekkana (c) the person will be wicked"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000168",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 6",
+   "condition": "Moon occupies an Ayudha (weapon) Drekkana",
+   "interpretation": "The native does deeds of torture.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if she occupy an Ayudha (weapon) Drekkana (d) the person will do deeds of torture"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000169",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 6",
+   "condition": "Moon occupies a Chatushpad (quadruped) Drekkana",
+   "interpretation": "The native cohabits with his preceptor's wife.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if she occupy a Chatushpad (quadruped) Drekkana (e) the person will cohabit with his preceptor's wife"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000170",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXI (On the Planets in the several Vargas), Sloka 6",
+   "condition": "Moon occupies a Pakshi (bird) Drekkana",
+   "interpretation": "The native is of wandering habits.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if she occupy a Pakshi (bird) Drekkaua (/) the person will be of wandering habits"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000171",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 11",
+   "condition": "All the planets occupy the Ascendant and the 7th house",
+   "interpretation": "The native lives by means of carts, is afflicted with diseases and has a mean wife.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "a person born under a Sakata yoga will live by means of carts, will be afflicted with diseases, and will have a mean wife"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000172",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 11",
+   "condition": "All the planets occupy the 4th and the 10th house",
+   "interpretation": "The native lives by carrying messages, is fond of travels and causes quarrels.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "a person born under a Vihaga yoga will live by carrying messages, will be fond of travels and will cause quarrels"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000173",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 11",
+   "condition": "All the planets occupy the Ascendant, the 5th and the 9th house",
+   "interpretation": "The native is happy in the latter end of life.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "a person born under a Sringataka yoga will be happy in the latter end of life"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000174",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 11",
+   "condition": "All the planets occupy the triangular houses (other than the 1st, 5th and 9th)",
+   "interpretation": "The native tills lands.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "a person born under a Hala yoga will till lands"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000175",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 11",
+   "condition": "Benefic planets occupy the Ascendant and the 7th while malefics occupy the 4th and 10th",
+   "interpretation": "The native is happy at the beginning and end of life, is a general favourite and is bold in fight.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born under a Vajrayoga will be happy both at the beginning and end of life, will be a general favourite and will be bold in fight"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000176",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 11",
+   "condition": "Malefic planets occupy the Ascendant and the 7th while benefics occupy the 4th and 10th",
+   "interpretation": "The native is powerful and happy at the middle of life.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born in Yava yoga will be powerful and will be happy at the middle of life"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000177",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 11",
+   "condition": "All the planets occupy the four Kendras",
+   "interpretation": "The native is of great renown, greatly happy and possessed of many attainments.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born under a Padma (Karnala) yoga will be of great renown, will be greatly happy and possessed of many attainments"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000178",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 11",
+   "condition": "All the planets occupy the four Panaphara or the four Apoklima houses",
+   "interpretation": "The native lives in poor comfort for a long time, buries his wealth underground and is a miser.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born under a Vapi yoga will live in poor comfort for a long time, will bury his wealth under ground and will be a miser"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000179",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XII (On Nabhasa Yogas), Sloka 11",
+   "condition": "All the planets occupy a single sign",
+   "interpretation": "The native is poor, dirty, ignorant, addicted to low deeds, unskilled in work and ever wandering from place to place.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born under a Gola yoga will be poor, dirty, ignorant, addicted to low deeds, unskilled in work, and will ever be wandering from place to place"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000180",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 7",
+   "condition": "The yoga planet (2nd/12th from the Moon) is Mars",
+   "interpretation": "The native is active, fond of fight, wealthy and engages in deeds without thought.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the yoga planet be Mars, the person will be active, fond of fight, wealthy, and will engage in deeds without thought"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000181",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 7",
+   "condition": "The yoga planet (2nd/12th from the Moon) is Mercury",
+   "interpretation": "The native is skilled in work, of good speech and learned in the arts.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the yoga planet be Mercury, the person will be skilled in work, will be of good speech and learned in the arts"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000182",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 7",
+   "condition": "The yoga planet (2nd/12th from the Moon) is Jupiter",
+   "interpretation": "The native is wealthy and virtuous, lives ever in comfort and is respected by the king.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the yoga planet be Jupite^ the person will be wealthy and virtuous, will live for ever in comfort and will be respected by the king"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000183",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIII (On Chandra (Lunar) Yogas), Sloka 8",
+   "condition": "The yoga planet (2nd/12th from the Moon) is Saturn",
+   "interpretation": "The native enjoys the wealth, property and servants of others, engages in various deeds and is the chief of parties of men.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the yoga planet be Saturn, the person will enjoy wealth, property and servants of others, will engage in various deeds and will be the chief of parties of men"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000184",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 1",
+   "condition": "Sun and Mars occupy the same sign at birth",
+   "interpretation": "The native is addicted to sinful deeds.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if the Sun and Mars occupy a sign together, the person will be addicted to sinful deeds"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000185",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 1",
+   "condition": "Sun and Venus occupy the same sign at birth",
+   "interpretation": "The native gains money by engaging in public sports and by the use of weapons.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if the Sun and Venus occupy a sign together, the person will gain money by engaging in public sports and by the use of weapons"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000186",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 1",
+   "condition": "Sun and Saturn occupy the same sign at birth",
+   "interpretation": "The native is skilled in metal work and in earthenware.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if the Sun and Saturn occupy a sign together, the person will be skilled in metal work and in earthen-ware"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000187",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 2",
+   "condition": "Moon and Mercury occupy the same sign at birth",
+   "interpretation": "The native is of sweet speech, skilled in literary interpretation and becomes popular and famous.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they be the Moon and Mercury, the person will be of sweet speech, skilled in literary interpretation and will become popular and famous"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000188",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 2",
+   "condition": "Moon and Venus occupy the same sign at birth",
+   "interpretation": "The native is skilled in cloth work (weaving, stitching, dyeing, buying and selling cloths).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they be the Moon and Venus, the person will be skilled in cloth work"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000189",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 3",
+   "condition": "Mars and Mercury occupy the same sign at birth",
+   "interpretation": "The native deals in roots and the like, in oil and in works of art, and is skilled in duels.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "be Mars and Mercury, the person will deal in roots and the like (ai), in oil, in works of art and will be skilled in duels"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000190",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XIV (On Double Planetary Yogas), Sloka 3",
+   "condition": "Mars and Venus occupy the same sign at birth",
+   "interpretation": "The native protects cows, engages in duels, is skilled in work, indulges in sexual union with the wives of other men and is a gambler.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if they be Mars and Venus, the person will protect cows, will engage in duels, will be skilled in work, will indulge in sexual union with the wives of other men and will be a gambler"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000191",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XV (On Ascetic Yogas), Sloka 1",
+   "condition": "Four or more powerful planets occupy a single sign of the Zodiac",
+   "interpretation": "The native becomes an ascetic of the class (Sakya, Ajivika, Bhikshuka, Vriddhasravaka, Chakra, Nirgrandha or Vanyasana) corresponding to the most powerful planet of the group (Mars, Mercury, Jupiter, Moon, Venus, Saturn or Sun respectively).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "A person born when four or more (a) powerful (d) planets occupy a single sign of the Zodiac becomes an ascetic of the Sakya, Ajivika, Bhikshuka, Vriddhasravaka, Chakra, Nirgrandha or Vanyasana class according as the most powerful planet of the group is Mars, Mercury, Jupiter, the Moon, Venus, Saturn or the Sun"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000192",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XV (On Ascetic Yogas), Sloka 3",
+   "condition": "The lord of the Moon's sign aspects Saturn and is not aspected by any other planet",
+   "interpretation": "The native becomes an ascetic.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the lord of the sign occupied by the Moon as- pects Saturn and be not aspected by any other planet"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000193",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXII (On Miscellaneous Yogas), Sloka 1",
+   "condition": "A planet occupies the 10th house from another planet",
+   "interpretation": "It is the special Karaka (helper) planet of that planet (when both occupy Kendras from the Ascendant).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "a planet occupying the 10th house from another planet is said to be the special Karaka of that planet"
+  },
+  {
+   "rule_id": "JYO-PAR-BJ-000194",
+   "source": "Brihat Jataka (Varahamihira)",
+   "text_reference": "Chapter XXII (On Miscellaneous Yogas), Sloka 5",
+   "condition": "The lord of a dasa period occupies a Prishtodaya sign",
+   "interpretation": "It produces its effects at the end of the period (Sirodaya = at the commencement; Sira-Prishtodaya = in the middle).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "if at the time of commencement of a dasa period the lord of such period happy to occupy a Prishtodaya sign, he will produce his effects (a) at the end of the period"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000001",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XV (On the Nakshatras), verse 2",
+   "condition": "Person born on the lunar day of Rohini (Kohini).",
+   "interpretation": "The native will be devout, a merchant or ruler, rich, a Yogi or driver, and possessor of cows, cattle and water animals.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "2* Those who are born on the lanar day of Kohini will be devout men, merchants, rulers, rich men. Yogis, drivers^ or men possessed of cows, cattle and the animals of water"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000002",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XV (On the Nakshatras), verse 4",
+   "condition": "Person born on the lunar day of Ardra (Ardta).",
+   "interpretation": "The native will delight in killing, torturing, lying, adultery and thieving (later: dealings in pod-grains, black magic, sorcery and exorcism).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "4. Those who are born on the lunar day of Ardta will delight in killing, torturing, lying, in adultery, thieving"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000003",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XV (On the Nakshatras), verse 6",
+   "condition": "Person born on the lunar day of Pushya (Posliya).",
+   "interpretation": "The native will deal in barley, wheat, rice, sugar-cane and forest produce; will be a minister or ruler, live by water, be a Sadhu and delight in sacrificial rites.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "6. Those who. are born on the lenar day of Posliya will be dealers in barley, wheat, rice, sugar-can ea and in the produce of the forest"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000004",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XV (On the Nakshatras), verse 17",
+   "condition": "Person born on the lunar day of Mula (Moola).",
+   "interpretation": "The native will be a druggist, head of men, dealer in flowers, roots, fruits and seeds; will be rich and delight in garden work.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "17. Those who are born on the lunar day of Moola wilt be druggists^ heads of roen^ dealers in flowers^ roots^ fruits and seeds"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000005",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LIV (On the Nakshatras or the Moon in the Asterisms), verse 2 (second half)",
+   "condition": "Person born when the Moon passes through Rohini.",
+   "interpretation": "The native will be truthful, non-covetous of others' property, cleanly, of sweet speech, firm views and fine appearance.",
+   "exceptions": "Chapter note: effects fully come to pass only if the Moon be powerful.",
+   "timing": "",
+   "source_quote": "A person born when the Moon passes through the asterism of Rohini will bo truthful, will not oovet the property of other men, will be of cleanly habits, of swe^t speech, of tirm views and of tine appearance."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000006",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LIV (On the Nakshatras or the Moon in the Asterisms), verse 7 (second half)",
+   "condition": "Person born when the Moon passes through Hasta.",
+   "interpretation": "The native will be of active habits, full of resources, shameless, merciless, a thief and a drunkard.",
+   "exceptions": "Chapter note: effects fully come to pass only if the Moon be powerful.",
+   "timing": "",
+   "source_quote": "A person born when the Moon passes through the asterism of Hasta will be of active habits, full of resoarccP, shameless, merciless, a thief and a drunkard."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000007",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LIV (On the Nakshatras or the Moon in the Asterisms), verse 11 (second half)",
+   "condition": "Person born when the Moon passes through Uttara Ashadha.",
+   "interpretation": "The native will be obedient, learned in the rules of virtue, possess many friends, be grateful, return favors and be generally liked.",
+   "exceptions": "Chapter note: effects fully come to pass only if the Moon be powerful.",
+   "timing": "",
+   "source_quote": "A parson born when the Moon passes through the asterism of U. Ashadha will be obedient, will be learned in the rules of virtue, will possess many friends"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000008",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LIV (On the Nakshatras or the Moon in the Asterisms), verse 14 (second half)",
+   "condition": "Person born when the Moon passes through Revati.",
+   "interpretation": "The native will possess perfect limbs, amiable manners, deep learning, will never covet others' property and will be rich.",
+   "exceptions": "Chapter note: effects fully come to pass only if the Moon be powerful.",
+   "timing": "",
+   "source_quote": "will be deeply learned, will never covet the property of other persons and will be rich."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000009",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XVII (On Planetary Conjunctions), verse 4",
+   "condition": "Planets in Bheda conjunction (disc of one planet eclipsed by the other).",
+   "interpretation": "There will be drought in the land; friends and persons of great families will turn into enemies. (Ullekha conjunction in same verse: wars, princes quarrel, abundance of good food.)",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "4* If the planets shotild be in Bheda conjunction there will be drought in the land ; friends and persons of great families will tnrn into enemies"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000010",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XVII (On Planetary Conjunctions), verse 5",
+   "condition": "Planets in Amsumardana conjunction (light of one mixes with light of the other).",
+   "interpretation": "Kings will be at war and mankind will suffer from weapons, disease and hunger. (Apasavya conjunction: rulers at war with one another.)",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "5. If the planets should be in Amsuvimarda conjunction^ kings will be at war and mankind will suffer from weapons^ from disease and from hunger"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000011",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XVII (On Planetary Conjunctions), verse 7",
+   "condition": "A planet defeated in a planetary conjunction (Yuddha).",
+   "interpretation": "The defeated planet causes suffering to the persons and objects it represents; if triumphant, those objects prosper.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "The planet that suffers defeat§ in conjunction will cause suffering to the objects it represents ; but if triumphantj the objects will prosper*"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000012",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XVII (On Planetary Conjunctions), verse 11",
+   "condition": "Both planets in conjunction equally bright, large and shining (Samagama, a mere meeting).",
+   "interpretation": "There is mutual liking between the planets and hence between the persons and objects they represent; if both planets are otherwise, those persons and objects perish.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "11. If both planets should be equally bright, large and shining, the conjunction is known as Samagama — mere meet- ing as opposed to a meeting in fight. In such cases there is a mutual liking between the planets — and hence also between the persons and objects they represent"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000013",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XVII (On Planetary Conjunctions), verse 13",
+   "condition": "Mars suffers defeat in conjunction with Jupiter.",
+   "interpretation": "The Bahlikas, travellers and persons that live by fire will suffer.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "13* If Mars should snffer defeat in his coojanotion with Jupiter^ the Balhikas^ travellers and persons that live by fire will saffer"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000014",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XVIII (On the Moon's Conjunction with the Planets), verse 1",
+   "condition": "Moon passes to the north (Pradakshina) or to the south of the constellations and planets.",
+   "interpretation": "Northward passage (Pradakshina) causes prosperity to mankind; southward passage causes misery.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "She will then cause prosperity to mankind; if on the other hand the moon should pass to the south of the stars and planets she will cause misery."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000015",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XVIII (On the Moon's Conjunction with the Planets), verse 7",
+   "condition": "Moon passes north or south of constellations and planets, suffering in no way.",
+   "interpretation": "The objects and persons presided over by the planets and stars prosper when the Moon passes north of them and suffer miseries when she passes south.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "7* Generally if the Moon, sufiering in no way, should pass to the north of the constellations and planets, the objects and persons presided oyer by them will prosper ; if she should pass to their South, the same objects and persons will suffer miseries*"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000016",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XIX (On Planetary Years), verse 1",
+   "condition": "The Sun is lord of the year (month or day).",
+   "interpretation": "Crops will be sparse; forests full of wild carnivorous animals; springs yield little water; rivers fall; diseases and medicine gain little strength.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "1. If the Sun should be the lord of the year, month op day> there will be crops here and there> the forests will be fall of wild, carnivorous animals seeking for prey; springs will yield but little water; rivers will fall; and diseases and medicine will not gain much in strength."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000017",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XIX (On Planetary Years), verse 4",
+   "condition": "The Moon is lord of the year.",
+   "interpretation": "The sky will fill with mountain-like clouds of the color of black cobra, collyrium or bee, filling the whole Earth with water and the sky with thunder (abundant rain; later verses: thriving crops, cows yielding abundant milk, flourishing towns and mines).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "4. If the Moon should be the lord of the year, the sky will be filled with clouds moving like mountains and of the color of black cobra, collyrium or the bee and filling the whole Earth with water and the sky with the roar of thunder."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000018",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XIX (On Planetary Years), verse 13",
+   "condition": "Jupiter is lord of the year.",
+   "interpretation": "The sound of Vedic hymns chanted by Brahmins in sacrificial rites fills the sky, distressing enemies of the rites and bringing joy to the Devas (later verses: abundant crops, thriving elephants/horses/cows, wealth, just rulers).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "13* If Japiter should be the lord of the year^ the sound of Vedic hymns chanted aloud by Brahmins in sacdficial rites will fill the sky^ cause distress to the enemies of the rites and bring joy to the minds of the Devas that partake of the offerings*"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000019",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XIX (On Planetary Years), verse 19",
+   "condition": "Saturn is lord of the year.",
+   "interpretation": "The land will suffer from wicked men, robbers and big wars; cows perish; wealth disappears; cries of mourning in civil strife; severe epidemics.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "19. If Saturn shonld be the lord of the year, the land will suffer from wicked men, bands of robbers and big wars; cows will perish; wealth will disappear; there will be heard"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000020",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XIX (On Planetary Years), footnote to chapter",
+   "condition": "Determination of the regent (lord) of the year.",
+   "interpretation": "The planet ruling the week-day on which the new-moon falls in the lunar month of Chaitra is the regent of the year which then commences.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "The rale is that the planet in whose week day the newomoon falls in the lunar month of Chaitra is the regent of the year which then oommeneM*"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000021",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XX (On Planetary Meetings), verse 2",
+   "condition": "Planets meet so as to form a circle, bow, triangle, rod, citadel, lance or Vajrayudha.",
+   "interpretation": "Mankind will suffer from starvation, drought and war.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "2. If when the planets meet so as to form a circle, a bow, a triangle, a rod, a citadel, a lance or a Yajrayudhaj; man- kind will suffer from starvation, from drought and from war."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000022",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XX (On Planetary Meetings), verse 9",
+   "condition": "Planetary meeting of the Sammoha or Kosa type (Sammoha: 4-5 Poura and Yayi planets with Rahu or Ketu; Kosa: Saturn and Jupiter meeting with other planets joining).",
+   "interpretation": "The effects of Sammoha and Kosa meetings are disastrous in character.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "the effects of the Samoioha and Kosa meetings are disastroas in their character"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000023",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LVII (On the Effects of Planetary Motions), verse 4",
+   "condition": "Any planet transits the 11th house from the Moon (sign occupied by the Moon at birth).",
+   "interpretation": "All the planets produce benefic effects when passing through the 11th house from the Moon.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "All the planets produce benefic effects when they pass through the 11th house from the Moon."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000024",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LVII (On the Effects of Planetary Motions), verse 7",
+   "condition": "Sun transits the 10th house from the Moon (sign occupied by the Moon at birth).",
+   "interpretation": "The person will achieve great success and gain his object.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "When the Sun pas- ses through the lOtli house from the ifoon, the person will achieve great success and will gain his object."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000025",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LVII (On the Effects of Planetary Motions), verse 27",
+   "condition": "Jupiter transits the 5th house from the Moon (sign occupied by the Moon at birth).",
+   "interpretation": "The person will get servants, prosperity, sons, elephants, horses, bullocks, gold, towns, houses, women, cloths, gems and good qualities.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "27. When Jupiter passes through the 5th house from the Moon, the person will got servants, prosperity, sons, elephants, horse.s, bullocks, gold, towns, houses^ women, cloths, gems and good qualities."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000026",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LVII (On the Effects of Planetary Motions), verse 32",
+   "condition": "Venus transits the sign occupied by the Moon at birth.",
+   "interpretation": "The person will enjoy excellent perfumes, flowers, cloths, houses, bed, meals and women.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "32. \"W hen Venus passes through the sign occupied by the Moon at the time of birth of a persoui such poraon will enjoy excellent perfumes, flowers, cloths, housesjbed,"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000027",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LVII (On the Effects of Planetary Motions), verse 39",
+   "condition": "Saturn transits the sign occupied by the Moon at birth.",
+   "interpretation": "The person will suffer from poison and fire, quit his kinsmen, suffer imprisonment and torture, travel to foreign lands, lose wealth and sons, and suffer from foot-journey fatigue and humiliation.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "When Saturn passes through the sign occupied by the Moon at the time of birth of a person, such person will suffer from poison and from fire"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000028",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LVII (On the Effects of Planetary Motions), verse 49",
+   "condition": "Timing of effects within a sign's transit.",
+   "interpretation": "The Sun and Mars produce their effects when passing through the first half of a sign; the Moon and Saturn produce their effects when moving through the second half of a sign.",
+   "exceptions": "",
+   "timing": "Within-sign timing of transit effects.",
+   "source_quote": "49. The Sun and Mars produce their effects when passing throngh the first half of a sign ; the Moon and Saturn produce their effects when moving through the 2nd b«.lf of a sign."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000029",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LVII (On the Effects of Planetary Motions), verse 53",
+   "condition": "A planet occupies its depression sign, or an inimical sign, or is Astangata (combust), or is aspected by an inimical planet.",
+   "interpretation": "The good effects assigned to that planet will fail; the person can as little enjoy them as the blind can enjoy the beauties of a woman.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "53. The good effects assigned to a planet will fail if such planet occupies his depression sign or an inimical sign orif he be an Astangataplanet or if he be aspected by an inimical planet"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000030",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LVII (On the Effects of Planetary Motions), verse 56",
+   "condition": "A planet occupies the same house as the Moon.",
+   "interpretation": "The Moon partakes of the character of that planet, just as the face assumes the character of the mind.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "66. The Moon partakes of the character of the planet who occupies the same house with her— just in the same way as the face assumes the character of the mind."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000031",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. L (On Effective Periods), verse 1",
+   "condition": "Effects indicated by phenomena connected with the Sun, Moon, Mars, Mercury or Jupiter.",
+   "interpretation": "Effects occur: Sun after a fortnight; Moon after a month; Mars after the period of its retrograde motion; Mercury before its disappearance; Jupiter after a year.",
+   "exceptions": "",
+   "timing": "Effect-delay periods per planet.",
+   "source_quote": "1. In the case of the Sun, the effects will ocoar after a fortnight; in the case of the Moon, after a month; in the case of Mars after the same period as that stated for tho retrograde motion of planets; in the case of Mercury the effects will occur befoie his disappearance aud in the case of Jupiter, after a year,"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000032",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. L (On Effective Periods), verse 2",
+   "condition": "Effects indicated by phenomena connected with Venus, Saturn or Rahu.",
+   "interpretation": "Effects occur: Venus after 6 months; Saturn after a year; Rahu after 6 months.",
+   "exceptions": "",
+   "timing": "Effect-delay periods per planet.",
+   "source_quote": "2. In tho case of Venus, the effects will occur afker 6 months ; in the case of Saturn after a year and in the case of Rahu after 6months."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000033",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. L (On Effective Periods), verse 14",
+   "condition": "Portentous phenomena occur in the nakshatras from Aswini (Aswini, Bharani, Krittika, Rohini, Mrigasirsha, Ardra, Punarvasu, Pushya).",
+   "interpretation": "Effects are felt after 9, 1, 8, 1, 1, 6, 3 and 3 months respectively; effects of phenomena in Aslesha are felt that same day.",
+   "exceptions": "",
+   "timing": "Nakshatra-based effect-delay periods.",
+   "source_quote": "14. Effects of phenomena occurring in the eight con. stellations from Aswini will be felt after 9, 1, 8, 1, 1, 6, 3, and 3 months respectively and the effects of those occurring in the constellation of Aslesha will be felt that same day."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000034",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LVI (On Marriages), verse 1",
+   "condition": "At the time of marriage the rising sign is occupied by the Sun or Mars.",
+   "interpretation": "The woman will become a widow. (Same verse: Rahu in rising sign - son dies; Saturn - poverty; Venus, Mercury or Jupiter - the woman remains chaste; Moon - the woman dies early.)",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "1. If at the time of marriage the rising sign be occu- pied by the Sun or Mars, the woman will become a widow"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000035",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LVI (On Marriages), verse 2",
+   "condition": "At the time of marriage the 2nd house from the ascendant is occupied by Sun, Saturn, Rahu or Mars.",
+   "interpretation": "There will be much suffering from poverty. (Same verse: Jupiter, Venus or Mercury in 2nd - the woman becomes rich and not a widow; Moon - many sons.)",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "2. If at the time of marriage, the 2nd house from the ascendant be occupied by the Sun, Saturn, Rahu or Mars there will be much suffering from poverty"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000036",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. LIII (On Marriage Lagnas and Nakshatras), verse 1",
+   "condition": "Auspicious nakshatras for marriage: the Moon passes through Rohini, U. Phalguni, U. Ashadha, U. Bhadrapada, Revati, Mrigasirsha, Mula, Anuradha, Magha, Hasta or Swati.",
+   "interpretation": "Marriages shall take place at these times (also when rising sign is Virgo, Libra or Gemini; benefics in houses other than 7th/8th/12th; Moon in 2nd, 3rd or 11th; malefics in 3rd, 6th, 8th, 11th; Venus not in 6th; Mars not in 8th).",
+   "exceptions": "Exclusions in verse 2: not Vyatipada/Vaidhriti yoga, not Vishti karana, not Rikta lunar day, not a malefic planet's week-day, not Dakshinayana, not Chaitra or Pousha month.",
+   "timing": "",
+   "source_quote": "Marriages shall take place when the Moon passes through the asterism of Rohini, U. Plialguni, U. Ashadha, U. Bhadrapada, Revati, Mrigasirsha, Mula, Anuradha, Magha, Ilasta or Swati"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000037",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XXVIII (On Immediate Rain), verse 1",
+   "condition": "In the rainy season, when asked about rain: the Moon is in a watery sign (Cancer, Aquarius, Pisces, latter half of Virgo and Capricorn) and that sign is the rising, 4th, 7th or 10th sign, during the light half of the month.",
+   "interpretation": "There will be abundance of immediate rain. (Dark half: Moon in watery sign within sight of benefics - abundant rain; within sight of malefics - slight rain. Same rules apply to Venus as to the Moon.)",
+   "exceptions": "In the dark half of the month, aspect of benefic/malefic planets modifies the result.",
+   "timing": "",
+   "source_quote": "the Moon should be in one of the watery siccus* and if that sigrn should at the same time be either the rising sign or the fourth, the seventh or the tenth sign from it, it being then the light half of the month, there will be abund- ance of immediate rain"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000038",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XL (On Sasya Jataka or Vegetable Horoscopy), verse 2",
+   "condition": "When the Sun enters Scorpio, benefic planets occupy Scorpio or the 4th, 7th or 10th house from it, or those four houses are aspected by benefics.",
+   "interpretation": "The greeshma (summer) crops will thrive.",
+   "exceptions": "Autumnal crops judged from sign Taurus when the Sun enters it (verse 12).",
+   "timing": "",
+   "source_quote": "If at the time when the Sun enters the sign Scorpio, benefic planets should occupy the said sign, or the fourth, seventh or tenth house from it, or if these four houses should be within sight of beuefic planets, the greeshma or summer crops will thrive*"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000039",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XL (On Sasya Jataka or Vegetable Horoscopy), verse 8",
+   "condition": "When the Sun is in Scorpio, malefic planets are on both sides (flanking).",
+   "interpretation": "Crops will be injured. (Same verse: a malefic occupying the 7th house Taurus - crops suffer blight.)",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If, when the Sun is in Scorpio, there should be male- fic planets on both sides, crops will be injured"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000040",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. X (On Saturn), verse 1",
+   "condition": "Saturn's disc appears glossy and his course lies through Sravana, Swati, Hasta, Ardra, Bharani or Poorvaphalguni.",
+   "interpretation": "The Earth will be covered with water (heavy rains/flooding).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "1 . If the disc of Saturn should appear glossy and if his course should lie through the constellations of Srayana, Swati, Hasta, A.rdra, Bharani, or Poorvaphalguui, the Earth will be covered with water."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000041",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. X (On Saturn), verse 20",
+   "condition": "Saturn appears variegated, yellow, blood-colored or ashy.",
+   "interpretation": "Variegated: birds perish; yellow: fear of hunger; blood color: wars in the land; ashy: mankind very much at strife.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "20. If Saturn should appear variegated in color, birds will perish ; if yellow, there will be fear from hunger ; if of blood color, there will be wars in the land and if of ashy color, mankind will be very much at strife."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000042",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. VIII (On Jupiter), verse 5",
+   "condition": "Jupiter's year named Pousha (Jupiter reappears in Mrigasirsha or Ardra after conjunction with the Sun).",
+   "interpretation": "Mankind will be happy; princes cease their enmity; price of food crops becomes cheap doubly or trebly; increase of ceremonies to secure special benefits.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "5. In the Pousha year of Jupiter mankind will be happy; princes will cease their enmity to one another; the price of food crops will become cheap doubly or tribly and there wilj be an increase of ceremonies to secure special benefits."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000043",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. VIII (On Jupiter), verse 6",
+   "condition": "Jupiter's year named Magha (Jupiter reappears in P. Phalguni, U. Phalguni or Hasta).",
+   "interpretation": "There will be an increase of respect to fathers; all creatures happy; health and rain prevail; the price of food grains will fall; mankind more friendly than ever.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "6 • lubthe Magha year of Jupiter there will be an increase, of respect to fathers : all creatures will be happy, health and rain will ].revail over the land; the price of food grains will fall"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000044",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XXIV (On Rohini Yoga), verse 10",
+   "condition": "The asterisms suffer by the meeting in them of the Sun, Saturn and Ketu, or by the course of Mars through them, or by meteoric falls, comets or planetary conjunctions.",
+   "interpretation": "There will be neither rain nor prosperity in the land. (If benefic planets pass through the asterisms or they remain unaffected, mankind will be happy.)",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "10. If the asterisms should suffer by the meeting to- gether in them of the Sun^ Saturn and Ketu (descending node of the Moon) or by the coarse of Mars through them or by meteoric falls^ comets or planetary conjunctions^ there will be neither rain nor prosperity in the land"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000045",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XXXI (On Digdaha), verse 1",
+   "condition": "Digdaha (preternatural redness of the horizon as if on fire) appears yellow, fire-colored, or red with wind blowing right to left.",
+   "interpretation": "Yellow: rulers will suffer; color of fire: the country will suffer; red with wind from right to left: crops will suffer.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "1. If the appearance of Digdaha should bo of yellow color, rulers will suffer ; if it should be of the color of fire, the country will suffer ; if red and the wind should blow from right to left, crops will suffer."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000046",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Ch. XXXIII (On Ulkas or Meteors), verse 17",
+   "condition": "A meteor is seen to fall crossing the discs of stars and planets.",
+   "interpretation": "The persons and objects represented by those stars and planets will suffer.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "17. If the meteof should be seen to fall qrossiu^ tha diaos of stars and planets, the persons and objects represented by such stars and planets will suffer."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000047",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XXXIX (General Rules (Omens)), verse 11",
+   "condition": "An omen occurs in a road, army, town, or before a gathering of men.",
+   "interpretation": "Effects apply respectively to: the traveller; the king; the king or the village deity; the leader (or, if all are of equal rank, those of superior caste, education or age).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "11. The effects of omens occurring in roads affect the traveller and those of omens occurring in armies affect the king. Omens occurring in towns affect the king or the village deifcjj and omens occurring before a gathering of men affect the leader"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000048",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XXXIX (General Rules (Omens)), verse 36",
+   "condition": "The sound of the omen-creature is broken, timid, low, caused by pain, harsh, feeble or dull.",
+   "interpretation": "It indicates evil. (The natural sound of a joyous animal indicates prosperity.)",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "3l». If the sound of the creature be broken^ timidi low, caused by pain, harsh, feeble or dull, it iudioates evIL"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000049",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XXXIX (General Rules (Omens)), verse 45",
+   "condition": "Horse and white articles in the east; corpse and flesh in the south; virgins and curdled milk in the west; cow, Sadhus and Brahmins in the north.",
+   "interpretation": "Each indicates good luck when seen in its respective direction.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "43. The horse and articles of white color indicate good luck when in the east; corpse and flesh indicate good luck when in the south ; Virgins and curdled milk indicate good luck when iu the west ; and the cow, the Sadhns and the Brahmins indicate good luck when seen in the north."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000050",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XLI (On Ominous Cries), verse 2",
+   "condition": "Day birds move at night, or night birds move by day.",
+   "interpretation": "Either the country will suffer or the king will meet with ruin.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "2. The Jackal, the Pingala, the Ohippika, the flying fox, the owl and the hare are night birds and animals. If the day birds be found to move at night or if the night birds be found to move by day, either the oouxitry will suffer or the king will meet with ruin*"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000051",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XLI (On Ominous Cries), verse 13",
+   "condition": "A dove is seen to conceal itself in a carriage, seat, bed or lotus flower (evil omen, verse 12); timing depends on its color.",
+   "interpretation": "White dove: effects after a year; various colors: after 6 months; crimson with a slight admixture of black: that same day.",
+   "exceptions": "",
+   "timing": "Color-based effect-delay for the dove omen.",
+   "source_quote": "13. If the dove be wholly white, the effects will bo folt after a year; if it be of various colors^ the effects will bo felt after 6 months and if of crimson color with a slight ad- mixture of blacky the. effects will be felt that same day."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000052",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XLII (On Omens connected with the Dog), verse 1 (a)",
+   "condition": "A dog passes urine on a man, horse, elephant, pot, saddle, milk trees, heaps of unburnt brick, umbrella, bed, seat, wooden mortar, banner, chamara, or ground covered with tender grass or flowers, and goes before the traveller.",
+   "interpretation": "It indicates success. (Same verse: urine on wet cow-dung - good meals; on dry cow-dung - miserable meals or sugar and cakes.)",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "If the dog be seen to pass urine on a man, a horse, an elephant, a pot, a saddle, on milk trees, on heaps of unburnt brick^ on an umbrella, a bed, a seat, a wooden mortar, on a banner, a chamara or ground covered with tender grass or flowers and to go before the tri&veller, it indicates success"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000053",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XLIII (On the Cry of the Jackal), verse 1",
+   "condition": "The jackal cries 'hoo-hoo' first and 'ga-ka' next.",
+   "interpretation": "The cry is benefic; all other cries of the jackal are malefic.",
+   "exceptions": "In the Sisira season (mid-January to mid-March) the jackal is in rut and its acts signify nothing.",
+   "timing": "",
+   "source_quote": "IF the jackal be seen to cry hoo-Jioo first and ^a-ict next, tho cry is benefic. All other cri^sr are malefic."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000054",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XLIII (On the Cry of the Jackal), verse 8",
+   "condition": "From 1 to 7 jackals cry together.",
+   "interpretation": "Respectively: freedom from cares, receipt of good intelligence, gain of wealth, gain of an object of desire, cares of the mind, misery to the chief person, and the gain of a carriage.",
+   "exceptions": "If 8, 9 or more jackals cry together the cry signifies nothing (verse 9).",
+   "timing": "",
+   "source_quote": "8. If from 1 to 7 jackals be seen to ^ry together, there will respectively be freedom from cares, the receipt of good intelligence, gain of wealth, gain of an object of desire, cares of the mind, misery to the chief person, and the ^ain of a carriage."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000055",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XLIV (On Omens Connected with Wild Animals), verse 1",
+   "condition": "Wild animals stay, wander, or come and go within the limits of towns.",
+   "interpretation": "Present, past and future fears are indicated respectively; if they wander on all sides of the town, the town will meet with ruin.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "1. If wild animals be found to stay, wander or to come and go within the limits of towns, present, past and future fears are indicated respectively ; and if they are found to wander on all sides of the town, such town will meet with ruin."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000056",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XLVIII (On the Cawing of the Crow), verse 2",
+   "condition": "The crow builds its nest in a dead tree in the month of Vaisakha.",
+   "interpretation": "There will be plenty and prosperity in the country. (Same verse: nest in a dry thorny tree - famine and fear in the land.)",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "2. If the crow be Feen to build its nest in a dead tree in the month of Vysakha ihere will be plenty"
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000057",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XLVIII (On the Cawing of the Crow), verse 26",
+   "condition": "A crow cries first on the left side and then on the right side of a traveller (or the reverse).",
+   "interpretation": "Left-then-right: the traveller will be robbed of his money; right-then-left (the reverse): gain of money.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "(2G). If the crow be first seen to cry on the left side and then on the right side of a traveller, he will be robbed of his money and if the reverse be the case, there will be the gain of money."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000058",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XLIX (Supplementary to Omens), verse 3",
+   "condition": "An omen pointing to death by hanging, abduction of a woman, meals, thieves, fire, rain, festivals, sons, torture, quarrels or fears occurs while the Moon occupies a fixed or a moveable sign.",
+   "interpretation": "With the Moon in a fixed sign such omens are stable; with the Moon in a moveable sign they are unstable.",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "3. Omens pointing to death by hanging, abduction of a woman, meals^ thieves, fire, rain, festivals, sous, torture, quarrels and fears are known as stable omens if the sign occupied by the Moon at the time be a fixed one and they are known as unstable omens if the sign occupied by the Moon at the time of their occurrence bo a moveable one."
+  },
+  {
+   "rule_id": "JYO-PAR-BS-000059",
+   "source": "Brihat Samhita (Varahamihira)",
+   "text_reference": "Pt.II Ch. XLIX (Supplementary to Omens), verse 17",
+   "condition": "Query about the age of a person; the lord of the rising sign is the Moon, Mars, Mercury, Venus, Jupiter, the Sun or Saturn.",
+   "interpretation": "The age is respectively: infancy (1-4), boyhood (5-8), period after thread investiture (9-12), youth (13-32), middle age (33-50), old age (51-70), dotage (above 70).",
+   "exceptions": "",
+   "timing": "",
+   "source_quote": "the lord of the rising sign be the Moon, Mars, Mer- cory, Venus, Jupiter, the Snn or Satnrn, the age will res- pectively be that of infancy (1 to 4), boy-hood (5 to 8), period succeeding investiture with the thread <^9 to 12), youth (13 to 32) midrlle-age (33 to 50), old ago (51 to 70) and dotage (above 70)."
+  }
+ ]
+}
