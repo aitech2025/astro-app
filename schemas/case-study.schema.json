@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astro-app.example/schemas/case-study.schema.json",
+  "title": "Astro research case",
+  "type": "object",
+  "required": ["case_id", "system", "case_type", "calculation_settings", "analysis_timestamp", "consent_status"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "system": {"enum": ["parashari", "kp", "prashna"]},
+    "case_type": {"enum": ["retrospective", "prospective", "method-validation"]},
+    "question_or_event": {"type": "string"},
+    "birth_or_question_time": {"type": ["string", "null"], "format": "date-time"},
+    "time_precision": {"type": ["string", "null"]},
+    "calculation_settings": {"type": "object"},
+    "known_facts": {"type": "array", "items": {"type": "string"}},
+    "analysis_timestamp": {"type": "string", "format": "date-time"},
+    "consent_status": {"enum": ["explicit-consent", "public-historical-data", "anonymised-research", "not-approved"]},
+    "rule_ids": {"type": "array", "items": {"type": "string"}},
+    "outcome": {"type": "string"}
+  },
+  "additionalProperties": false
+}
