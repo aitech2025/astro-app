@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astro-app.example/schemas/rule.schema.json",
+  "title": "Astro knowledge rule",
+  "type": "object",
+  "required": ["rule_id", "system", "domain", "statement", "classification", "status", "sources"],
+  "properties": {
+    "rule_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._-]+$"},
+    "system": {"enum": ["shared-foundation", "parashari", "kp", "prashna"]},
+    "domain": {"type": "string", "minLength": 1},
+    "statement": {"type": "string", "minLength": 1},
+    "conditions": {"type": "array", "items": {"type": "string"}},
+    "interpretation": {"type": "string"},
+    "exceptions": {"type": "array", "items": {"type": "string"}},
+    "counter_indications": {"type": "array", "items": {"type": "string"}},
+    "classification": {"enum": ["classical-principle", "school-specific-principle", "interpretative-rule", "conditional-rule", "exception-rule", "timing-rule", "research-hypothesis"]},
+    "status": {"enum": ["draft", "source-verified", "expert-reviewed", "tested", "approved", "published", "deprecated"]},
+    "sources": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["source_id"], "properties": {"source_id": {"type": "string"}, "locator": {"type": ["string", "null"]}, "note": {"type": "string"}}}},
+    "confidence_note": {"type": "string"},
+    "reviewed_by": {"type": "array", "items": {"type": "string"}},
+    "version": {"type": "string"},
+    "change_log": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
