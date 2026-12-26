@@ -1,0 +1,92 @@
+version: 1
+sources:
+  - source_id: SRC-BPHS
+    title: Brihat Parashara Hora Shastra
+    author: "Attributed to Maharishi Parashara"
+    source_type: classical_text
+    languages: [Sanskrit]
+    topics: [grahas, bhavas, vargas, yogas, dashas]
+    edition: null
+    translator: null
+    publisher: null
+    rights_status: edition_dependent_unverified
+    verification_status: needs_bibliographic_verification
+    notes: "Identify recension and edition before attaching chapter/verse references."
+  - source_id: SRC-PHALADEEPIKA
+    title: Phaladeepika
+    author: "Mantreswara"
+    source_type: classical_text
+    languages: [Sanskrit]
+    topics: [planetary_judgment, yogas, houses, dashas]
+    edition: null
+    translator: null
+    publisher: null
+    rights_status: edition_dependent_unverified
+    verification_status: needs_bibliographic_verification
+  - source_id: SRC-BRIHATJATAKA
+    title: Brihat Jataka
+    author: "Varahamihira"
+    source_type: classical_text
+    languages: [Sanskrit]
+    topics: [natal_astrology, grahas, rashis]
+    edition: null
+    translator: null
+    publisher: null
+    rights_status: edition_dependent_unverified
+    verification_status: needs_bibliographic_verification
+  - source_id: SRC-SARAVALI
+    title: Saravali
+    author: "Kalyana Varma"
+    source_type: classical_text
+    languages: [Sanskrit]
+    topics: [planetary_combinations, houses, yogas]
+    edition: null
+    translator: null
+    publisher: null
+    rights_status: edition_dependent_unverified
+    verification_status: needs_bibliographic_verification
+  - source_id: SRC-JATAKAPARIJATA
+    title: Jataka Parijata
+    author: "Vaidyanatha Dikshita"
+    source_type: classical_text
+    languages: [Sanskrit]
+    topics: [natal_astrology, yogas, dashas]
+    edition: null
+    translator: null
+    publisher: null
+    rights_status: edition_dependent_unverified
+    verification_status: needs_bibliographic_verification
+  - source_id: SRC-PRASNAMARGA
+    title: Prasna Marga
+    author: "Attributed to Kerala tradition; author attribution varies by edition"
+    source_type: classical_text
+    languages: [Sanskrit]
+    topics: [prasna, horary, omens]
+    edition: null
+    translator: null
+    publisher: null
+    rights_status: edition_dependent_unverified
+    verification_status: needs_bibliographic_verification
+  - source_id: SRC-DAIVAJNAVALLABHA
+    title: Daivajna Vallabha
+    author: "Varahamihira (traditional attribution; verify edition)"
+    source_type: classical_text
+    languages: [Sanskrit]
+    topics: [prasna, nimitta]
+    edition: null
+    translator: null
+    publisher: null
+    rights_status: edition_dependent_unverified
+    verification_status: needs_bibliographic_verification
+  - source_id: SRC-KP-READERS
+    title: Krishnamurti Paddhati Reader series
+    author: "K. S. Krishnamurti"
+    source_type: modern_school_publication
+    languages: [English]
+    topics: [kp, stellar_astrology, sub_lords]
+    edition: null
+    translator: null
+    publisher: null
+    rights_status: copyrighted_assume_protected
+    verification_status: bibliographic_record_only
+    notes: "Do not reproduce volumes or substantial excerpts without permission."
