@@ -4,8 +4,10 @@ Base path: /api/v1. HTTPS JSON REST. OpenAPI 3.1 generated from FastAPI models. 
 
 ## API rules
 - Identity comes from authenticated subject.
-- Workspace path is not proof of access; verify membership and role.
-- Every tenant query includes workspace scope.
+- B2C MVP provisions one personal workspace per consumer account; workspace IDs are internal ownership boundaries, not a user-facing professional concept.
+- Verify ownership of the personal workspace on every request.
+- Every account-owned query includes workspace scope.
+- Workspace invitations, team membership and professional roles are deferred.
 - Use Idempotency-Key for retryable writes and If-Match/resource versions for concurrent edits.
 - Long-running operations return 202 and a job resource.
 - Return stable error codes and request IDs.
@@ -21,16 +23,12 @@ Base path: /api/v1. HTTPS JSON REST. OpenAPI 3.1 generated from FastAPI models. 
   }
 }
 
-## Identity and workspaces
+## Identity and personal account
 - GET /me
 - PATCH /me
-- GET /workspaces
-- POST /workspaces
-- GET /workspaces/{workspace_id}
-- PATCH /workspaces/{workspace_id}
-- GET /workspaces/{workspace_id}/members
-- POST /workspaces/{workspace_id}/invitations
-- PATCH /workspaces/{workspace_id}/members/{member_id}
+- GET /me/workspace
+
+The API may retain workspace identifiers internally for data isolation. Consumer clients do not create or manage professional workspaces in the MVP.
 
 ## People and birth profiles
 - GET/POST /workspaces/{w}/people
@@ -78,16 +76,15 @@ Subdivision response includes exact arc boundaries, sequence, method, precision 
 
 Require confirmed query timestamp, timezone, coordinates, question category and method settings.
 
-## Professional workflow
-- GET/POST /workspaces/{w}/consultations
-- GET/PATCH /workspaces/{w}/consultations/{id}
-- POST /workspaces/{w}/reports
-- GET /workspaces/{w}/reports/{id}
-- GET /workspaces/{w}/reports/{id}/download
-- POST /workspaces/{w}/reports/{id}/shares
-- DELETE /workspaces/{w}/reports/{id}/shares/{share_id}
+## Consumer reports
+- POST /me/reports
+- GET /me/reports
+- GET /me/reports/{id}
+- GET /me/reports/{id}/download
+- POST /me/reports/{id}/shares
+- DELETE /me/reports/{id}/shares/{share_id}
 
-Report generation is asynchronous; downloads use short-lived signed URLs.
+Report generation is asynchronous; downloads use short-lived signed URLs. Consultation and professional CRM endpoints are deferred.
 
 ## Knowledge and AI
 - GET /knowledge/releases
@@ -99,12 +96,12 @@ Report generation is asynchronous; downloads use short-lived signed URLs.
 
 AI request references calculation/interpretation IDs rather than repeating birth details. Response includes answer, citations, evidence IDs, missing evidence, model/prompt metadata and disclaimer.
 
-## SaaS
+## Consumer SaaS
 - GET /plans
-- GET /workspaces/{w}/subscription
-- POST /workspaces/{w}/subscription/checkout
-- POST /workspaces/{w}/subscription/portal
-- GET /workspaces/{w}/usage
+- GET /me/subscription
+- POST /me/subscription/checkout
+- POST /me/subscription/portal
+- GET /me/usage
 - POST /webhooks/billing/{provider}
 
 Webhook signatures must be verified; provider event IDs are stored and processed idempotently.
