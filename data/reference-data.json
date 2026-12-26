@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "coordinate_convention": "sidereal ecliptic longitude; calculation settings must be explicit",
+  "grahas": [
+    {"id":"SUN","sanskrit":"Sūrya","devanagari":"सूर्य","kind":"luminary"},
+    {"id":"MOON","sanskrit":"Candra","devanagari":"चन्द्र","kind":"luminary"},
+    {"id":"MARS","sanskrit":"Maṅgala","devanagari":"मङ्गल","kind":"planet"},
+    {"id":"MERCURY","sanskrit":"Budha","devanagari":"बुध","kind":"planet"},
+    {"id":"JUPITER","sanskrit":"Guru/Bṛhaspati","devanagari":"गुरु/बृहस्पति","kind":"planet"},
+    {"id":"VENUS","sanskrit":"Śukra","devanagari":"शुक्र","kind":"planet"},
+    {"id":"SATURN","sanskrit":"Śani","devanagari":"शनि","kind":"planet"},
+    {"id":"RAHU","sanskrit":"Rāhu","devanagari":"राहु","kind":"lunar_node"},
+    {"id":"KETU","sanskrit":"Ketu","devanagari":"केतु","kind":"lunar_node"}
+  ],
+  "rashis": [
+    {"id":1,"sanskrit":"Meṣa","devanagari":"मेष","element":"fire","modality":"movable"},
+    {"id":2,"sanskrit":"Vṛṣabha","devanagari":"वृषभ","element":"earth","modality":"fixed"},
+    {"id":3,"sanskrit":"Mithuna","devanagari":"मिथुन","element":"air","modality":"dual"},
+    {"id":4,"sanskrit":"Karkaṭa","devanagari":"कर्कट","element":"water","modality":"movable"},
+    {"id":5,"sanskrit":"Siṃha","devanagari":"सिंह","element":"fire","modality":"fixed"},
+    {"id":6,"sanskrit":"Kanyā","devanagari":"कन्या","element":"earth","modality":"dual"},
+    {"id":7,"sanskrit":"Tulā","devanagari":"तुला","element":"air","modality":"movable"},
+    {"id":8,"sanskrit":"Vṛścika","devanagari":"वृश्चिक","element":"water","modality":"fixed"},
+    {"id":9,"sanskrit":"Dhanuṣ","devanagari":"धनुः","element":"fire","modality":"dual"},
+    {"id":10,"sanskrit":"Makara","devanagari":"मकर","element":"earth","modality":"movable"},
+    {"id":11,"sanskrit":"Kumbha","devanagari":"कुम्भ","element":"air","modality":"fixed"},
+    {"id":12,"sanskrit":"Mīna","devanagari":"मीन","element":"water","modality":"dual"}
+  ],
+  "nakshatra_model": {
+    "count": 27,
+    "arc_degrees_each": 13.333333333333334,
+    "padas_each": 4,
+    "arc_degrees_each_pada": 3.3333333333333335,
+    "note": "Values are mathematical equal divisions. Exact boundaries should be represented in integer arcseconds or rational arithmetic in calculation code."
+  },
+  "house_model": {
+    "count": 12,
+    "note": "House meanings and house construction are system- and method-dependent; do not infer a house system from this count."
+  }
+}
