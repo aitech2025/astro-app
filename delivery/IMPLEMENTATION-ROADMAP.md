@@ -1,102 +1,122 @@
-# Astro Implementation Roadmap
+# Astro Consumer-First Implementation Roadmap
 
-Planning baseline: two-week iterations; estimates are sequencing guidance, not delivery commitments.
+Planning baseline: two-week iterations. Estimates are sequencing guidance, not delivery commitments. The launch strategy is B2C freemium with a mass-market experience and premium subscription upsell. Hybrid experience: conversational AI plus structured predictions/reports. No astrologer marketplace or consultations in the initial release.
 
-## Phase 0 — Repository and engineering foundation
-- Inspect existing code and corpus; preserve knowledge content.
-- Establish monorepo layout, architecture decisions, threat model and data classification.
-- Add CI for format, lint, types, tests, schema validation and security scans.
-- Set up local/staging environments, secrets and migrations.
-Exit: reproducible setup, green CI, knowledge corpus intact.
+## Product delivery priorities
+- P0: consumer onboarding, birth profile, trustworthy core calculations, daily/topic predictions, Ask Astro, optional Astrology Details, saved history and basic subscription.
+- P1: life timeline, premium reports, compatibility, richer language coverage and notification preferences.
+- P2: voice interaction, family profiles, personalised timing tools and internationalisation.
+- Deferred: astrologer marketplace, live consultations, professional CRM, team workspaces and social network.
 
-## Phase 1 — Identity, tenancy and UX foundation
-- Authentication, user preferences and locale.
-- Personal/professional workspaces, membership, invitations and RBAC.
-- PostgreSQL RLS and cross-tenant negative tests.
-- Web/mobile shells, navigation and design tokens.
-- Consent and privacy settings.
-Exit: users can switch workspaces; cross-tenant access is denied.
+## Phase 0 — Product and repository foundation
+- Inspect existing app implementation and preserve knowledge corpus.
+- Audit current product blueprint against consumer-first strategy.
+- Establish monorepo/CI, architecture decisions, threat model and data classification.
+- Define consumer journeys, analytics events, design tokens and API contracts.
+Exit: reproducible setup, green CI, consumer MVP scope agreed, knowledge corpus intact.
 
-## Phase 2 — Calculation foundation
-- Timezone/place normalization and time-precision model.
-- Calculation profile and ephemeris adapter.
+## Phase 1 — Consumer identity, onboarding and profile
+- Low-friction authentication and account recovery.
+- Language selection and consent/disclaimer.
+- Birth profile capture with unknown/approximate time support.
+- Place search, coordinates, timezone and DST normalization.
+- User-owned profiles, privacy settings and saved-history foundation.
+- Responsive web shell and mobile-ready design system.
+Exit: a new user can complete onboarding and safely create a validated birth profile.
+
+## Phase 2 — Calculation foundation and first value
+- Ephemeris adapter and licensed production calculation approach.
 - Graha positions, Lagna, rāśi, bhāva/cusps, nakṣatra/pāda.
-- Chart viewer, first divisional charts and daśā.
-- Golden test vectors, result hashes and provenance.
-Exit: deterministic repeatability, verified test vectors, ambiguity warnings.
+- Selected divisional charts, daśā and transit calculations.
+- Consumer-friendly chart summary and accessible chart visualisation.
+- Golden test vectors, result hashes, immutable settings and provenance.
+Exit: deterministic, reproducible core chart; user receives first useful chart insight.
 
-## Phase 3 — KP and Praśna calculation
-- Generate 249 subdivisions algorithmically with exact boundaries.
-- Boundary/rounding/precision tests.
-- KP cusps and significator facts.
-- Praśna query capture and chart generation.
-Exit: no manually rounded table as calculation authority; versioned methods.
-
-## Phase 4 — Knowledge and interpretation
-- Audit incoming corpus for OCR, duplicate material, edition, source and rights.
-- Map to canonical source/concept/rule records.
-- Schema validation, source references and review lifecycle.
+## Phase 3 — Prediction engine and knowledge governance
+- Audit corpus for OCR, duplicates, editions, source and rights.
+- Canonical source/concept/rule records and review lifecycle.
 - Immutable knowledge release pipeline.
 - Separate Parāśari, KP and Praśna evaluator interfaces.
-- Narrow reviewed rule pack for selected domains.
-Exit: every enabled rule has provenance, reviewer state and tests; unverified material cannot execute.
+- Narrow, reviewed rule packs for daily, career, relationship and general life topics.
+- Result schema with plain-language summary, time window, evidence and uncertainty.
+Exit: every enabled prediction has approved rule provenance, tests and a reproducible result.
 
-## Phase 5 — Professional workflows
-- Client records, consent, birth profiles and access grants.
-- Consultations, notes, reports, templates and PDF rendering.
-- Revocable share links and audit.
-Exit: end-to-end client-to-report workflow with isolation.
+## Phase 4 — Consumer Ask Astro and Astrology Details
+- Question classification and supported-workflow routing.
+- Birth-chart question workflow; separate Praśna workflow only when applicable.
+- Structured evidence retrieval and answer generation.
+- Citation validation, abstention, language controls and safety boundaries.
+- Optional Astrology Details panel exposing selected method, chart factors, rule/source references and calculation settings.
+- Conversation history and user feedback.
+Exit: end-to-end questions return useful, grounded answers; technical details are inspectable; unsupported questions abstain safely.
 
-## Phase 6 — SaaS billing
-- Plans, entitlements and usage ledger.
-- Provider adapter, test checkout, webhooks and invoices.
-- Quotas, billing portal and reconciliation.
-Exit: server-side plan enforcement and replay-safe webhooks.
+## Phase 5 — Retention and premium value
+- Daily/weekly/monthly predictions and personalised home.
+- Life timeline and upcoming periods.
+- Personal life, career and annual reports.
+- Saved predictions and report library.
+- Notification preferences and carefully rate-limited personalised reminders.
+Exit: users have recurring reasons to return and clear premium value.
 
-## Phase 7 — AI and localization
-- Permission-aware retrieval over approved knowledge and chart evidence.
-- Structured AI output and citation validation.
-- Provider/model abstraction and cost controls.
-- English baseline; Hindi/Telugu core flows; Sanskrit terminology.
-- Human translation review.
-Exit: no invalid citations; localized critical journeys reviewed.
+## Phase 6 — Compatibility and commerce
+- Two-person profile and consent flow.
+- Compatibility interpretation with balanced, non-deterministic language.
+- Report purchase/subscription checkout in test mode.
+- Plans, entitlements, AI credits, report credits and usage ledger.
+- Verified billing webhooks, cancellation and export behavior.
+Exit: paid consumer journey is testable end to end.
 
-## Phase 8 — Beta hardening and release
+## Phase 7 — Localization, mobile and growth
+- Hindi and Telugu critical journeys with human review.
+- Expo mobile client against the shared API.
+- Push notifications with opt-in and frequency controls.
+- Shareable reports with revocable links.
+- SEO-friendly public educational/horoscope pages without exposing private profile data.
+- Referral and family-profile experiments.
+Exit: web and mobile consumer journeys are coherent, localized and privacy-reviewed.
+
+## Phase 8 — Beta hardening and launch
+- Consumer usability testing across age, language and device groups.
 - Web/mobile E2E, accessibility and performance.
 - Security/privacy review and penetration testing.
-- Backup/restore and incident drills.
-- App store privacy disclosures and release process.
-- Pilot with consumers and professional astrologers.
-Exit: release checklist signed and support/data rights workflows tested.
+- Backup/restore, billing reconciliation and incident drills.
+- App store privacy disclosures and support process.
+- Pilot cohort, feedback loops and conversion/retention experiments.
+Exit: launch checklist signed; support, privacy, billing and data-rights workflows tested.
 
 ## First engineering epics
-1. Repo audit, monorepo and CI.
-2. Authentication, workspace and membership.
-3. RLS and authorization.
-4. Birth profile and timezone normalization.
-5. Calculation profile and ephemeris adapter.
-6. Calculation contract and chart viewer.
-7. KP and Praśna adapters.
-8. Knowledge ingestion and release.
-9. Evaluator and evidence model.
-10. Professional client/report workflow.
+1. Existing repository audit, app status and CI.
+2. Consumer onboarding and identity.
+3. Birth profile, place search and timezone normalization.
+4. Calculation contract and chart viewer.
+5. Golden calculation tests and provenance.
+6. Knowledge/source audit and immutable release pipeline.
+7. Independent Parāśari/KP/Praśna evaluator contracts.
+8. Consumer prediction API and structured result model.
+9. Ask Astro orchestration, evidence retrieval and citation validation.
+10. Astrology Details UI.
+11. Prediction home, history and report generation.
+12. Consumer subscriptions, entitlements and usage.
+13. Hindi/Telugu localization and mobile client.
 
 ## Definition of done
-Documented requirement/API; unit/integration/E2E tests; tenant and permission tests; accessibility/localization review; logs/metrics/audit; failure states; calculation/rule provenance; updated docs/migrations; no secrets or unreviewed copyrighted dumps.
+Documented requirement/API; unit/integration/E2E tests; authorization/privacy tests; accessibility/localization review; logs/metrics/audit; failure states; calculation/rule provenance; reproducible prediction tests; updated docs/migrations; no secrets or unreviewed copyrighted dumps.
 
 ## Risks
-- Corpus completeness/authority: source audit and approved rules only.
+- Corpus completeness/authority: approved rules only.
 - Ephemeris licensing: legal review before production choice.
-- Calculation disputes: explicit versioned settings.
+- Calculation disputes: explicit versioned settings and visible Astrology Details.
 - Birth-time uncertainty: preserve precision and show limitations.
-- Tenant leaks: RLS, composite keys and security tests.
 - AI hallucinations: structured evidence, citation validation and abstention.
 - Translation drift: canonical concept IDs and human review.
-- Cost escalation: quotas, metering and model routing.
+- Cost escalation: credits, quotas, model routing and caching only for non-personal shared assets.
+- Retention fatigue: user-controlled, useful notifications; no fear-based engagement.
+- Privacy: protect birth data, relationship profiles and shared reports.
 
 ## Immediate next actions
-1. Inspect current repository for existing app implementation before scaffolding.
-2. Convert epics into issues.
-3. Audit corpus and source rights.
-4. Select ephemeris after licensing review.
-5. Implement tenancy and calculation contracts before expanding predictions.
+1. Inspect current repository code before scaffolding or replacing working implementation.
+2. Define the first-user onboarding and first-prediction journey.
+3. Audit current calculation engine and knowledge corpus.
+4. Build a narrow, validated prediction slice before expanding topic coverage.
+5. Implement Ask Astro only after structured evaluator evidence is available.
+6. Validate pricing and quotas with consumer interviews and usage data.
