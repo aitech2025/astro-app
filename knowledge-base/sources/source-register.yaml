@@ -90,3 +90,75 @@ sources:
     rights_status: copyrighted_assume_protected
     verification_status: bibliographic_record_only
     notes: "Do not reproduce volumes or substantial excerpts without permission."
+  - source_id: SRC-BRIHATJATAKA-AIYAR-1905
+    title: Brihat Jataka (English translation)
+    author: "Varahamihira"
+    source_type: classical_text
+    languages: [English]
+    topics: [natal_astrology, grahas, rashis]
+    edition: "2nd ed., Madras, 1905"
+    translator: "N. Chidambaram Aiyar"
+    publisher: null
+    rights_status: public_domain
+    verification_status: bibliographic_record_only
+    notes: "Full text and rights evidence in knowledge-base/classical-library/SOURCES.md. OCR text."
+  - source_id: SRC-BRIHATSAMHITA-IYER-1884
+    title: Brihat Samhita (English translation)
+    author: "Varahamihira"
+    source_type: classical_text
+    languages: [English]
+    topics: [mundane, omens, muhurta]
+    edition: "1884-85"
+    translator: "N. Chidambaram Iyer"
+    publisher: null
+    rights_status: public_domain
+    verification_status: bibliographic_record_only
+    notes: "Full text and rights evidence in knowledge-base/classical-library/SOURCES.md. OCR text."
+  - source_id: SRC-SARAVALI-1907
+    title: Saravali (Sanskrit, 1907 printing)
+    author: "Kalyana Varma"
+    source_type: classical_text
+    languages: [Sanskrit]
+    topics: [planetary_combinations, houses, yogas]
+    edition: "1907"
+    translator: null
+    publisher: "Nirnaya Sagar Press"
+    rights_status: public_domain
+    verification_status: bibliographic_record_only
+    notes: "Full text and rights evidence in knowledge-base/classical-library/SOURCES.md. Raw OCR with many errors; check a scan before quoting."
+  - source_id: SRC-TETRABIBLOS-ASHMAND-1822
+    title: Tetrabiblos (English translation)
+    author: "Ptolemy"
+    source_type: classical_text
+    languages: [English]
+    topics: [western, natal_astrology, mundane]
+    edition: "1822"
+    translator: "J. M. Ashmand"
+    publisher: null
+    rights_status: public_domain
+    verification_status: bibliographic_record_only
+    notes: "Full text and rights evidence in knowledge-base/classical-library/SOURCES.md. Western text; do not merge with the Indian systems."
+  - source_id: SRC-ANIMA-ASTROLOGIAE-1676
+    title: Anima Astrologiae
+    author: "Guido Bonatti and Girolamo Cardano; published by William Lilly"
+    source_type: classical_text
+    languages: [English]
+    topics: [western, horary]
+    edition: "London, 1676"
+    translator: null
+    publisher: null
+    rights_status: cc0
+    verification_status: bibliographic_record_only
+    notes: "Full text and rights evidence in knowledge-base/classical-library/SOURCES.md. Western text; do not merge with Prashna."
+  - source_id: SRC-CHRISTIAN-ASTROLOGY-1647
+    title: Christian Astrology
+    author: "William Lilly"
+    source_type: classical_text
+    languages: [English]
+    topics: [western, horary, natal_astrology]
+    edition: "London, 1647"
+    translator: null
+    publisher: null
+    rights_status: public_domain
+    verification_status: bibliographic_record_only
+    notes: "Full text and rights evidence in knowledge-base/classical-library/SOURCES.md. Rough OCR; check a scan before quoting. Western text; do not merge with Prashna."

@@ -1,0 +1,9 @@
+# Christian Astrology, s105: Stature and form of the body
+
+*William Lilly, London 1647. Public domain. Raw OCR of an Internet Archive scan, https://archive.org/details/b30338724. Rough: planet and sign symbols are garbled, and many f's are really the old long s. Section titles are modern labels added for this project. Check any quotation against the scan.*
+
+Heading as scanned: j Of the Stature Forme or shape of the Bed
+
+Printed heading as scanned: Chap. C X.
+
+j Of the Stature* Forme > or shape of the Bed)* THe Stature of the Body principally is adjudged tall or low from that Planet who doth partiily behold the Lord of the afeendant 3 if many doe behold him* then judge from the strongest. I ■ x Oriental' ? S A moderate stature declining rather to bre - L* Occidental ^renQtCS Ufim flame. [viij. Oriental ?jUrfW 'S 4 goodly tall flame. • *■} n Cd' Occidental^ cOf moderate flame 3but inclining to take s> /Oriental 2™!^- -S^^Smutu & Occidental S c Moderate in height flut more long then short , Oriental ?. ir__ 5 One more tall and {lender. $ Occidental^ COf more floor iflatur e9 inclining io brevity. . Oriental ? A\fr«m^$Pne °f middle flatureM urging to height . ■ ^ Occidental > ‘ l Of [mail flame 3 or but moderately tall . Yet it is very observable, that y 5 whether he be Orient all or Occidental ly doth form the body according to the nature of his Viflofltor j and if he be conilituted either *n his owne house or the © s3 or in the D her house^he moderates the itature of the body according to the nature of the Signe. The lame course the Luminaries observe* Of the proportion of the Members . ■ 1 1 for defesibing the Forme a$d shape of the Body 3 I consider r — v* . ' v~' th& An InttoduBion to Nativities. the Signe amending and his Lord, the P Isn£t or Planets in the afeendant, or afpe&ing it, the two Lights, viz. ® and } , the season of the yecr, and the fixed Starres in the afeendant, or neer the cusp thereof^ ”■ . . . . 11 1 ‘ . ■ —

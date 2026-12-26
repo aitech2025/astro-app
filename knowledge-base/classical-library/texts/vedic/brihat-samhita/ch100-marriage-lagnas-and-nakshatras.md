@@ -1,0 +1,7 @@
+# Brihat Samhita, ch100: Marriage lagnas and nakshatras
+
+*Varahamihira, translated by N. Chidambaram Iyer, 1884-85. Public domain. Text comes from OCR and has more errors than the Brihat Jataka.*
+
+On Marriage Lagnas and Nakshtras.
+
+1. Marriages shall take place when the Moon passes through the asterism of Rohini, U. Plialguni, U. Ashadha, U. Bhadrapada, Revati, Mrigasirsha, Mula, Anuradha, Magha, Ilasta or Swati ; when the rising sign is Virgo, Ijibra or Gemini; wlion the bcnefic plannts occupy othtr than the 7th^ 8bh and 12fch houses, when the Moon occupies, the 2nd, -jid or 11th house; when the malefic pl.iuets occupy ,the 3rd, Gth, 8th and Uth houses; when Venus does not occupy the Gth house and when Mars does not occupy the 8th house ; and, 2. When the rising sign is other than the 2nd, 9th, or 8th house from the Lagna in the horoscope of the bridegroom or the bride ; when at the time the course of the Sun is benefic; when the Moon does not occupy the same sign with the Sun. Mars, Saturn or Venus ; or when Bhe is between two malelic planets ; when the Yoga is neither the Vyatipada noi that of Vaidhriti ; when the Karaoa is other than Vishti ; when the hmar day is other than a Rikta one; when th(^ week day is other than that of a maletic planet j when the Aya»ia is other than the Dakshinayana ; when the month is other than that of Chaitra or Pousha and when the rising Navarasa is a human N-^vamsa.

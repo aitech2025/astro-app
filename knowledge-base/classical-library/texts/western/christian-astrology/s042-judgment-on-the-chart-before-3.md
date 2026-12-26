@@ -1,0 +1,9 @@
+# Christian Astrology, s042: Judgment on the chart before (3)
+
+*William Lilly, London 1647. Public domain. Raw OCR of an Internet Archive scan, https://archive.org/details/b30338724. Rough: planet and sign symbols are garbled, and many f's are really the old long s. Section titles are modern labels added for this project. Check any quotation against the scan.*
+
+Heading as scanned: Judgment upon the Figure beferegaing
+
+Printed heading as scanned: Chap. XLJII.
+
+Judgment upon the Figure beferegaing* YO II may fee in the Judgments appertaining to this house how to judge of this question ; however, I did follow the Method succeeding, and considered on dy the plurality of testimonies, Mafciiline or Feminine,of the proper Siguificators* and thereby gave resolution. Arguments ofaCirJe . flE Signe afeending. Feminine « VP Signe of the fif th, Feminine . 3) In a Signe Feminine . Significations of a Male Child. 5 Lord of the afcenda ■ Jj Lord of the fift a Planet Masculine. Tj Lord of the fife in a Sign Masculine • D Iu a house In a house Masculine. Masculine . Mafcuiiue . Masculine. X Lord of the Houre X In a Signe £ Applying to S his and S a Planet £ Masculine • You fee here are eight teflimonies of a Male Conception, or of Being wtb child of a Sonne, and but four of a Female; I therefore affirmed, that the Lady was impregnated of a Man child, it proved-'] Hh How QfyX. T^MeKefolntion of | How long ere [be jhould be Delivered • *■ p ■*'<% The SIgne of the fift, viz. v? , is moveable, so is T , wherein both the Lord of the attendant and fift are policed ithefi. aigued but a short time : but becaule Tj Lord of the fift is a ponderous pLet, and of slow motion, I much valued him in this Judgment, so did I the because fhewaspolited in the Signe of all manner o. Of the fixt House, and its Q_u e s t x G NS. Viz. Sicknejje^ Servants^ j'mall Cattle. j
