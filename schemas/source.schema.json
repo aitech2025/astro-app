@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astro-app.example/schemas/source.schema.json",
+  "title": "Astro source record",
+  "type": "object",
+  "required": ["source_id", "title", "source_type", "rights_status", "verification_status"],
+  "properties": {
+    "source_id": {"type": "string"},
+    "title": {"type": "string"},
+    "author": {"type": ["string", "null"]},
+    "editor": {"type": ["string", "null"]},
+    "translator": {"type": ["string", "null"]},
+    "publisher": {"type": ["string", "null"]},
+    "publication_year": {"type": ["integer", "null"]},
+    "edition": {"type": ["string", "null"]},
+    "language": {"type": "array", "items": {"type": "string"}},
+    "source_type": {"enum": ["classical_text", "modern_school_publication", "scholarly_research", "secondary_reference", "web_resource"]},
+    "url": {"type": ["string", "null"], "format": "uri"},
+    "rights_status": {"type": "string"},
+    "verification_status": {"type": "string"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}
