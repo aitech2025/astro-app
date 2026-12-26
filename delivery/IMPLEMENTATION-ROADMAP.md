@@ -1,5 +1,7 @@
 # Astro Consumer-First Implementation Roadmap
 
+This is the high-level milestone view. The detailed execution plan, workstreams, exit gates and analytics are maintained in [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md). The consumer feature inventory is in [FEATURE-CATALOG.md](../product/FEATURE-CATALOG.md), and business scope is in [BUSINESS-REQUIREMENTS.md](../product/BUSINESS-REQUIREMENTS.md).
+
 Planning baseline: two-week iterations. Estimates are sequencing guidance, not delivery commitments. The launch strategy is B2C freemium with a mass-market experience and premium subscription upsell. Hybrid experience: conversational AI plus structured predictions/reports. No astrologer marketplace or consultations in the initial release.
 
 ## Product delivery priorities
