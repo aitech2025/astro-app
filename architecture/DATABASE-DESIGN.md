@@ -1,8 +1,9 @@
 # Astro Database Design
 
-PostgreSQL is the transactional source of truth. Use UUID primary keys, UTC timestamps, tenant-scoped constraints and JSONB only for versioned calculation payloads or flexible metadata.
+PostgreSQL is the transactional source of truth. Astro launches B2C: each account owns a personal workspace used as an internal isolation boundary. Professional multi-user workspaces and team collaboration are deferred. Use UUID primary keys, UTC timestamps, account/workspace-scoped constraints and JSONB only for versioned calculation payloads or flexible metadata.
 
-## Identity and tenancy
+## Identity and personal accounts
+For MVP, create one personal workspace per consumer account. Keep workspace IDs as an internal ownership boundary so family profiles and future professional workspaces can be added without redesigning chart ownership. Workspace invitations, memberships and professional roles are deferred.
 ### users
 id, auth_subject, email, display_name, preferred_locale, timezone, status, created_at, updated_at.
 
@@ -72,18 +73,14 @@ id, workspace_id, person_id nullable, created_by, question_text, question_catego
 ### question_revisions
 id, question_id, revision_no, question_text, category, reason, created_by, created_at.
 
-## Professional workflows
-### consultations
-id, workspace_id, person_id, scheduled_at, status, channel, summary, timestamps.
-
-### consultation_notes
-id, workspace_id, consultation_id, author_user_id, body, visibility, timestamps.
-
+## Consumer reports
 ### reports
-id, workspace_id, person_id, consultation_id nullable, chart_id, interpretation_id nullable, template_id, locale, status, content_snapshot JSONB, object_key, checksum, created_by, created_at, delivered_at.
+id, workspace_id, person_id, chart_id, interpretation_id nullable, report_type, locale, status, content_snapshot JSONB, object_key, checksum, created_by, created_at, delivered_at.
 
 ### report_templates
 id, workspace_id nullable, name, locale, schema JSONB, version, is_active.
+
+Consultations, consultation notes and professional client-management tables are deferred until a separate product decision.
 
 ## SaaS
 ### plans
@@ -92,11 +89,13 @@ id, code, name, billing_interval, active, features JSONB.
 ### subscriptions
 id, workspace_id, plan_id, provider, provider_customer_id, provider_subscription_id, status, current_period_start, current_period_end, trial_end, timestamps.
 
+For B2C MVP, workspace_id points to the consumer's personal workspace; there are no team subscriptions.
+
 ### entitlements
 id, plan_id, feature_key, limit_value, period, config JSONB.
 
 ### usage_events
-id, workspace_id, actor_user_id, event_key, quantity, unit, idempotency_key, resource_type, resource_id, occurred_at, metadata JSONB. Unique workspace_id + idempotency_key. Append-only.
+id, workspace_id, actor_user_id, event_key, quantity, unit, idempotency_key, resource_type, resource_id, occurred_at, metadata JSONB. Unique workspace_id + idempotency_key. Append-only. Meter consumer entitlements such as AI credits and premium reports.
 
 ### invoices and webhook_events
 Store provider IDs, currency, amounts, status, invoice URL and timestamps. Webhook provider_event_id is unique per provider.
