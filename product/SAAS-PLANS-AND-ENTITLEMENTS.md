@@ -1,30 +1,39 @@
-# Astro SaaS Plans and Entitlements
+# Astro B2C Plans and Entitlements
 
-A subscription belongs to a workspace. Consumers subscribe through a personal workspace; astrologers subscribe through a professional workspace. A user may belong to multiple workspaces.
+Status: Proposed consumer pricing hypotheses; validate through interviews and checkout experiments.
 
-## Proposed tiers
-- Explorer: limited profiles/charts and basic chart data.
-- Personal Plus: additional profiles, saved analyses, reports and bounded AI usage.
-- Professional Solo: client CRM, consultations, report builder, professional templates and higher quotas.
-- Professional Team: seats, roles, shared clients, team templates, audit and pooled usage.
-- Enterprise: custom seats, support, data controls, integrations and negotiated terms.
+Subscriptions belong to a personal consumer account. The launch model is freemium with premium subscription upsell and optional one-time report purchases. Do not launch professional workspace plans or consultation marketplace monetisation in the initial release.
 
-Do not finalize pricing or quotas until pilot interviews and usage measurement.
+## Proposed consumer plans
+- **Free / Explorer — ₹0:** basic birth profile, daily overview, limited saved history and a small monthly Ask Astro allowance.
+- **Astro Plus — hypothesis ₹149/month:** expanded personalised predictions, weekly/monthly outlooks, more Ask Astro credits and additional saved history.
+- **Astro Premium — hypothesis ₹299/month:** full prediction categories, life timeline, premium reports, compatibility insights and higher AI/report allowances.
+- **Annual Premium — hypothesis ₹1,999/year:** annual option for Premium, subject to price testing.
+- **One-time reports:** optional purchases for specific life, career, annual or compatibility reports.
+
+These prices are initial India-market experiments, not validated willingness-to-pay or competitor price claims. Test annual discount, free limits and AI-credit packaging before committing.
 
 ## Entitlement keys
-profiles.max, charts.monthly, interpretations.monthly, ai.credits.monthly, reports.monthly, team.seats, clients.max, custom_report_templates, audit.retention_days, api.access, workspace.branding, priority_support.
+profiles.max, charts.monthly, predictions.daily, predictions.topic, predictions.extended_horizon, ai.credits.monthly, reports.monthly, reports.premium, compatibility.enabled, history.retention_days, astrology_details.enabled, share_links.enabled, family_profiles.max, notifications.personalized.
 
 ## Metering
-- Meter expensive operations rather than simple screen views.
-- Usage event includes workspace, actor, feature, resource, quantity, unit and timestamp.
-- Use workspace-scoped idempotency key.
+- Meter expensive operations such as AI answers and generated premium reports, not ordinary screen views.
+- Use stable customer-facing AI credits rather than raw token quotas.
+- Usage event includes account, actor, feature, resource, quantity, unit and timestamp.
+- Use account-scoped idempotency key.
 - Historical usage is append-only; corrections are compensating events.
 - UI shows usage and reset date; backend is authoritative.
-- Prefer stable AI credits over raw token quotas for customer-facing plans.
+- Do not degrade core calculation correctness to enforce free-tier limits.
 
 ## Lifecycle
-Trial → Active → Past Due → Grace Period → Suspended/Cancelled.
-Past-due behavior is explicit. Preserve data on cancellation and provide documented export/read-only grace. Verify webhook signatures and process provider event IDs idempotently.
+Free → Trial (optional) → Active → Past Due → Grace Period → Cancelled.
+Past-due behavior is explicit. Preserve birth profiles, history and export access on cancellation. Verify webhook signatures and process provider event IDs idempotently.
 
 ## Provider abstraction
 Define create customer, checkout, billing portal, cancel, change plan, verify webhook, fetch subscription and fetch invoice operations. Select provider after validating target countries, INR/international payments, recurring support, tax invoicing and app-store policy. Keep domain entitlements independent of provider product IDs.
+
+## Pricing validation
+- Interview consumer segments across language and age groups.
+- Test willingness to pay for Ask Astro, reports and longer prediction horizons separately.
+- Measure free-to-paid conversion, paid retention, AI cost per subscriber and report attach rate.
+- Keep plan names, prices and quotas configurable; do not hard-code price assumptions in product logic.
