@@ -1,63 +1,96 @@
-# Astro UX and Information Architecture
+# Astro Consumer UX and Information Architecture
+
+Status: Consumer-first B2C baseline
 
 ## Experience principles
-Premium, calm, precise and multilingual. Lead with clarity rather than mystical spectacle. Separate astronomical facts, traditional interpretations and AI explanations. Always identify the selected system. Expose sources and calculation settings. Avoid fear-based or deterministic language.
+Premium but accessible, calm, clear and multilingual. Lead with the user's life topic or question, not astrology terminology. The default experience is prediction-first; technical detail is optional and discoverable. Avoid fear-based or deterministic language. Separate astronomical facts, traditional interpretations and AI explanations.
 
-## Consumer navigation
-Home · My Charts · Explore · Astro AI · Learn · Profile/Settings.
+## Consumer primary navigation
+**Home · Predictions · Ask Astro · Compatibility · Profile**
 
-## Professional navigation
-Overview · Clients · Charts · Consultations · Reports · Knowledge · Team · Billing · Workspace Settings.
-
-Mobile uses bottom navigation for frequent destinations and a secondary menu for administration.
+Use a five-destination mobile bottom navigation. Technical charting is not a primary destination; it is reached through Astrology Details on a result or through a secondary Charts area in Profile.
 
 ## Consumer onboarding
-1. Welcome and concise disclaimer.
-2. Select language, script and Sanskrit terminology style.
-3. Sign up/sign in.
-4. Create first birth profile.
-5. Confirm date, time precision, place and timezone.
-6. Select calculation profile or inspect explicit defaults.
-7. Generate chart.
-8. Guided explanation of chart and available modules.
+1. Welcome and concise traditional-practice disclaimer.
+2. Select language.
+3. Sign up/sign in with low friction.
+4. Create a birth profile: date, time, time precision, place and timezone.
+5. Support unknown/approximate time and explain its impact.
+6. Confirm birth details.
+7. Generate first useful personalised insight.
+8. Offer (do not force) an introduction to Astrology Details.
 
-## Consumer screens
-- Home dashboard and current daśā.
-- Birth profile list/create/edit.
-- Chart overview and Rāśi chart.
-- Planet detail and placement table.
-- Divisional chart viewer.
-- Daśā timeline and transit explorer.
-- Parāśari analysis.
-- KP cusps/significators/sub-lords.
-- Praśna question creation and result.
-- AI chat/history.
-- Knowledge search and saved reports.
-- Privacy, sharing and billing settings.
+## Home
+- Personalised greeting and daily outlook.
+- At-a-glance career, relationships, money, family and wellbeing themes.
+- Today's guidance and relevant upcoming period.
+- Prominent Ask Astro entry point.
+- Continue reading/saved insight.
+- User-controlled notifications and clear preference controls.
 
-## Professional journey
-Create workspace; configure practice and report branding; invite team with least-privilege roles; create client; record consent; capture birth profile; generate chart; open consultation; add private notes; run system-specific analysis; compose/review report; export localized PDF; deliver via revocable expiring link; retain audit trail.
+## Predictions
+- Daily, weekly, monthly and annual views.
+- Topic hubs: career, love/relationships, marriage, money, family, education, personal growth and wellbeing.
+- Life timeline with date ranges and clear uncertainty.
+- Plain-language summary first, then practical reflective guidance.
+- Optional Astrology Details on every supported prediction.
+- Never imply guaranteed events or scientifically validated forecasting.
 
-## Professional screens
-Workspace switcher, practice dashboard, client list/search/detail, consent, birth profile, chart studio, consultation list/detail, private notes, interpretation workspace, report editor/preview, template manager, members/roles, usage/billing, audit and settings.
+## Ask Astro
+- Chat-style natural-language interface.
+- Suggested questions for first-time users.
+- Follow-up questions with clear context.
+- Answer first; supporting explanation second.
+- "Astrology Details" affordance for methodology and evidence.
+- Distinguish birth-chart analysis from question-time Praśna.
+- Clear abstention and safe redirection when evidence/method is inadequate.
+- Conversation history, delete controls and feedback.
 
-## Internal knowledge operations
-Staff-only source register, rule editor, review queue, exception/conflict review, translation review, release diff and publication approval.
+## Compatibility
+- Add/select two profiles with consent safeguards.
+- Relationship overview, strengths and areas for understanding.
+- Optional traditional matching details under Astrology Details.
+- Avoid deterministic relationship outcomes, coercive recommendations or unsupported claims.
+- Shareable report requires explicit user action and revocation controls.
 
-## Chart visualization
+## Reports
+- Personal life overview.
+- Career and education.
+- Relationship and compatibility.
+- Annual outlook.
+- Preview before purchase; clear price and contents.
+- PDF/web report with accessible design, privacy controls and revocable share link.
+
+## Astrology Details (optional technical tab/panel)
+- Show method used and why it was applicable.
+- Relevant chart factors, placements, periods, houses, cusps/significators where applicable.
+- Supporting rule references and source citations.
+- Calculation settings, birth-time precision, evaluator version and knowledge release.
+- Plain-language glossary for technical terms.
+- If multiple methods are presented, keep each analysis separately labelled.
+- Do not expose unsupported internal confidence as certainty.
+
+## Profile and settings
+- Personal and family birth profiles.
+- Saved predictions, chats and reports.
+- Optional chart explorer.
+- Language and terminology preferences.
+- Notifications, privacy, data export/deletion and consent.
+- Subscription, credits, payment history and help.
+
+## Secondary chart experience
 - North and South Indian chart layouts; East Indian may follow.
-- Responsive SVG/canvas plus accessible textual equivalent.
-- Tap/click placement opens details.
+- Responsive chart with accessible textual equivalent.
+- Tap/click placements to open explanations.
 - Distinguish signs, houses, planets, nakṣatra and cusp layers.
-- Avoid overlap; provide compact/expanded modes.
-- Color is never the only signal.
-- Table view alternative and validated SVG/PNG/PDF export.
+- Provide table view alternative and validated SVG/PNG/PDF export.
+- Keep advanced chart terminology out of default consumer surfaces.
 
 ## Multilingual experience
-Initial UI locales English, Hindi and Telugu; Sanskrit terminology layer. Store canonical concept IDs separately from translations. Allow IAST, Devanagari and supported local-script display. Use ICU plural/date/number formatting. Calculations always use explicit instants and timezones, independent of locale. Human review required for astrology translations. Design for long text and future RTL.
+Initial UI locales English, Hindi and Telugu; Sanskrit terminology layer. Store canonical concept IDs separately from translations. Allow IAST, Devanagari and supported local-script display within Astrology Details. Use ICU plural/date/number formatting. Calculations always use explicit instants and timezones, independent of locale. Human review required for astrology translations.
 
 ## Design system
-Editorial + analytical workspace. Neutral surfaces, restrained celestial accents, clear semantic states. Avoid neon gradients, glowing zodiac wheels and alarmist warning colors. Define shared tokens for typography, spacing, radius, color, elevation and chart semantics. Web WCAG 2.2 AA; mobile dynamic type and screen-reader labels.
+Consumer-first, editorial and reassuring. Clear hierarchy, readable cards, warm but restrained celestial accents, strong typography and accessible contrast. Avoid neon gradients, glowing zodiac wheels, alarmist warning colors and cluttered technical dashboards. Web WCAG 2.2 AA; mobile dynamic type and screen-reader labels.
 
 ## Language and safety
-Prefer “traditional interpretation”, “may indicate”, “the selected method suggests”, “available rules are mixed”. Avoid guaranteed/certain, diagnosis, cure, assured investment or legal outcome. Every report and AI response identifies system and carries a concise disclaimer.
+Prefer "traditional interpretation", "may indicate", "this period may be useful for". Avoid guaranteed/certain, diagnosis, cure, assured investment or legal outcome. Every prediction/report carries a concise disclaimer. Do not use anxiety, fear or urgency to drive engagement or purchases.
