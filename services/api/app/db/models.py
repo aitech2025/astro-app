@@ -1,6 +1,6 @@
 """SQLAlchemy persistence models for Astro's consumer-first domain."""
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, Numeric, String, Text, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
@@ -66,7 +66,7 @@ class BirthProfile(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     workspace_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workspaces.id", ondelete="CASCADE"), nullable=False)
     person_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("people.id", ondelete="CASCADE"), nullable=False)
-    birth_date: Mapped[datetime] = mapped_column(Date, nullable=False)
+    birth_date: Mapped[date] = mapped_column(Date, nullable=False)
     local_birth_time: Mapped[str | None] = mapped_column(String(18))
     time_precision: Mapped[str] = mapped_column(String(16), nullable=False)
     time_uncertainty_minutes: Mapped[int | None] = mapped_column(Integer)
