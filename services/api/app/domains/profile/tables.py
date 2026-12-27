@@ -8,6 +8,45 @@ MODALITIES = ("Movable", "Fixed", "Dual")
 # Class by Moon sign, as used in matching. It follows the element.
 VARNAS = ("Kshatriya", "Vaishya", "Shudra", "Brahmin")
 
+# Used in matching (general practice). Sagittarius and Capricorn change at 15 degrees.
+_VASHYA = ("Chatushpada", "Chatushpada", "Manava", "Jalachara", "Vanachara", "Manava", "Manava", "Keeta",
+           ("Manava", "Chatushpada"), ("Chatushpada", "Jalachara"), "Manava", "Jalachara")
+
+
+def vashya_of(longitude: float) -> str:
+    group = _VASHYA[int(longitude // 30) % 12]
+    return group if isinstance(group, str) else group[int(longitude % 30 >= 15)]
+
+
+# The metal foot of the birth star. Lists in use disagree on seven stars, which show each answer.
+_PAYA = {**dict.fromkeys((26, 0, 1), ("Gold",)), **dict.fromkeys((2, 3, 4), ("Gold", "Iron")),
+         **dict.fromkeys(range(5, 15), ("Silver",)), **dict.fromkeys((15, 16), ("Copper", "Silver")),
+         **dict.fromkeys(range(17, 24), ("Copper",)), **dict.fromkeys((24, 25), ("Copper", "Iron"))}
+
+
+def paya_of(star: int) -> list[str]:
+    return list(_PAYA[star])
+
+
+# Month, lunar days, weekday, star, karana and eighth of the day held unfavourable for each Moon sign
+# (general practice). Lists in use disagree on the yoga, so it is left out.
+_GHATAK = """
+Kartika|1, 6, 11|Sunday|Magha|Bava|1
+Margashirsha|5, 10, 15|Saturday|Hasta|Shakuni|4
+Ashadha|2, 7, 12|Monday|Swati|Kaulava|3
+Pausha|2, 7, 12|Wednesday|Anuradha|Naga|1
+Jyeshtha|3, 8, 13|Saturday|Mula|Bava|1
+Bhadrapada|5, 10, 15|Saturday|Shravana|Kaulava|1
+Magha|4, 9, 14|Thursday|Shatabhisha|Taitila|4
+Ashwina|1, 6, 11|Friday|Revati|Garaja|1
+Shravana|3, 8, 13|Friday|Bharani|Taitila|1
+Vaishakha|4, 9, 14|Tuesday|Rohini|Shakuni|4
+Chaitra|3, 8, 13|Thursday|Ardra|Kimstughna|3
+Phalguna|5, 10, 15|Friday|Ashlesha|Chatushpada|4
+"""
+GHATAK = tuple(dict(zip(("lunar_month", "tithis", "weekday", "nakshatra", "karana", "prahar"), line.split("|")))
+               for line in _GHATAK.strip().splitlines())
+
 PLANET_SANSKRIT = {"Sun": "Surya", "Moon": "Chandra", "Mars": "Mangala", "Mercury": "Budha",
                    "Jupiter": "Guru", "Venus": "Shukra", "Saturn": "Shani", "Rahu": "Rahu", "Ketu": "Ketu"}
 NODES = ("Rahu", "Ketu")

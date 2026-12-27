@@ -9,6 +9,8 @@ from app.domains.profile.vargas import varga_of
 
 KARAKAS = ("Atmakaraka", "Amatyakaraka", "Bhratrikaraka", "Matrikaraka", "Putrakaraka", "Gnatikaraka",
            "Darakaraka")
+# The same for everyone.
+STHIRA_KARAKAS = dict(zip(KARAKAS, ("Sun", "Mercury", "Mars", "Moon", "Jupiter", "Saturn", "Venus")))
 _KALAS = {"Sun": 30, "Moon": 16, "Mars": 6, "Mercury": 8, "Jupiter": 10, "Venus": 12, "Saturn": 1}
 
 
@@ -52,6 +54,7 @@ def advanced(m: Moment) -> dict[str, Any]:
     return {
         "chara_karakas": [{"karaka": k, "planet": p, "degree": chart.longitude[p] % 30}
                           for k, p in zip(KARAKAS, ranked)],
+        "sthira_karakas": [{"karaka": k, "planet": p} for k, p in STHIRA_KARAKAS.items()],
         "karakamsha": SIGNS[varga_of(chart.longitude[soul], 9)[0]],
         "swamsha": SIGNS[varga_of(chart.ascendant, 9)[0]],
         "arudhas": [{"house": h, "sign": SIGNS[_arudha(m, h)]} for h in range(1, 13)],

@@ -3,26 +3,30 @@ import hashlib
 import json
 from collections.abc import Sequence
 from datetime import datetime, timedelta
+from types import SimpleNamespace
 from typing import Any
 
 from app.domains.astronomy.birth_time import BirthWindow, birth_window, pinned_zone, timezone_data_version
 from app.domains.astronomy.ephemeris import ephemeris_version
 from app.domains.interpretation.engine import check_place
+from app.domains.interpretation.systems import kp
 from app.domains.interpretation.systems.base import BirthInput
 from app.domains.places.search import search_places
-from app.domains.profile.dashas import YEAR_DAYS, ashtottari, chara, vimshottari
+from app.domains.profile.dashas import YEAR_DAYS, ashtottari, chara, vimshottari, yogini
+from app.domains.profile.extras import lal_kitab_periods
 from app.domains.profile.facts import SANDHI_DEGREES, facts, sensitive_facts
 from app.domains.profile.moment import Moment, moments
+from app.domains.profile.moving import saturn_periods
 from app.domains.profile.settle import settle
 from app.domains.profile.vargas import VERSION as VARGA_VERSION
 from app.domains.profile.yogas import RELEASE, describe
 
-ENGINE_VERSION = "vedic-profile-0.1.1"
+ENGINE_VERSION = "vedic-profile-0.2.0"
 _PRECISION = 9
 _TESTED_MINUTES = (1, 5, 15)
 _COMPATIBILITY = {"moon_sign": "moon_sign", "moon_sign_lord": "moon_sign_lord", "moon_sign_element": "moon_sign_element",
                   "nakshatra": "nakshatra", "nakshatra_pada": "nakshatra_pada", "gana": "nakshatra_gana",
-                  "yoni": "nakshatra_yoni", "nadi": "nakshatra_nadi", "varna": "moon_sign_varna"}
+                  "yoni": "nakshatra_yoni", "nadi": "nakshatra_nadi", "varna": "moon_sign_varna", "vashya": "moon_sign_vashya"}
 
 
 def settings_used() -> dict[str, Any]:
@@ -75,7 +79,7 @@ def build_profile(birth: BirthInput, place_label: str, allow_draft_rules: bool) 
         row |= _degrees(row["longitude"])
 
     yogas = found.pop("yogas", None)
-    traditional = found.pop("traditional", None)
+    traditional, lal_kitab = found.pop("traditional", None), found.pop("lal_kitab", None)
     close = {} if window.stated is None else _changes_near(birth, window.stated, zone)
     body = {
         "versions": {"engine": ENGINE_VERSION, "ephemeris": ephemeris_version(),
@@ -91,10 +95,13 @@ def build_profile(birth: BirthInput, place_label: str, allow_draft_rules: bool) 
             "changes_if_time_is_off_by": close},
         **found,
         "dashas": {"vimshottari": vimshottari(window, possible), "ashtottari": ashtottari(window, possible),
-                   "chara": chara(window, possible)},
+                   "chara": chara(window, possible), "yogini": yogini(window, possible)},
+        "saturn_periods": saturn_periods(possible),
+        "kp": _kp(birth),
         "yogas": _drafts(yogas and describe(yogas)),
         "compatibility": {k: found["identity"][v] for k, v in _COMPATIBILITY.items()},
-        "traditional": _drafts(traditional),
+        "traditional": _drafts(traditional), "lal_kitab": _drafts(
+            lal_kitab and {"houses": lal_kitab, "periods": lal_kitab_periods(birth.birth_date)}),
     }
     manglik = next((y for y in body["yogas"]["findings"] or [] if y["id"] == "manglik"), None)
     body["compatibility"]["manglik"] = manglik and manglik["status"]
@@ -106,7 +113,18 @@ def build_profile(birth: BirthInput, place_label: str, allow_draft_rules: bool) 
 def without_drafts(result: dict[str, Any]) -> dict[str, Any]:
     """A profile saved while draft rules were on, as it may be shown once they are off."""
     return result | {"yogas": _drafts(None), "traditional": _drafts(None),
+                     "lal_kitab": _drafts(None),
                      "compatibility": result["compatibility"] | {"manglik": None}}
+
+
+def _kp(birth: BirthInput) -> dict[str, Any]:
+    """KP's own cusps, lords and periods, with KP's ayanamsha. Never mixed into the sections above."""
+    if birth.local_birth_time is None:
+        return {"available": False, "reason": "birth_time_needed"}
+    window, charts = kp.cast(birth)
+    cast = [SimpleNamespace(instant=at, chart=chart) for at, chart in zip(window.samples, charts)]
+    return {"available": True, "settings": kp.SETTINGS, **kp.chart_details(window, charts),
+            "vimshottari": vimshottari(window, cast)}
 
 
 def _moments(window: BirthWindow, birth: BirthInput) -> list[Moment]:
