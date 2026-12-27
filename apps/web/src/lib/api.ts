@@ -1,7 +1,10 @@
 import "server-only";
 import { sessionToken } from "./session";
 
-export const apiUrl = () => process.env.ASTRO_API_URL ?? "http://localhost:8000/api/v1";
+/** On Vercel, ASTRO_API_ORIGIN is the private address of the API in the same deployment. */
+export const apiUrl = () => process.env.ASTRO_API_ORIGIN
+  ? new URL("/api/v1", process.env.ASTRO_API_ORIGIN).href
+  : process.env.ASTRO_API_URL ?? "http://localhost:8000/api/v1";
 
 export type ApiResult<T> = { status: "ok"; data: T } | { status: "signed-out" | "missing" | "error" };
 

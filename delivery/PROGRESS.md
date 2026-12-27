@@ -137,7 +137,7 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 
 ## M10: Beta and launch
 
-- [ ] M10.1 Set up hosting, secrets, backups and monitoring. Done when: a restore has been rehearsed.
+- [~] M10.1 Set up hosting, secrets, backups and monitoring. Done when: a restore has been rehearsed. A private test is hosted; backups and monitoring are not set up.
 - [ ] M10.2 Complete a security and privacy review. Done when: no critical finding is open.
 - [ ] M10.3 Complete accessibility and performance checks. Done when: the gates in the development plan pass.
 - [ ] M10.4 Review wording and pilot Hindi and Telugu text with people. Done when: reviewers sign off.

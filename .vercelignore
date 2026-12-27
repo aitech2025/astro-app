@@ -1,0 +1,10 @@
+# Only the web app and the API are uploaded. The knowledge base holds a book that must not be published.
+/knowledge-base
+/data
+/product
+/delivery
+/architecture
+/documentation
+/domain
+/ux
+/services/api/tests

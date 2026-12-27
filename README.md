@@ -60,6 +60,10 @@ docker compose -f infra/docker-compose.yml up -d
 
 Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in the sign-in provider's issuer, client ID and secret. Any OpenID Connect provider works if its ID tokens are signed with RS256 and carry a verified email. In the API, set `ASTRO_AUTH_AUDIENCE` to the same client ID. Without a provider, the pages say that sign-in is not set up.
 
+### Hosting
+
+See [infra/HOSTING.md](infra/HOSTING.md).
+
 ## Current implementation status
 
 Initial foundation scaffold:

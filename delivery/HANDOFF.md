@@ -5,15 +5,15 @@ This is the project's memory between work sessions. Read it first when resuming.
 ## Now
 
 **Updated:** 2026-12-27
-**State:** A signed-in person can enter birth details, get a draft reading from Parāśari and KP, save it, reopen it and delete it. No sign-in provider or hosting is set up, so nobody outside development can use it yet.
+**State:** A signed-in person can enter birth details, get a draft reading from Parāśari and KP, save it, reopen it and delete it. It is hosted as a private test on Vercel with a Supabase database ([hosting](../infra/HOSTING.md)), but nobody can sign in there until the Google client exists.
 **In progress:** Nothing half-finished. Tasks marked `[~]` in PROGRESS.md say what each still needs.
-**Next task:** once the owner picks a sign-in provider, finish M2.1. Until then, M1.2: keep accounts apart in the database itself.
+**Next task:** once the owner supplies the Google client ID and adds its secret in Vercel, set the ID, redeploy and test saving a reading there (M2.1). Until then, M1.2: keep accounts apart in the database itself.
 **Try it:** see "Run the web app" in the root README, and "Prediction engine" in `services/api/README.md`.
 
 **Waiting on the owner**
 1. M0.5: name a Parāśari and a KP reviewer. The 95 and 11 draft rules, the settings and the way rules become a conclusion all need approval before real users see predictions.
 2. M0.2: whether the KP book's full text may stay in this public repository. Its method may be used.
-3. M2.1: choose a sign-in provider and hosting. Before real people use it, M2.3 (consent notice) and M1.2 must also be done.
+3. M2.1: create the Google sign-in client. Before real people use it, M2.3 (consent notice) and M1.2 must also be done.
 4. M0.3: confirm career as the launch topic. Money was added as a second draft topic because the same source covers it.
 
 ## To resume
@@ -47,6 +47,7 @@ Add new rows at the bottom. To change a decision, add a row that replaces it.
 | 2026-12-27 | Cast KP cusps with Placidus, Krishnamurti ayanamsha and geocentric latitude, as the book does | Engineering choice; reviewer to confirm | [KP module](../services/api/app/domains/interpretation/systems/kp.py) |
 | 2026-12-27 | Save each reading as one unchangeable record with its own copy of the birth details. Split it into the calculation and interpretation tables only when something needs to query them | Engineering choice | [Model](../services/api/app/db/models.py) |
 | 2026-12-27 | Sign in through any OpenID Connect provider. The web server keeps the token in a cookie that scripts cannot read, and passes requests to the API | Engineering choice; owner picks the provider | [Sign-in code](../apps/web/src/lib/oidc.ts) |
+| 2026-12-27 | Host the private test on one Vercel project (web app, with the API reachable only from it) and Supabase Postgres in Mumbai. Preview deployments only, because on the free plan a production address is public | Owner asked for Vercel and Supabase; layout is an engineering choice | [Hosting](../infra/HOSTING.md) |
 | 2026-12-27 | Leave out source statements on health, death, children, caste, sexuality and appearance | Engineering choice; reviewer to confirm | Rule pack note |
 
 ## Things learned
@@ -70,6 +71,7 @@ One line per session, newest first.
 
 | Date | Done | Result |
 |---|---|---|
+| 2026-12-27 | Set up private hosting on Vercel and Supabase; added migration `0003` | 158 tests pass as the limited database user; the hosted database accepts that user and refuses schema changes. Sign-in and saving are untested there |
 | 2026-12-27 | Fixed migration `0001`; added saved readings, sign-in, the birth details page and the reading page | 158 API tests pass; the full journey passed in Chromium with a stand-in sign-in provider. That browser script is not in the repository (M2.7) |
 | 2026-12-27 | Added KP, planet movements and one module per system | 144 tests pass; KP cusps match Swiss Ephemeris within 6 arcseconds |
 | 2026-12-27 | Built the first calculation and prediction engine | 122 tests pass; positions match Swiss Ephemeris within 6 arcseconds |
