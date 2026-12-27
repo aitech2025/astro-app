@@ -60,6 +60,12 @@ Calculation request: birth_profile_id, calculation_profile_id, chart_type, reque
 
 Request: calculation_id, system (parashari|kp|prashna), domain, knowledge_release, locale. Compare returns independent results per system and must not combine rule sets.
 
+### Consolidated predictions (planned)
+- POST /workspaces/{w}/predictions
+- GET /workspaces/{w}/predictions/{id}
+
+Request: birth_profile_id, topic, period, locale, and question_id when a question was asked. Returns 202 and a job. The result contains outcome, agreement_label, systems_used, shared_windows, policy_version and a system_results entry for each system, including any that abstained and why. See the [consolidated prediction policy](../product/CONSOLIDATED-PREDICTION-POLICY.md).
+
 ## KP
 - GET /kp/subdivisions?configuration=...
 - GET /workspaces/{w}/calculations/{id}/kp/cusps

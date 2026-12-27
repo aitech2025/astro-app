@@ -34,10 +34,10 @@ Account-scoped subscriptions, plans, entitlements, usage ledger, invoices and we
 2. API checks account ownership, consent, permissions and entitlements.
 3. Persist immutable input snapshot and normalize time/location.
 4. Calculation engine computes and stores result with provenance.
-5. User requests one system/domain.
-6. Evaluator loads published knowledge release and calculation facts.
-7. Persist evidence and structured interpretation.
-8. Optional AI explains that result and validates citations.
+5. User asks a question on a supported topic and confirms its time and place.
+6. Each supported system's evaluator loads the published knowledge release and its own calculation facts.
+7. Persist each system's evidence and interpretation, then the consolidated prediction.
+8. Optional AI explains the consolidated result and validates citations.
 9. Report records calculation, evaluator and knowledge versions.
 
 ## Praśna flow
@@ -65,7 +65,7 @@ Account ownership derived from authenticated identity. PostgreSQL RLS as defense
 
 ## Architecture decisions
 - Modular monolith first for delivery speed and simpler transactions.
-- Three independent interpretation engines to preserve tradition-specific rules.
+- Three independent interpretation engines to preserve tradition-specific rules, with a versioned consolidation step over their conclusions.
 - Immutable knowledge releases for historical reproducibility.
 - LLM is an explanation layer, not a calculation engine.
 - Account-level privacy and ownership from day one; defer professional multi-tenancy until the B2C product has validated demand.

@@ -11,7 +11,7 @@ Astrology is a traditional belief and interpretive practice; predictive claims a
 - B2C freemium with premium subscriptions and optional one-time reports.
 - Hybrid experience: structured predictions/reports plus conversational Ask Astro.
 - No astrologer marketplace or consultations in the initial product.
-- Parāśari, KP and Praśna remain independent internal systems; consumers do not need to select a method.
+- Parāśari, KP and Praśna are evaluated independently, then consolidated into one prediction; consumers do not need to select a method.
 - Responsive web first; mobile apps will use the same versioned API.
 - Initial language architecture: English, Hindi and Telugu.
 
@@ -73,6 +73,7 @@ Authentication, birth-profile persistence, chart calculations, knowledge evaluat
 - Business requirements: product/BUSINESS-REQUIREMENTS.md
 - PRD: product/PRODUCT-REQUIREMENTS.md
 - Feature catalogue: product/FEATURE-CATALOG.md
+- Consolidated prediction policy: product/CONSOLIDATED-PREDICTION-POLICY.md
 - Core processing engine PRD: product/CORE-PROCESSING-ENGINE-PRD.md
 - Core processing engine features: product/CORE-PROCESSING-ENGINE-FEATURES.md
 - Core processing engine architecture: architecture/CORE-PROCESSING-ENGINE-ARCHITECTURE.md
@@ -87,7 +88,7 @@ Authentication, birth-profile persistence, chart calculations, knowledge evaluat
 
 1. Inspect and preserve existing functionality before replacing it.
 2. Separate astronomy calculations, traditional rule evaluation and AI narrative.
-3. Keep Parāśari, KP and Praśna rule sets independent.
+3. Keep Parāśari, KP and Praśna rule sets independent; consolidate conclusions, never rules.
 4. Preserve birth-time precision, calculation settings, engine versions and result provenance.
 5. AI explains structured evidence; it does not invent calculations or rules.
 6. Only approved, source-traceable knowledge rules can power production predictions.

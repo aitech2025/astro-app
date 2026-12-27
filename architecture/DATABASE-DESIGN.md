@@ -66,6 +66,12 @@ id, workspace_id, chart_id, calculation_id, system, domain, knowledge_release_id
 ### interpretation_rule_evidence
 id, interpretation_id, rule_id, rule_version, evaluation_status, reason JSONB, source_refs JSONB, sequence_no.
 
+### consolidated_predictions (planned)
+id, workspace_id, question_id nullable, topic, period_start, period_end, period_timezone, agreement_label, outcome, shared_windows JSONB, policy_version, created_at. Immutable after completion.
+
+### consolidated_prediction_members (planned)
+id, consolidated_prediction_id, system, interpretation_id nullable, conclusion (supportive/mixed/cautionary/abstained), abstention_reason nullable; unique consolidated_prediction_id + system. One row per system, including systems that abstained.
+
 ## Praśna
 ### questions
 id, workspace_id, person_id nullable, created_by, question_text, question_category, locale, query_local_datetime, query_timezone, query_utc_instant, latitude, longitude, place_label, method_settings JSONB, status, created_at.

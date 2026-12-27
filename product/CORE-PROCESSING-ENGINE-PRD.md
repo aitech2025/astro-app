@@ -28,7 +28,7 @@ Provide a dependable, explainable and extensible processing foundation for perso
 ### Outcomes
 - Reproducible calculations for identical inputs and settings.
 - Predictions traceable to calculation snapshots, evaluator versions and immutable knowledge releases.
-- Independent interpretation systems that cannot silently contaminate one another.
+- Three independent interpretation systems whose separate conclusions are combined into one traceable, consolidated prediction.
 - Clear treatment of unknown/uncertain birth time, conflicting indicators and unsupported questions.
 - English, Hindi and Telugu support as localisation quality permits.
 - A controlled path to add topics, rules and methods without rewriting the engine.
@@ -81,23 +81,27 @@ Consumers do not author or approve rules. Knowledge operations must be permissio
 - Immutable calculation snapshots and normalized chart facts.
 - Knowledge source, concept and rule schemas.
 - Rule validation, review state and immutable knowledge release.
-- One production evaluator and one bounded topic as the first vertical slice.
+- Independent Parāśari, KP and Praśna evaluators for one bounded launch topic, built one at a time.
+- Navāṃśa (D9), KP cusps and 249 subdivisions, and question-time charts, which those evaluators need.
+- A deterministic consolidation step that follows the [consolidated prediction policy](CONSOLIDATED-PREDICTION-POLICY.md).
+- Question-led flow with a confirmed question time and place.
 - Structured prediction with evidence, conflicts, limitations and time window.
 - AI explanation with evidence/citation validation and abstention.
 - Internal diagnostics and replay capability.
 
 ### Subsequent releases
 - More divisional charts, transits and topics.
-- KP calculations and independent KP evaluator.
-- Praśna workflow and independent evaluator.
-- Multiple corroborating methods under explicit product policy.
-- Expanded reports, Ask Astro routing and language coverage.
+- Daily, weekly and monthly outlooks, once transit calculations are tested.
+- KP horary as a separately labelled method.
+- Expanded reports, Ask Astro follow-up conversation and language coverage.
 - Advanced timing techniques only after independent validation.
 
 ### First vertical slice
-Recommended: **Birth profile → core chart → one approved evaluator → career interpretation → evidence → consumer explanation.**
+Launch flow: **Career question → confirmed birth profile, question time and place → charts → Parāśari, KP and Praśna conclusions → consolidated prediction → consumer explanation.**
 
-Career is a proposed bounded starting domain, not a claim that its source corpus is complete. Product and domain reviewers must approve the initial topic and system before implementation.
+Build it in this order, testing each step before the next: Parāśari alone, then KP, then Praśna, then consolidation. Steps before consolidation are internal or closed beta.
+
+Career is a proposed bounded starting domain, not a claim that its source corpus is complete. Product and domain reviewers must approve the topic and each system's rule pack before launch.
 
 ## 6. Input and context requirements
 
@@ -149,6 +153,7 @@ Do not substitute server time or account location for confirmed question time/lo
 | FR-13 | Historical replay | Authorized replay uses original inputs, engine and knowledge versions without overwriting original |
 | FR-14 | Consumer transparency | Prediction first; optional Astrology Details exposes method, factors, settings and references |
 | FR-15 | Audit/observability | Record versions, durations, failures and cost without raw birth data in general logs |
+| FR-16 | Consolidation | Combine the separate system conclusions into one labelled outcome using a versioned, deterministic policy; list abstaining systems and show disagreement |
 
 ## 8. Prediction result contract
 
@@ -166,8 +171,9 @@ A prediction is a versioned product object, not just generated prose.
 | timing_indicators | Relevant period/transit references |
 | uncertainty | Data and interpretive limitations |
 | abstention | Whether and why no conclusion was produced |
-| calculation_id | Immutable calculation snapshot |
-| evaluator_system/version | Exact evaluator identity |
+| system_results | One entry per system: conclusion or abstention reason, time windows, calculation_id, evaluator version and evidence |
+| agreement_label | Systems agree, partly agree, differ, one system only, or no prediction |
+| consolidation_policy_version | Exact policy used to combine conclusions |
 | knowledge_release_id | Immutable rule release |
 | evidence_refs | Rule, fact and source references |
 | explanation_id/version | Optional generated explanation metadata |
@@ -221,14 +227,15 @@ Engagement and satisfaction are not substitutes for calculation correctness or e
 1. Timezone/DST normalization passes boundary tests.
 2. Calculation outputs match approved golden vectors within documented tolerances.
 3. Settings and versions are persisted and replayable.
-4. Enabled rules have verified source references, reviewer approval and positive/negative tests.
-5. Draft/unapproved rules cannot load in production.
-6. Every conclusion points to structured evidence or the result abstains.
-7. Conflicting and missing evidence is represented explicitly.
-8. AI cannot add unreferenced rule IDs or unsupported chart facts.
-9. Historical results remain unchanged after new releases.
-10. Ownership, privacy, audit and failure paths pass tests.
-11. Consumer language is balanced and does not imply scientific certainty.
+4. All three systems have an approved rule pack for the launch topic, and consolidation passes every case in its policy.
+5. Enabled rules have verified source references, reviewer approval and positive/negative tests.
+6. Draft/unapproved rules cannot load in production.
+7. Every conclusion points to structured evidence or the result abstains.
+8. Conflicting and missing evidence is represented explicitly.
+9. AI cannot add unreferenced rule IDs or unsupported chart facts.
+10. Historical results remain unchanged after new releases.
+11. Ownership, privacy, audit and failure paths pass tests.
+12. Consumer language is balanced and does not imply scientific certainty.
 
 ## 14. Dependencies and risks
 
@@ -239,13 +246,14 @@ Engagement and satisfaction are not substitutes for calculation correctness or e
 - Birth-time uncertainty and conflicting traditional conventions.
 - LLM privacy terms, latency, availability and cost.
 - Localization quality for technical concepts.
-- Product policy for default evaluator selection and cross-system corroboration.
+- Domain approval of the consolidation policy, and a named reviewer for each of the three systems.
+- Three cleared rule sources instead of one: the launch waits for the slowest.
 
 ## 15. Open decisions for review
 
 | ID | Decision | Proposed starting point |
 |---|---|---|
-| PD-01 | First production evaluator | Select one after domain/source audit; do not enable all simultaneously |
+| PD-01 | Production evaluators | **Decided:** all three at launch, built in the order Parāśari, KP, Praśna |
 | PD-02 | First prediction topic | Career as bounded slice, subject to approval |
 | PD-03 | Default calculation profile | Approve one explicit profile; expose it in Astrology Details |
 | PD-04 | Ephemeris provider | Licensing and accuracy assessment before selection |
@@ -253,11 +261,12 @@ Engagement and satisfaction are not substitutes for calculation correctness or e
 | PD-06 | Rule review authority | Named domain reviewer plus engineering validation |
 | PD-07 | Prediction period semantics | Define timezone, boundaries and refresh policy |
 | PD-08 | Confidence display | No probability score; evidence coverage only if validated |
-| PD-09 | Cross-system corroboration | Disabled until policy and presentation are reviewed |
+| PD-09 | Cross-system consolidation | **Decided:** enabled, following the consolidated prediction policy; its rules still need domain approval |
 | PD-10 | Source text licensing | Verify commercial rights before production use |
 
 ## 16. Related documents
 
+- [Consolidated prediction policy](CONSOLIDATED-PREDICTION-POLICY.md)
 - [Existing product requirements](PRODUCT-REQUIREMENTS.md)
 - [Existing feature catalogue](FEATURE-CATALOG.md)
 - [Knowledge and calculation governance](KNOWLEDGE-AND-CALCULATION-GOVERNANCE.md)

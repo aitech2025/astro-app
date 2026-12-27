@@ -21,7 +21,7 @@ Use a five-destination mobile bottom navigation. Technical charting is not a pri
 8. Offer (do not force) an introduction to Astrology Details.
 
 ## Home
-- Personalised greeting and daily outlook.
+- Personalised greeting; daily outlook when released.
 - At-a-glance career, relationships, money, family and wellbeing themes.
 - Today's guidance and relevant upcoming period.
 - Prominent Ask Astro entry point.
@@ -42,7 +42,8 @@ Use a five-destination mobile bottom navigation. Technical charting is not a pri
 - Follow-up questions with clear context.
 - Answer first; supporting explanation second.
 - "Astrology Details" affordance for methodology and evidence.
-- Distinguish birth-chart analysis from question-time Praśna.
+- Confirm question time and place before answering.
+- Show one consolidated answer with its agreement label, for example "Systems agree (3 of 3)".
 - Clear abstention and safe redirection when evidence/method is inadequate.
 - Conversation history, delete controls and feedback.
 
@@ -62,12 +63,12 @@ Use a five-destination mobile bottom navigation. Technical charting is not a pri
 - PDF/web report with accessible design, privacy controls and revocable share link.
 
 ## Astrology Details (optional technical tab/panel)
-- Show method used and why it was applicable.
+- Show what Parāśari, KP and Praśna each concluded, and why any of them could not answer.
 - Relevant chart factors, placements, periods, houses, cusps/significators where applicable.
 - Supporting rule references and source citations.
 - Calculation settings, birth-time precision, evaluator version and knowledge release.
 - Plain-language glossary for technical terms.
-- If multiple methods are presented, keep each analysis separately labelled.
+- Keep each system's analysis separately labelled, and state disagreements plainly.
 - Do not expose unsupported internal confidence as certainty.
 
 ## Profile and settings
