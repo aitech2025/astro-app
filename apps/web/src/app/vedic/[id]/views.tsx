@@ -226,7 +226,6 @@ export function Planets({ profile: { result: r } }: Props) {
             <li key={y.id} className="border-t border-line py-3.5">
               <p className="flex flex-wrap justify-between gap-x-4"><span className="font-semibold">{y.name}</span><span className="text-ink-soft">{YOGA[y.status]}</span></p>
               <p className="text-ink-soft">{y.rule}{!!y.exceptions_met?.length && ` Exception that applies: ${y.exceptions_met.join("; ").replace(/\.$/, "")}.`}</p>
-              <p className="text-base text-ink-soft">{y.source}</p>
             </li>))}</ul>
           <p className="mt-4 text-ink-soft">Checked and not present: {r.yogas.findings!.filter((y) => y.status === "absent").map((y) => y.name).join(", ") || "none"}.</p>
         </>}
@@ -267,7 +266,7 @@ const Points = ({ label, rows }: { label: string; rows: [string, number[] | null
 );
 
 export function Advanced({ profile: { result: r } }: Props) {
-  const a = r.advanced, kp = r.kp, lal = r.lal_kitab?.findings, lucky = r.traditional.findings;
+  const a = r.advanced, lal = r.lal_kitab?.findings, lucky = r.traditional.findings;
   const at = (key: string) => { const v = a[key] as { sign?: string | null } | string | string[] | null; return show(v && typeof v === "object" && "sign" in v ? v.sign : v, UNSETTLED); };
   const fixed = new Map((a.sthira_karakas ?? []).map((k) => [k.karaka, k.planet]));
   return (
@@ -281,18 +280,6 @@ export function Advanced({ profile: { result: r } }: Props) {
       <Section title="Matching details">
         <Pairs rows={Object.entries(r.compatibility).filter(([k]) => k !== "manglik").map(([k, v]) => [plain(k), show(v, UNSETTLED)])} />
       </Section>
-      {kp && (
-        <Section title="KP system">
-          <Note>A separate system with its own zodiac offset and houses. Its positions differ slightly from the rest of this profile and are never mixed with it.</Note>
-          {kp.available ? <>
-            <Heading>House cusps</Heading>
-            <Table label="KP house cusps" head={["Cusp", "Position", "Sign lord", "Star lord", "Sub lord", "Sub-sub lord"]} rows={kp.cusps!.map((c) => [c.house, place(c.longitude), show(c.sign_lord), show(c.star_lord), show(c.sub_lord), show(c.sub_sub_lord)])} />
-            <Heading>Planets</Heading>
-            <Table label="KP planets" head={["Planet", "House", "Sign lord", "Star lord", "Sub lord", "Sub-sub lord", "Signifies by star", "Signifies by sub"]} rows={kp.planets!.map((p) => [p.name, show(p.house), show(p.sign_lord), show(p.star_lord), show(p.sub_lord), show(p.sub_sub_lord), show(p.signifies_by_star), show(p.signifies_by_sub)])} />
-            <More title="KP life periods"><PeriodList dasha={kp.vimshottari!} name={(p) => p.planet!} /></More>
-          </> : <div className="mt-3"><Note>This needs a birth time.</Note></div>}
-        </Section>
-      )}
       {(r.outer_planets || r.western_aspects) && (
         <Section title="Uranus, Neptune and Pluto, and Western aspects">
           <Note>Not part of classical Vedic astrology. Shown because some printed reports include them.</Note>

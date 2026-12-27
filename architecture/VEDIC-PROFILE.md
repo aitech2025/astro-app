@@ -57,7 +57,8 @@ Each saved profile is one row in `vedic_profiles` that the database refuses to c
 | Yearly chart | Cast for the birthplace when the Sun returns to its sidereal birth longitude; muntha and Mudda Dasha | General practice. Exact birth times only |
 | Planet states | By degree and by sign; also by thirds of a sign, and the nine conditions, all that apply | BPHS 45. Thirds are general practice |
 | Vashya, paya, ghatak | Tables in general use. Paya shows both answers where lists disagree; the ghatak yoga is left out for the same reason. Paya and ghatak are drafts | No cleared source |
-| KP section | KP's own ayanamsha, Placidus cusps and Vimshottari dates | Same code as the prediction engine; never mixed with the rest |
+| KP section | KP's own ayanamsha, Placidus cusps and Vimshottari dates | Saved for the prediction engine and never mixed with the rest. Not sent to the app, because users are not shown the methods |
+| Candidates | Exact positions at every possible birth moment | The prediction engine's input, not sent to the app. The finely divided charts are left out beyond 60 minutes of uncertainty, where they never settle |
 | Outer planets, Western aspects | Shown separately; no rule uses them | Printed reports include them |
 | Lal Kitab | Houses and the 35-year round only; a draft | General practice |
 | Jaimini | Seven karakas; the seven classical lords for arudhas. Kept in their own section | BPHS 29 and 32 |

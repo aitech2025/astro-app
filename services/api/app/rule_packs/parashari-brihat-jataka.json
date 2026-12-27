@@ -1,10 +1,10 @@
 {
  "pack_id": "parashari-brihat-jataka",
- "version": "0.1.0",
+ "version": "0.2.0",
  "system": "parashari",
  "status": "draft",
  "reviewed_by": [],
- "note": "Draft for domain review. Wording is a plain-language paraphrase of the cited verses. Statements about health, death, children, caste, sexuality and physical appearance are left out on purpose. Directions, and the way they become a conclusion, have not been approved.",
+ "note": "Draft for domain review. Wording is a plain-language paraphrase of the cited verses. Statements about health, death, children, caste, sexuality and physical appearance are left out on purpose. Directions, and the way they become a conclusion, have not been approved. The source's favourable statements on learning have no cautionary counterpart that can be used: those concern disability. So learning can be favourable or unanswered, never cautionary.",
  "rules": [
   {
    "rule_id": "PAR-BJ-10.01.SOURCE-LAGNA-SUN",
@@ -2537,6 +2537,835 @@
     "locator": "Brihat Jataka (Aiyar, 1905) 17.12",
     "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
     "quote": "will enjoy hidden treasure"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.02.SUN-H4-HOME",
+   "topics": [
+    "home"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      4
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Worry or strain at home.",
+   "scaled_by": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the 4th house, the person will be afflicted with grief and mental sufferings"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MARS-H4-HOME",
+   "topics": [
+    "home"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mars",
+     "houses": [
+      4
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Worry or strain at home.",
+   "scaled_by": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) he will produce the same effects as the Sun in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.09.SATURN-H4-HOME",
+   "topics": [
+    "home"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      4
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Worry or strain at home.",
+   "scaled_by": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the effects will be the same as those of the Sun in the same places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.04.MOON-H4-HOME",
+   "topics": [
+    "home"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      4
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Happiness, a home of one's own and close family ties.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.4",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will be happy, will have kinsmen and houses, and will be learned"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.07.JUPITER-H4-HOME",
+   "topics": [
+    "home"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Jupiter",
+     "houses": [
+      4
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A comfortable life at home.",
+   "scaled_by": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.7",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "will live in comfort, will be intelligent, will have no enemies"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.08.VENUS-H4-HOME",
+   "topics": [
+    "home"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Venus",
+     "houses": [
+      4
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A comfortable life at home.",
+   "scaled_by": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.8",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) the effects will be the same as those of Jupiter in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.08.VENUS-H1-HOME",
+   "topics": [
+    "home"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Venus",
+     "houses": [
+      1
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A life of comfort.",
+   "scaled_by": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.8",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "will live in great comfort"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.08.VENUS-H5-HOME",
+   "topics": [
+    "home"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Venus",
+     "houses": [
+      5
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A life of comfort.",
+   "scaled_by": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.8",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if Venus occupy the 5th house the person will live in comfort"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.BENEFIC-H4",
+   "topics": [
+    "home"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "benefics",
+     "houses": [
+      4
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "A helpful planet supports home life.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "benefic planets promote the Bhavas while malefic ones reduce them"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.MALEFIC-H4",
+   "topics": [
+    "home"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "malefics",
+     "houses": [
+      4
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "A difficult planet puts pressure on home life.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "benefic planets promote the Bhavas while malefic ones reduce them"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.02.SUN-H3-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      3
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Quick intelligence and strong influence.",
+   "scaled_by": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will be intelligent and powerful"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MARS-H3-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mars",
+     "houses": [
+      3
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Quick intelligence and strong influence.",
+   "scaled_by": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) he will produce the same effects as the Sun in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.09.SATURN-H3-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      3
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Quick intelligence and strong influence.",
+   "scaled_by": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the effects will be the same as those of the Sun in the same places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.04.MOON-H4-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      4
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Learning comes easily.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.4",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will be happy, will have kinsmen and houses, and will be learned"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.04.MOON-H5-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      5
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A quick mind.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.4",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will possess intelligence"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.05.MOON-H10-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Sound judgement.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.5",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "he will be successful in all places, will be virtuous, wealthy, intelligent and valorous"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MERCURY-H1-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      1
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A learned mind.",
+   "scaled_by": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if at the time of birth of a person Mercury occupy the Ascendant, such person will be learned"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MERCURY-H4-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      4
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A learned mind.",
+   "scaled_by": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "If he occupy the 4th house, the person will be learned"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MERCURY-H7-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      7
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A good understanding of the law.",
+   "scaled_by": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "knowledge of the law"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.07.JUPITER-H1-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Jupiter",
+     "houses": [
+      1
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A learned mind.",
+   "scaled_by": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.7",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "tively be learned, of good speech"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.07.JUPITER-H2-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Jupiter",
+     "houses": [
+      2
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A good way with words.",
+   "scaled_by": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.7",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "tively be learned, of good speech"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.07.JUPITER-H5-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Jupiter",
+     "houses": [
+      5
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A quick mind.",
+   "scaled_by": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.7",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "will live in comfort, will be intelligent, will have no enemies"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.08.VENUS-H2-LEARNING",
+   "topics": [
+    "learning"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Venus",
+     "houses": [
+      2
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A good way with words.",
+   "scaled_by": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.8",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) the effects will be the same as those of Jupiter in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.02.SUN-H6-OTHERS",
+   "topics": [
+    "others"
+   ],
+   "direction": "mixed",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      6
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Strong influence, though a rival may gain the upper hand.",
+   "scaled_by": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will be powerful and be subjugated by his enemy"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MARS-H6-OTHERS",
+   "topics": [
+    "others"
+   ],
+   "direction": "mixed",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mars",
+     "houses": [
+      6
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Strong influence, though a rival may gain the upper hand.",
+   "scaled_by": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) he will produce the same effects as the Sun in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.09.SATURN-H6-OTHERS",
+   "topics": [
+    "others"
+   ],
+   "direction": "mixed",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      6
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Strong influence, though a rival may gain the upper hand.",
+   "scaled_by": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the effects will be the same as those of the Sun in the same places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.04.MOON-H6-OTHERS",
+   "topics": [
+    "others"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      6
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Rivals or critics may be many.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.4",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will have numerous enemies"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MERCURY-H6-OTHERS",
+   "topics": [
+    "others"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      6
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Few rivals, or none who matter.",
+   "scaled_by": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the 6th house, he will have no enemies"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.07.JUPITER-H6-OTHERS",
+   "topics": [
+    "others"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Jupiter",
+     "houses": [
+      6
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Few rivals, or none who matter.",
+   "scaled_by": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.7",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "will live in comfort, will be intelligent, will have no enemies"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.08.VENUS-H6-OTHERS",
+   "topics": [
+    "others"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Venus",
+     "houses": [
+      6
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Few rivals, or none who matter.",
+   "scaled_by": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.8",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) the effects will be the same as those of Jupiter in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.05.MOON-H9-OTHERS",
+   "topics": [
+    "others"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      9
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Well liked, with friends to rely on.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.5",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will be liked by all and will have sons, friends, kinsmen and wealth"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.BENEFIC-H6",
+   "topics": [
+    "others"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "benefics",
+     "houses": [
+      6
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "Opposition tends to fall away.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if a beuefic pianet occupy the 6th house, the enemies will meet with ruin"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.MALEFIC-H6",
+   "topics": [
+    "others"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "malefics",
+     "houses": [
+      6
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "Opposition may grow.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if a malefic planet occupy it, the enemies will increase"
    }
   }
  ]

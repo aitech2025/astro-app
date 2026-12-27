@@ -1,38 +1,32 @@
 """What every system receives and returns."""
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import date, datetime, time
+from datetime import datetime
 from typing import Any
 
+from app.domains.astronomy.birth_time import BirthWindow
+from app.domains.astronomy.chart import Chart
 from app.domains.interpretation.evaluator import TopicResult
 from app.domains.interpretation.rules import RulePack
 
-TOPICS = ("career", "money")
+TOPICS = ("career", "money", "home", "learning", "others")
 TIMING_YEARS_AHEAD = 5
-VIMSHOTTARI_YEAR_DAYS = 365.25
-ROUNDED_TIME_MARGIN_MINUTES = 15
 
 
 @dataclass(frozen=True)
-class BirthInput:
-    birth_date: date
-    local_birth_time: time | None
-    time_precision: str
-    time_uncertainty_minutes: int | None
-    dst_fold: int | None
-    latitude: float
-    longitude: float
-    iana_timezone: str
+class Moments:
+    """The charts for every possible birth moment, as the calculation engine saved them."""
 
-    @property
-    def margin_minutes(self) -> int:
-        return {"rounded": ROUNDED_TIME_MARGIN_MINUTES,
-                "approximate": self.time_uncertainty_minutes or 0}.get(self.time_precision, 0)
+    window: BirthWindow
+    charts: tuple[Any, ...]
 
 
 @dataclass(frozen=True)
 class Request:
-    birth: BirthInput
+    birth: Moments
+    # None when the birth time is unknown or too uncertain for finely divided charts.
+    finely: Moments | None
+    today: Chart
     as_of: datetime
     allow_draft_rules: bool
 

@@ -1,4 +1,5 @@
 """Saved profiles and readings, on a real PostgreSQL database. Every test is rolled back."""
+import re
 from uuid import UUID, uuid4
 
 import pytest
@@ -65,7 +66,7 @@ def test_a_reading_is_saved_once_and_reopens_unchanged(client):
     assert first.json() == again.json() == client.get(f"readings/{first.json()['id']}").json()
     listed = client.get("readings").json()
     assert [(r["id"], r["display_name"]) for r in listed] == [(first.json()["id"], "Sample")]
-    assert [o["topic"] for o in listed[0]["outcomes"]] == ["career", "money"]
+    assert [o["topic"] for o in listed[0]["outcomes"]] == ["career", "money", "home", "learning", "others"]
 
 
 def test_editing_birth_details_leaves_old_readings_alone(client):
@@ -82,14 +83,35 @@ def test_unknown_birth_time_is_saved_as_unknown(client):
     profile = save(client, local_birth_time=None, time_precision="unknown")
     reading = client.post(f"birth-profiles/{profile['id']}/readings").json()
     assert reading["birth"]["local_birth_time"] is None
-    assert reading["result"]["utc_instant"] is None
+    assert reading["result"]["birth_time_known"] is False
 
 
 def test_draft_rules_stay_off_in_saved_readings(client, monkeypatch):
     monkeypatch.setattr(settings, "allow_draft_rules", False)
     profile = save(client)
     reading = client.post(f"birth-profiles/{profile['id']}/readings").json()
-    assert {p["outcome"] for p in reading["result"]["predictions"]} == {None}
+    assert reading["result"]["predictions_available"] is False and reading["result"]["areas"] == []
+
+
+def test_a_reading_comes_from_the_saved_vedic_profile_and_keeps_its_evidence(client, db):
+    profile = save(client)
+    reading = client.post(f"birth-profiles/{profile['id']}/readings").json()
+    stored = db.scalar(select(Reading.result).where(Reading.id == UUID(reading["id"])))
+    calculated = vedic(client, profile)
+    assert calculated.status_code == 200
+    assert stored["calculation"] == {"vedic_profile_id": calculated.json()["id"],
+                                     "output_hash": calculated.json()["result"]["output_hash"]}
+    assert [s["system"] for s in stored["predictions"][0]["systems"]] == ["parashari", "kp", "prashna"]
+    assert stored["predictions"][0]["systems"][0]["findings"][0]["source"]["locator"]
+
+
+def test_no_reply_names_a_method(client):
+    profile = save(client)
+    replies = [client.post(f"birth-profiles/{profile['id']}/readings"), vedic(client, profile), client.get("readings"),
+               client.get(f"birth-profiles/{profile['id']}/vedic-profiles")]
+    replies.append(client.get(f"vedic-profiles/{replies[1].json()['id']}/transits"))
+    for reply in replies:
+        assert not re.search(r"par[aā][sś]h?[aā]r|\bKP\b|krishnamurti|pra[sś]h?na|jataka", reply.text, re.I)
 
 
 def test_another_account_sees_nothing(client, db):

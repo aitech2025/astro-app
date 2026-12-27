@@ -1,13 +1,13 @@
 # Astro Consolidated Prediction Policy
 
 **Status:** Direction set by the product owner on 2026-12-27; the rules below are a draft for domain review
-**Policy version:** 0.1
+**Policy version:** 0.1 for combining conclusions; section 7 was replaced on 2026-12-27 at the owner's request
 
 ## 1. Decision
 
 Astro evaluates a question with three systems, Parāśari, KP and Praśna, and gives the consumer one consolidated prediction.
 
-Each system still reaches its own conclusion using only its own rules. Astro combines the three *conclusions*, never the rules. The consumer sees one answer first and can open Astrology Details to see what each system said.
+Each system still reaches its own conclusion using only its own rules. Astro combines the three *conclusions*, never the rules. The consumer sees one answer. Which systems were used is not shown (section 7).
 
 This replaces the earlier position that cross-system corroboration stays disabled.
 
@@ -66,7 +66,7 @@ Examples:
 ### Timing
 - Compare time windows only between systems that support the consolidated outcome.
 - If their windows overlap, show the overlap as the shared period.
-- If they do not overlap, show each window with its system. Never average dates.
+- If they do not overlap, show each window. Never average dates.
 
 ## 6. Rules that must hold
 
@@ -82,10 +82,11 @@ Examples:
 
 1. The answer in plain language.
 2. The time window.
-3. The agreement label with a count, for example "Systems agree (3 of 3)" or "One system only (1 of 3)".
+3. Whether the signs agree, partly agree or pull in different directions, in words that name no system and give no count.
 4. Points in favour and points for care.
 5. Limits, such as an approximate birth time.
-6. **Astrology Details:** each system's own conclusion, factors, settings and sources, plus the reason any system abstained.
+
+The consumer does not see the names of the systems, their rules, sources or tables. The owner decided this on 2026-12-27. Each system's conclusion, factors, settings, sources and reason for abstaining stay in the stored reading, for review and support.
 
 ## 8. Acceptance tests
 
@@ -97,7 +98,7 @@ Examples:
 
 ## 9. Launch gate
 
-The public launch needs an approved rule pack for all three systems on the launch topic. Internal and closed-beta builds may run with fewer systems if the count is shown.
+The public launch needs an approved rule pack for all three systems on the launch topic. Internal and closed-beta builds may run with fewer systems if the reading says it rests on fewer signs.
 
 | System | Source position on 2026-12-27 | Needed before launch |
 |---|---|---|

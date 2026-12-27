@@ -9,16 +9,16 @@ import pytest
 from pydantic import ValidationError
 
 from app.domains.astronomy import ashtakavarga
+from app.domains.astronomy.birth import BirthInput
 from app.domains.astronomy.chart import Chart
 from app.domains.astronomy.ephemeris import geocentric_latitude, krishnamurti_ayanamsha, sky_at
 from app.domains.astronomy.kp import KpChart, lords_of
 from app.domains.astronomy.vimshottari import ORDER
 from app.domains.interpretation.consolidation import shared_windows
-from app.domains.interpretation.engine import BirthInput, predict
 from app.domains.interpretation.evaluator import evaluate
 from app.domains.interpretation.rules import RulePack, load_pack
 from app.domains.interpretation.systems import READERS
-from app.domains.interpretation.systems.base import Request
+from tests.engines import predict, request_for
 
 PACK = load_pack("kp-astrology-for-beginners")
 REPOSITORY = Path(__file__).resolve().parents[3]
@@ -127,7 +127,7 @@ def test_each_system_gives_the_same_answer_alone():
     birth = BirthInput(date(1990, 1, 1), time(12), "exact", None, None, 17.38, 78.46, "Asia/Kolkata")
     together = predict(birth, AS_OF, True)
     for system, read in READERS.items():
-        alone = read(Request(birth, AS_OF, True))
+        alone = read(request_for(birth, AS_OF, True))
         assert alone.chart == together["systems"][system]["chart"]
         for prediction in together["predictions"]:
             listed = next(s for s in prediction["systems"] if s["system"] == system)

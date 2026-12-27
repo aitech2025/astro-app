@@ -6,13 +6,14 @@ from datetime import datetime, timedelta
 from types import SimpleNamespace
 from typing import Any
 
+from app.domains.astronomy import kp_cast
+from app.domains.astronomy.birth import BirthInput, check_place
 from app.domains.astronomy.birth_time import BirthWindow, birth_window, pinned_zone, timezone_data_version
 from app.domains.astronomy.ephemeris import ephemeris_version
-from app.domains.interpretation.engine import check_place
-from app.domains.interpretation.systems import kp
-from app.domains.interpretation.systems.base import BirthInput
+from app.domains.astronomy.kp import KpChart
+from app.domains.astronomy.vimshottari import YEAR_DAYS
 from app.domains.places.search import search_places
-from app.domains.profile.dashas import YEAR_DAYS, ashtottari, chara, vimshottari, yogini
+from app.domains.profile.dashas import ashtottari, chara, vimshottari, yogini
 from app.domains.profile.extras import lal_kitab_periods
 from app.domains.profile.facts import SANDHI_DEGREES, facts, sensitive_facts
 from app.domains.profile.moment import Moment, moments
@@ -21,9 +22,11 @@ from app.domains.profile.settle import settle
 from app.domains.profile.vargas import VERSION as VARGA_VERSION
 from app.domains.profile.yogas import RELEASE, describe
 
-ENGINE_VERSION = "vedic-profile-0.2.0"
+ENGINE_VERSION = "vedic-profile-0.3.0"
 _PRECISION = 9
 _TESTED_MINUTES = (1, 5, 15)
+# A wider range never settles the finely divided charts, which change within minutes.
+_KP_CANDIDATE_MARGIN = 60
 _COMPATIBILITY = {"moon_sign": "moon_sign", "moon_sign_lord": "moon_sign_lord", "moon_sign_element": "moon_sign_element",
                   "nakshatra": "nakshatra", "nakshatra_pada": "nakshatra_pada", "gana": "nakshatra_gana",
                   "yoni": "nakshatra_yoni", "nadi": "nakshatra_nadi", "varna": "moon_sign_varna", "vashya": "moon_sign_vashya"}
@@ -81,6 +84,7 @@ def build_profile(birth: BirthInput, place_label: str, allow_draft_rules: bool) 
     yogas = found.pop("yogas", None)
     traditional, lal_kitab = found.pop("traditional", None), found.pop("lal_kitab", None)
     close = {} if window.stated is None else _changes_near(birth, window.stated, zone)
+    finely = None if window.stated is None else kp_cast.cast(birth)
     body = {
         "versions": {"engine": ENGINE_VERSION, "ephemeris": ephemeris_version(),
                      "timezone_data": timezone_data_version(), "knowledge_release": RELEASE},
@@ -97,7 +101,8 @@ def build_profile(birth: BirthInput, place_label: str, allow_draft_rules: bool) 
         "dashas": {"vimshottari": vimshottari(window, possible), "ashtottari": ashtottari(window, possible),
                    "chara": chara(window, possible), "yogini": yogini(window, possible)},
         "saturn_periods": saturn_periods(possible),
-        "kp": _kp(birth),
+        "kp": _kp(finely),
+        "candidates": _candidates(birth, window, possible, finely),
         "yogas": _drafts(yogas and describe(yogas)),
         "compatibility": {k: found["identity"][v] for k, v in _COMPATIBILITY.items()},
         "traditional": _drafts(traditional), "lal_kitab": _drafts(
@@ -117,14 +122,41 @@ def without_drafts(result: dict[str, Any]) -> dict[str, Any]:
                      "compatibility": result["compatibility"] | {"manglik": None}}
 
 
-def _kp(birth: BirthInput) -> dict[str, Any]:
+def for_consumer(result: dict[str, Any]) -> dict[str, Any]:
+    """The profile without the workings of Astro's prediction methods, which are not shown to users."""
+    shown = {k: v for k, v in result.items() if k not in ("kp", "candidates")}
+    findings = result["yogas"]["findings"]
+    return shown | {
+        "settings": {k: v for k, v in result["settings"].items() if k not in ("divisional_charts", "ashtakavarga")} | {"astrology_system": "Vedic"},
+        "yogas": result["yogas"] | {"findings": findings and [
+            {k: v for k, v in f.items() if k not in ("source", "source_checked")} for f in findings]}}
+
+
+def _kp(cast: tuple[BirthWindow, list[KpChart]] | None) -> dict[str, Any]:
     """KP's own cusps, lords and periods, with KP's ayanamsha. Never mixed into the sections above."""
-    if birth.local_birth_time is None:
+    if cast is None:
         return {"available": False, "reason": "birth_time_needed"}
-    window, charts = kp.cast(birth)
-    cast = [SimpleNamespace(instant=at, chart=chart) for at, chart in zip(window.samples, charts)]
-    return {"available": True, "settings": kp.SETTINGS, **kp.chart_details(window, charts),
-            "vimshottari": vimshottari(window, cast)}
+    window, charts = cast
+    placed = [SimpleNamespace(instant=at, chart=chart) for at, chart in zip(window.samples, charts)]
+    return {"available": True, "settings": kp_cast.SETTINGS, **kp_cast.chart_details(window, charts),
+            "vimshottari": vimshottari(window, placed)}
+
+
+def _candidates(birth: BirthInput, window: BirthWindow, possible: Sequence[Moment],
+                finely: tuple[BirthWindow, list[KpChart]] | None) -> dict[str, Any]:
+    """The positions at every possible birth moment, for the prediction engine.
+
+    The sections above keep only what every moment agrees on. A rule can still hold at every moment
+    when its parts do not, so predictions need the moments themselves.
+    """
+    kp_moments = None
+    if finely is not None and birth.margin_minutes <= _KP_CANDIDATE_MARGIN:
+        kp_moments = [{"at": at.isoformat(), "longitude": c.longitude, "speed": c.speed, "cusps": c.cusps}
+                      for at, c in zip(finely[0].samples, finely[1])]
+    return {"stated": window.stated and window.stated.isoformat(),
+            "moments": [{"at": m.instant.isoformat(), "longitude": m.chart.longitude, "speed": m.chart.speed,
+                         "ascendant": m.chart.ascendant} for m in possible],
+            "kp_moments": kp_moments}
 
 
 def _moments(window: BirthWindow, birth: BirthInput) -> list[Moment]:

@@ -1,50 +1,60 @@
-"""Birth details in, one consolidated prediction out. Deterministic: no clock, network or database.
+"""The prediction engine: a calculated Vedic profile in, predictions out.
 
-Stages: check the input, let each system calculate and judge on its own, then combine conclusions.
+It calculates no positions of its own. The calculation engine (domains/profile) saves the charts for every
+possible birth moment, and this engine reads them. Each system judges alone, then the conclusions are
+combined. Deterministic: no clock, network, database or AI.
 """
 import hashlib
 import json
 from datetime import datetime
 from typing import Any
 
-from app.domains.astronomy.birth_time import birth_window, timezone_data_version
-from app.domains.astronomy.ephemeris import ephemeris_version
+from app.domains.astronomy.birth_time import BirthWindow
+from app.domains.astronomy.chart import Chart
+from app.domains.astronomy.kp import KpChart
 from app.domains.interpretation.consolidation import POLICY_VERSION, consolidate, shared_windows
 from app.domains.interpretation.evaluator import Finding, TopicResult
+from app.domains.interpretation.summary import summarise
 from app.domains.interpretation.systems import READERS
-from app.domains.interpretation.systems.base import TOPICS, BirthInput, Request, SystemReading
+from app.domains.interpretation.systems.base import TOPICS, Moments, Request, SystemReading
 
-ENGINE_VERSION = "0.2.0"
-MAX_LATITUDE = 66.0
-
-__all__ = ["BirthInput", "UnsupportedPlace", "check_place", "predict"]
+ENGINE_VERSION = "0.3.0"
 
 
-class UnsupportedPlace(ValueError):
-    pass
+def request_from(profile: dict[str, Any], today: Chart, as_of: datetime, allow_draft_rules: bool) -> Request:
+    """Read the charts that the calculation engine saved in this profile."""
+    saved = profile["candidates"]
+    stated = saved["stated"] and datetime.fromisoformat(saved["stated"])
+
+    def moments(rows: list[dict[str, Any]], chart) -> Moments:
+        return Moments(BirthWindow(stated, tuple(datetime.fromisoformat(r["at"]) for r in rows)),
+                       tuple(chart(r) for r in rows))
+
+    return Request(
+        moments(saved["moments"], lambda r: Chart(r["longitude"], r["speed"], r["ascendant"])),
+        saved["kp_moments"] and moments(
+            saved["kp_moments"], lambda r: KpChart(r["longitude"], r["speed"], tuple(r["cusps"]))),
+        today, as_of, allow_draft_rules)
 
 
-def check_place(latitude: float) -> None:
-    if abs(latitude) > MAX_LATITUDE:
-        raise UnsupportedPlace("Birthplaces inside the polar circles are not supported yet.")
-
-
-def predict(birth: BirthInput, as_of: datetime, allow_draft_rules: bool) -> dict[str, Any]:
-    check_place(birth.latitude)
-    stated = birth_window(birth.birth_date, birth.local_birth_time, birth.iana_timezone,
-                          birth.dst_fold, 0).stated
-    request = Request(birth, as_of, allow_draft_rules)
+def predict(profile: dict[str, Any], today: Chart, as_of: datetime, allow_draft_rules: bool) -> dict[str, Any]:
+    request = request_from(profile, today, as_of, allow_draft_rules)
     readings = {system: read(request) for system, read in READERS.items()}
     body = {
-        "versions": {"engine": ENGINE_VERSION, "ephemeris": ephemeris_version(),
-                     "timezone_data": timezone_data_version(), "consolidation_policy": POLICY_VERSION},
+        "versions": {"engine": ENGINE_VERSION, "calculation_engine": profile["versions"]["engine"],
+                     "ephemeris": profile["versions"]["ephemeris"],
+                     "timezone_data": profile["versions"]["timezone_data"], "consolidation_policy": POLICY_VERSION},
+        # Which saved calculation this rests on.
+        "calculation": {"output_hash": profile["output_hash"]},
         "as_of": as_of.isoformat(),
-        "birth_time_known": stated is not None,
-        "utc_instant": stated.isoformat() if stated else None,
+        "birth_time_known": request.birth.window.stated is not None,
+        "utc_instant": profile["candidates"]["stated"],
         "systems": {system: _system(reading) for system, reading in readings.items()},
         "themes": [_finding(f) for f in _applied(readings["parashari"].results["nature"])],
         "predictions": [_prediction(topic, readings) for topic in TOPICS],
     }
+    # Kept with the result, so a saved reading keeps its wording when the wording code changes.
+    body["consumer"] = summarise(body)
     canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return {**body, "result_hash": hashlib.sha256(canonical.encode()).hexdigest()}
 

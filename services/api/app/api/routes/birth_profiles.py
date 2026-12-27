@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.api.birth_input import birth_input, calculate_for, check_birth, resolve_instant
+from app.api.birth_input import check_birth, predict_today, resolve_instant
 from app.api.routes.readings import ReadingRead, save_reading
 from app.api.routes.vedic_profiles import VedicProfileRead, VedicProfileSummary, save_vedic_profile
 from app.core.auth import AccountContext, get_current_account
@@ -111,9 +111,12 @@ def delete_birth_profile(profile_id: UUID, account: AccountContext = Depends(get
 
 @router.post("/{profile_id}/readings", response_model=ReadingRead, status_code=status.HTTP_201_CREATED)
 def create_reading(profile_id: UUID, response: Response, account: AccountContext = Depends(get_current_account), db: Session = Depends(get_db)):
-    """Calculate today's reading and keep it. Asking again on the same day returns the same one."""
+    """Predict from the person's saved Vedic profile, and keep the reading. Asking again on the same day
+    returns the same one."""
     person, profile = _owned(db, account, profile_id)
-    result = calculate_for(birth_input(profile))
+    saved, _ = save_vedic_profile(db, profile)
+    result = predict_today(saved.result)
+    result["calculation"]["vedic_profile_id"] = str(saved.id)
     reading, created = save_reading(db, person, profile, result)
     if not created:
         response.status_code = status.HTTP_200_OK

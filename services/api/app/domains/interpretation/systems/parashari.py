@@ -2,32 +2,30 @@
 from typing import Any
 
 from app.domains.astronomy.ashtakavarga import effect
-from app.domains.astronomy.birth_time import BirthWindow, birth_window
+from app.domains.astronomy.birth_time import BirthWindow
 from app.domains.astronomy.chart import (
-    NAKSHATRAS, SIGN_LORDS, SIGNS, Chart, charts_from, nakshatra_of, navamsa_of)
-from app.domains.astronomy.ephemeris import PLANETS, sky_at
+    NAKSHATRAS, SIGN_LORDS, SIGNS, Chart, nakshatra_of, navamsa_of)
+from app.domains.astronomy.ephemeris import PLANETS
+from app.domains.astronomy.vimshottari import YEAR_DAYS
 from app.domains.interpretation.evaluator import TopicResult, evaluate
 from app.domains.interpretation.periods import coming_windows, current_period, period_lists
 from app.domains.interpretation.rules import load_pack
 from app.domains.interpretation.systems.base import (
-    TIMING_YEARS_AHEAD, TOPICS, VIMSHOTTARI_YEAR_DAYS, Request, SystemReading, same, usable)
+    TIMING_YEARS_AHEAD, TOPICS, Request, SystemReading, same, usable)
 
 # Every choice that changes a result. Draft values, pending approval by a reviewer.
 SETTINGS = {"zodiac": "sidereal", "ayanamsha": "lahiri", "houses": "whole_sign", "nodes": "mean",
-            "vimshottari_year_days": VIMSHOTTARI_YEAR_DAYS}
+            "vimshottari_year_days": YEAR_DAYS}
 _AREAS = (*TOPICS, "nature")
 
 
 def read(request: Request) -> SystemReading:
-    birth = request.birth
-    window = birth_window(birth.birth_date, birth.local_birth_time, birth.iana_timezone,
-                          birth.dst_fold, birth.margin_minutes)
-    charts = charts_from(sky_at(window.samples, birth.latitude, birth.longitude))
+    window, charts = request.birth.window, list(request.birth.charts)
     pack = load_pack("parashari-brihat-jataka")
     allowed = usable(pack, request)
     results = {a: evaluate(pack, charts, a, window.stated is not None) if allowed
                else TopicResult("abstained", "no_approved_rules", ()) for a in _AREAS}
-    lists = period_lists(window, [c.longitude["Moon"] for c in charts], VIMSHOTTARI_YEAR_DAYS)
+    lists = period_lists(window, [c.longitude["Moon"] for c in charts], YEAR_DAYS)
     return SystemReading(
         results, SETTINGS, pack, _chart(window, charts), current_period(lists, request.as_of),
         {t: _timing(results[t], lists, request) for t in TOPICS},
@@ -42,8 +40,7 @@ def _timing(result: TopicResult, lists, request: Request) -> list[dict[str, Any]
 
 def _movements(charts: list[Chart], request: Request) -> list[dict[str, Any]]:
     """Where the planets are on the reading date, seen from the birth chart (Brihat Jataka IX)."""
-    now = charts_from(sky_at((request.as_of,), request.birth.latitude, request.birth.longitude))[0]
-    found = []
+    now, found = request.today, []
     for planet in PLANETS:
         agreed = same(effect(birth, now, planet) for birth in charts)
         points, direction, full = agreed or (None, None, None)

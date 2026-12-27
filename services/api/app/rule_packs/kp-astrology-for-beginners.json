@@ -1,6 +1,6 @@
 {
  "pack_id": "kp-astrology-for-beginners",
- "version": "0.1.0",
+ "version": "0.2.0",
  "system": "kp",
  "status": "draft",
  "reviewed_by": [],
@@ -29,7 +29,7 @@
      "value": true
     }
    ],
-   "text": "The planet that decides career points to income, service or profession, so steady work is promised.",
+   "text": "Steady work is well supported.",
    "source": {
     "source_id": "kp-astrology-for-beginners",
     "locator": "Astrology for Beginners, vol. 3, PDF p. 317",
@@ -59,7 +59,7 @@
      "value": true
     }
    ],
-   "text": "The planet that decides career points away from income, service and profession, so work takes more effort to establish.",
+   "text": "Work may take more effort to establish.",
    "source": {
     "source_id": "kp-astrology-for-beginners",
     "locator": "Astrology for Beginners, vol. 3, PDF p. 317",
@@ -79,7 +79,7 @@
      "value": false
     }
    ],
-   "text": "The planet that decides career is held back by backward motion, so results may not follow the effort.",
+   "text": "Results at work may not match the effort put in.",
    "source": {
     "source_id": "kp-astrology-for-beginners",
     "locator": "Astrology for Beginners, vol. 3, PDF p. 317",
@@ -108,7 +108,7 @@
      "value": true
     }
    ],
-   "text": "Profession and gains are linked, which is read as a sign of promotion.",
+   "text": "A sign of promotion.",
    "source": {
     "source_id": "kp-astrology-for-beginners",
     "locator": "Astrology for Beginners, vol. 4, PDF p. 923",
@@ -132,7 +132,7 @@
      "match": "all"
     }
    ],
-   "text": "The links shown are read as a risk of losing a position.",
+   "text": "A risk of losing a position.",
    "source": {
     "source_id": "kp-astrology-for-beginners",
     "locator": "Astrology for Beginners, vol. 4, PDF p. 923",
@@ -228,7 +228,7 @@
      "value": true
     }
    ],
-   "text": "The planet that decides money points to income, service, profession or gains, which supports earnings.",
+   "text": "Earnings are well supported.",
    "source": {
     "source_id": "kp-astrology-for-beginners",
     "locator": "Astrology for Beginners, vol. 4, PDF p. 865",
@@ -259,7 +259,7 @@
      "value": true
     }
    ],
-   "text": "The planet that decides money points away from income and gains, so savings build slowly.",
+   "text": "Savings may build slowly.",
    "source": {
     "source_id": "kp-astrology-for-beginners",
     "locator": "Astrology for Beginners, vol. 4, PDF p. 868",
@@ -279,7 +279,7 @@
      "value": false
     }
    ],
-   "text": "The planet that decides money is held back by backward motion, so results may not follow the effort.",
+   "text": "Money may not match the effort put in.",
    "source": {
     "source_id": "kp-astrology-for-beginners",
     "locator": "Astrology for Beginners, vol. 3, PDF p. 317",
@@ -303,7 +303,7 @@
      "match": "any"
     }
    ],
-   "text": "There are signs of unplanned spending or strain on money.",
+   "text": "Signs of unplanned spending or strain on money.",
    "source": {
     "source_id": "kp-astrology-for-beginners",
     "locator": "Astrology for Beginners, vol. 4, PDF p. 866",

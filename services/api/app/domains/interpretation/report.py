@@ -1,11 +1,14 @@
-"""A plain-language report built only from a stored result. It adds no findings of its own."""
+"""Reports built only from a stored result: one for the person, and one with the evidence for reviewers."""
 from typing import Any
+
+from app.domains.interpretation.summary import AREAS, for_consumer
 
 _OUTCOME = {"supportive": "Mostly favourable", "mixed": "Mixed", "cautionary": "Take care", None: "No overall reading"}
 _REASON = {
     "birth_time_needed": "The answer depends on the time of birth, which is not known.",
     "birth_time_too_uncertain": "The answer changes within the range given for the time of birth.",
     "insufficient_evidence": "The rules that matched describe themes but point in no direction.",
+    "topic_not_covered": "This system has no rules for this area yet.",
     "no_approved_rules": "No approved rules are available yet.",
     "no_question": "This system answers a question asked at a set moment. It is not built yet.",
 }
@@ -33,7 +36,7 @@ def _finding_lines(system: dict[str, Any]) -> list[str]:
 
 
 def _prediction_lines(prediction: dict[str, Any]) -> list[str]:
-    out = ["", f"## {prediction['topic'].capitalize()}: {_OUTCOME[prediction['outcome']]}", "",
+    out = ["", f"## {AREAS[prediction['topic']]}: {_OUTCOME[prediction['outcome']]}", "",
            f"{prediction['agreement_label']} ({prediction['systems_answered']} of 3)."]
     if prediction["shared_timing"]:
         out += ["", "Periods that the agreeing systems share:", ""]
@@ -98,10 +101,10 @@ def _kp_lines(chart: dict[str, Any] | None) -> list[str]:
     return out
 
 
-def render(name: str, birth: str, place: str, result: dict[str, Any]) -> str:
+def render_evidence(name: str, birth: str, place: str, result: dict[str, Any]) -> str:
     main, systems = result["systems"]["parashari"], result["systems"]
     chart, now = main["chart"], main["current_period"]
-    out = [f"# Reading for {name}", "", f"Born {birth}, {place}", ""]
+    out = [f"# Evidence for the reading of {name}", "", f"Born {birth}, {place}", ""]
     if "draft" in {s["rule_pack_status"] for s in systems.values()}:
         out += ["> **Draft.** An astrologer has not reviewed these rules yet. "
                 "This is traditional interpretation, not a proven forecast.", ""]
@@ -130,3 +133,27 @@ def render(name: str, birth: str, place: str, result: dict[str, Any]) -> str:
 def _uncertain(window: dict[str, Any]) -> str:
     days = window["date_uncertainty_days"]
     return f", give or take {days} days" if days else ""
+
+
+_POINT = {"favourable": "In favour", "cautionary": "Take care", "mixed": "Both ways"}
+
+
+def render(name: str, birth: str, place: str, result: dict[str, Any]) -> str:
+    """What the app shows: no method, rule or source is named."""
+    told = for_consumer(result)
+    out = [f"# Reading for {name}", "", f"Born {birth}, {place}", "",
+           "> " + ("**Draft.** An astrologer has not reviewed the rules yet. " if told["draft"] else "")
+           + "This is traditional interpretation, not a proven forecast."]
+    if told["predictions_available"]:
+        out += ["", "## In short", "", *(f"- {line}" for line in told["summary"])]
+    else:
+        out += ["", "Predictions are off until an astrologer has approved the rules."]
+    for area in told["areas"]:
+        out += ["", f"## {area['title']}: {_OUTCOME[area['outcome']]}", "",
+                " ".join(filter(None, (area["answer"], area["agreement"]))), ""]
+        out += [f"- **{_POINT[p['kind']]}:** {p['text']}{' (a faint sign)' if p['faint'] else ''}" for p in area["points"]]
+        out += [f"- {text}" for text in area["themes"]]
+        out += [f"- Linked period: {w['start']} to {w['end']}{_uncertain(w)}" for w in area["periods"]]
+    if told["character"]:
+        out += ["", "## Character", "", *(f"- {text}" for text in told["character"])]
+    return "\n".join([*out, ""])

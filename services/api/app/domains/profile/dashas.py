@@ -5,11 +5,10 @@ from typing import Any
 
 from app.domains.astronomy.birth_time import BirthWindow
 from app.domains.astronomy.chart import EXALTATION, NAKSHATRAS, SIGN_LORDS, SIGNS, house_from, nakshatra_of
-from app.domains.astronomy.vimshottari import CYCLE_YEARS, ORDER
+from app.domains.astronomy.vimshottari import CYCLE_YEARS, ORDER, YEAR_DAYS
 from app.domains.profile.moment import Moment
 from app.domains.profile.settle import same
 
-YEAR_DAYS = 365.25
 LEVELS = ("Mahadasha", "Antardasha", "Pratyantardasha", "Sookshma", "Prana")
 _YEARS = dict(ORDER)
 _NAMES = [name for name, _ in ORDER]

@@ -6,9 +6,11 @@ from fastapi import HTTPException
 
 from app.core.config import settings
 from app.db.models import BirthProfile
+from app.domains.astronomy.birth import BirthInput, UnsupportedPlace, check_place
 from app.domains.astronomy.birth_time import BirthTimeError, pinned_zone, resolve_local
 from app.domains.astronomy.ephemeris import UnsupportedDate, check_year
-from app.domains.interpretation.engine import BirthInput, UnsupportedPlace, check_place, predict
+from app.domains.interpretation.engine import predict
+from app.domains.profile.moving import planets_on
 from app.domains.profile.profile import build_profile
 from app.schemas.birth_profile import BirthProfileCreate
 
@@ -59,27 +61,29 @@ def birth_snapshot(profile: BirthProfile) -> dict[str, Any]:
     }
 
 
-def calculate(payload: BirthProfileCreate) -> dict[str, Any]:
+def preview(payload: BirthProfileCreate) -> dict[str, Any]:
+    """A prediction from details that are not saved."""
     birth = BirthInput(
         payload.birth_date, payload.local_birth_time, payload.time_precision.value,
         payload.time_uncertainty_minutes, payload.dst_fold, payload.place.latitude,
         payload.place.longitude, payload.place.iana_timezone)
-    return calculate_for(birth)
+    return predict_today(_calculate(birth, payload.place.label))
 
 
-def calculate_for(birth: BirthInput) -> dict[str, Any]:
-    today = _today()
-    check_adult(birth.birth_date, today)
-    try:
-        return predict(birth, datetime.combine(today, time(0), timezone.utc), settings.allow_draft_rules)
-    except (BirthTimeError, UnsupportedDate, UnsupportedPlace) as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+def predict_today(profile: dict[str, Any]) -> dict[str, Any]:
+    """Run the prediction engine on a calculated profile, as of the start of today."""
+    as_of = datetime.combine(_today(), time(0), timezone.utc)
+    return predict(profile, planets_on(as_of), as_of, settings.allow_draft_rules)
 
 
 def calculate_vedic_profile(profile: BirthProfile) -> dict[str, Any]:
-    check_adult(profile.birth_date, _today())
+    return _calculate(birth_input(profile), profile.place_label)
+
+
+def _calculate(birth: BirthInput, place_label: str) -> dict[str, Any]:
+    check_adult(birth.birth_date, _today())
     try:
-        return build_profile(birth_input(profile), profile.place_label, settings.allow_draft_rules)
+        return build_profile(birth, place_label, settings.allow_draft_rules)
     except (BirthTimeError, UnsupportedDate, UnsupportedPlace) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 

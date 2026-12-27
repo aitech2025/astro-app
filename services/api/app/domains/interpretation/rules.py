@@ -11,7 +11,7 @@ from app.domains.astronomy.kp import KpChart
 Planet = Literal["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"]
 Reference = Literal["Lagna", "Moon", "Sun"]
 House = Annotated[int, Field(ge=1, le=12)]
-Topic = Literal["career", "money", "nature"]
+Topic = Literal["career", "money", "home", "learning", "others", "nature"]
 
 
 class _Strict(BaseModel):

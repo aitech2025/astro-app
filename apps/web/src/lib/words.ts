@@ -1,9 +1,10 @@
 import type { BirthDetails, Outcome } from "./types";
 
-export const OUTCOME: Record<Exclude<Outcome, null>, string> = { supportive: "Mostly favourable", mixed: "Mixed", cautionary: "Take care" };
+const OUTCOME: Record<Exclude<Outcome, null>, string> = { supportive: "Mostly favourable", mixed: "Mixed", cautionary: "Take care" };
 export const outcomeText = (outcome: Outcome) => (outcome ? OUTCOME[outcome] : "No overall reading");
 export const outcomeTone = (outcome: Outcome | "abstained") => (({ supportive: "good", mixed: "mixed", cautionary: "care", abstained: "plain" }) as const)[outcome ?? "abstained"];
-export const topicText = (topic: string) => (topic === "career" ? "Career" : "Money");
+const TOPIC: Record<string, string> = { career: "Career", money: "Money", home: "Home life", learning: "Learning", others: "Getting on with others" };
+export const topicText = (topic: string) => TOPIC[topic] ?? topic;
 
 // Spelled out here because browsers and the server can shorten month names differently.
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
