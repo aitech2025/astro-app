@@ -2,6 +2,8 @@ import type { BirthDetails, Outcome } from "./types";
 
 export const OUTCOME: Record<Exclude<Outcome, null>, string> = { supportive: "Mostly favourable", mixed: "Mixed", cautionary: "Take care" };
 export const outcomeText = (outcome: Outcome) => (outcome ? OUTCOME[outcome] : "No overall reading");
+export const outcomeTone = (outcome: Outcome | "abstained") => (({ supportive: "good", mixed: "mixed", cautionary: "care", abstained: "plain" }) as const)[outcome ?? "abstained"];
+export const topicText = (topic: string) => (topic === "career" ? "Career" : "Money");
 
 export const dateText = (iso: string) =>
   new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

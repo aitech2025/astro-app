@@ -1,27 +1,31 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
-import { Problem, primary } from "@/components/notices";
+import { Problem } from "@/components/notices";
+import { Card, PageTitle, Pill, primary } from "@/components/ui";
 import { read } from "@/lib/api";
 import type { ReadingSummary } from "@/lib/types";
-import { dateText, outcomeText } from "@/lib/words";
+import { dateText, outcomeText, outcomeTone, topicText } from "@/lib/words";
 
 export default async function Predictions() {
   const readings = await read<ReadingSummary[]>("readings");
   if (readings.status !== "ok") return <Problem title="Predictions" status={readings.status} />;
   return (
     <AppShell>
-      <h1 className="text-3xl font-semibold">Saved readings</h1>
+      <PageTitle title="Saved readings">{readings.data.length > 0 && "Each one stays as it was on the day you made it."}</PageTitle>
       {readings.data.length === 0 && (
-        <><p className="mt-4 text-sm text-slate-600">Your readings will be kept here.</p>
-          <Link href="/profile" className={`${primary} mt-6`}>Go to birth profiles</Link></>
+        <Card className="max-w-xl"><p>Your readings will be kept here. Add someone&apos;s birth details to make the first one.</p>
+          <Link href="/profile" className={`${primary} mt-6`}>Go to birth profiles</Link></Card>
       )}
-      <ul className="mt-6 max-w-3xl space-y-3">
-        {readings.data.map((r) => (
-          <li key={r.id}>
-            <Link href={`/readings/${r.id}`} className="block rounded-2xl border bg-white p-5 hover:border-amber-600">
-              <span className="flex flex-wrap items-baseline justify-between gap-2"><span className="break-words font-semibold">{r.display_name}</span>
-                <span className="text-xs text-slate-500">{dateText(r.created_at)}</span></span>
-              <span className="mt-2 block text-sm first-letter:uppercase text-slate-600">{r.outcomes.map((o) => `${o.topic}: ${outcomeText(o.outcome).toLowerCase()}`).join(" · ")}</span>
+      <ul className="stagger space-y-3">
+        {readings.data.map((r, i) => (
+          <li key={r.id} style={{ "--i": i } as React.CSSProperties}>
+            <Link href={`/readings/${r.id}`} className="group grid items-center gap-x-6 gap-y-4 rounded-card bg-white p-5 transition-shadow duration-300 hover:shadow-[inset_0_0_0_2px_#f7ab0a] sm:grid-cols-[1fr_auto_auto] sm:px-7">
+              <span className="min-w-0"><span className="heading block break-words text-xl">{r.display_name}</span><span className="text-ink-soft">{dateText(r.created_at)}</span></span>
+              <span className="flex flex-wrap gap-x-5 gap-y-2">{r.outcomes.map((o) => (
+                <span key={o.topic} className="flex items-center gap-2"><span className="text-ink-soft">{topicText(o.topic)}</span><Pill tone={outcomeTone(o.outcome)}>{outcomeText(o.outcome)}</Pill></span>
+              ))}</span>
+              <ArrowRight size={22} aria-hidden className="hidden transition-transform duration-300 ease-settle group-hover:translate-x-1 sm:block" />
             </Link>
           </li>
         ))}

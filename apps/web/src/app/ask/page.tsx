@@ -1,2 +1,20 @@
+import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
-export default function Ask(){return <AppShell><h1 className="text-3xl font-semibold">Ask Astro</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">A personal space to explore the questions on your mind. Ask Astro will be enabled once the calculation and evidence-backed prediction services are ready.</p><div className="mt-8 rounded-2xl border bg-white p-6"><p className="font-medium">Start with what matters to you</p><div className="mt-4 flex flex-wrap gap-2">{["What should I focus on this month?","What themes are active in my career?","What does my chart say about relationships?"].map(q=><span key={q} className="rounded-full border px-3 py-2 text-xs text-slate-500">{q}</span>)}</div><p className="mt-6 rounded-xl bg-slate-50 p-4 text-xs text-slate-400">Question input will be connected after profile, calculation and prediction APIs are implemented.</p></div></AppShell>;}
+import { Card, PageTitle, Pill, primary } from "@/components/ui";
+
+const QUESTIONS = ["What should I focus on this month?", "What themes are active in my career?", "What does my chart say about relationships?"];
+
+export default function Ask() {
+  return (
+    <AppShell>
+      <PageTitle title="Ask Astro" aside={<Pill tone="mixed">Not ready yet</Pill>}>Soon you will be able to ask a question in your own words. These are the kinds it will take.</PageTitle>
+      <ul className="stagger">
+        {QUESTIONS.map((q, i) => <li key={q} style={{ "--i": i + 1 } as React.CSSProperties} className="heading border-t border-line py-6 text-[clamp(1.35rem,1rem+1.8vw,2.1rem)]">{q}</li>)}
+      </ul>
+      <Card className="mt-4 flex flex-wrap items-center justify-between gap-5">
+        <p className="max-w-lg">Until then, a reading covers career and money.</p>
+        <Link href="/profile" className={primary}>Go to birth profiles</Link>
+      </Card>
+    </AppShell>
+  );
+}

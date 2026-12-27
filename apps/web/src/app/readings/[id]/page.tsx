@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { Problem } from "@/components/notices";
+import { SkyRing } from "@/components/sky-ring";
+import { Tabs } from "@/components/tabs";
+import { Card, DataTable, Disclosure, Fact, Facts, Note, PageTitle, Pill, Section, type Tone } from "@/components/ui";
 import { read } from "@/lib/api";
 import type { Finding, Period, Prediction, Reading, SystemAnswer, SystemName } from "@/lib/types";
-import { OUTCOME, birthText, dateText, outcomeText } from "@/lib/words";
+import { OUTCOME, birthText, dateText, outcomeText, outcomeTone, topicText } from "@/lib/words";
 
 const SYSTEM: Record<SystemName, string> = { parashari: "Parāśari", kp: "KP", prashna: "Praśna" };
 const REASON: Record<string, string> = {
@@ -15,8 +18,7 @@ const REASON: Record<string, string> = {
 };
 const DIRECTION: Record<Finding["direction"], string> = { favourable: "In favour", cautionary: "Take care", mixed: "Both ways", descriptive: "Theme" };
 const MOVEMENT = { favourable: "Helpful", cautionary: "Testing", balanced: "Even" };
-const TONE: Record<string, string> = { supportive: "bg-emerald-100 text-emerald-900", mixed: "bg-amber-100 text-amber-950", cautionary: "bg-orange-100 text-orange-950" };
-const cell = "border-t px-3 py-2 text-left";
+const POINTS: Record<Finding["direction"], Tone> = { favourable: "good", cautionary: "care", mixed: "mixed", descriptive: "plain" };
 
 const ORDER: Finding["direction"][] = ["favourable", "cautionary", "mixed", "descriptive"];
 
@@ -38,92 +40,101 @@ export default async function ReadingPage({ params }: { params: Promise<{ id: st
   const noRules = result.predictions.every((p) => p.systems.slice(0, 2).every((s) => s.abstention_reason === "no_approved_rules" || s.abstention_reason === "birth_time_needed") && !p.systems[0].findings.length);
   return (
     <AppShell>
-      <article className="max-w-3xl">
-        <Link href="/predictions" className="text-sm text-slate-600 underline">All readings</Link>
-        <h1 className="mt-3 break-words text-3xl font-semibold">Reading for {birth.display_name}</h1>
-        <p className="mt-2 text-sm leading-6 text-slate-600">Born {birthText(birth)}. Prepared on {dateText(created_at)}.</p>
-        <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-          {noRules ? "This shows the birth chart. Predictions are off until an astrologer has approved the rules."
-            : parashari.rule_pack_status === "draft" ? "Draft. An astrologer has not reviewed these rules yet. This is traditional interpretation, not a proven forecast."
-            : "This is traditional interpretation, not a proven forecast."}
-        </p>
-        <dl className="mt-6 grid gap-3 sm:grid-cols-3">
-          <Fact term="Rising sign">{parashari.chart.rising_sign ?? "Needs a birth time"}</Fact>
-          <Fact term="Moon sign">{moon.possible_signs.join(" or ")}</Fact>
-          <Fact term="Current life period">{now ? `${now.main_planet}, with sub-period ${now.sub_planet} until ${dateText(now.end)}` : "Needs a more exact birth time"}</Fact>
-        </dl>
-        {!noRules && result.predictions.map((p) => <PredictionCard key={p.topic} prediction={p} />)}
-        {result.themes.length > 0 && (
-          <Section title="Character"><ul className="list-disc space-y-2 pl-5 text-sm leading-6">{result.themes.map((f) => <li key={f.rule_id}>{f.text}</li>)}</ul></Section>
+      <Link href="/predictions" className="link inline-block py-2">All readings</Link>
+      <PageTitle title={`Reading for ${birth.display_name}`}>Born {birthText(birth)}. Prepared on {dateText(created_at)}.</PageTitle>
+      <Note>
+        {noRules ? "This shows the birth chart. Predictions are off until an astrologer has approved the rules."
+          : parashari.rule_pack_status === "draft" ? "Draft. An astrologer has not reviewed these rules yet. This is traditional interpretation, not a proven forecast."
+          : "This is traditional interpretation, not a proven forecast."}
+      </Note>
+      <Card className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-12">
+        <SkyRing planets={planets} rising={parashari.chart.rising_sign} movements={parashari.movements} today={dateText(result.as_of)} />
+        <div>
+          <h2 className="heading text-2xl">The sky at birth</h2>
+          <p className="mb-5 mt-2 text-ink-soft">Choose a planet to see where it was. {parashari.movements.length > 0 && "Switch the date to see where it had moved by the day of this reading."}</p>
+          <Facts className="">
+            <Fact term="Rising sign">{parashari.chart.rising_sign ?? "Needs a birth time"}</Fact>
+            <Fact term="Moon sign">{moon.possible_signs.join(" or ")}</Fact>
+            <Fact term="Current life period">{now ? `${now.main_planet}, with sub-period ${now.sub_planet} until ${dateText(now.end)}` : "Needs a more exact birth time"}</Fact>
+          </Facts>
+        </div>
+      </Card>
+      {!noRules && result.predictions.map((p) => <PredictionCard key={p.topic} prediction={p} today={result.as_of} />)}
+      {result.themes.length > 0 && (
+        <Section title="Character"><ul className="grid gap-x-10 md:grid-cols-2">{result.themes.map((f) => <li key={f.rule_id} className="border-t border-line py-3 text-lg leading-7">{f.text}</li>)}</ul></Section>
+      )}
+      {parashari.movements.length > 0 && (
+        <Disclosure title={`Planet movements on ${dateText(result.as_of)}`}>
+          <p className="mb-2 text-ink-soft">Background only. This does not change the readings above.</p>
+          <DataTable caption="Planet movements" head={["Planet", "Now in", "Effect"]} rows={parashari.movements.map((m) => [m.planet, m.sign, m.direction ? MOVEMENT[m.direction] : "Needs a birth time"])} />
+        </Disclosure>
+      )}
+      <Disclosure title="Astrology details">
+        <h3 className="heading text-lg">Planet positions</h3>
+        <DataTable caption="Planet positions" head={["Planet", "Sign", "Degrees", "House", "Star"]} rows={planets.map((p) => [
+          p.name + (p.retrograde && !["Rahu", "Ketu"].includes(p.name) ? " (retrograde)" : ""), p.possible_signs.join(" or "),
+          p.longitude === null ? "–" : `${(p.longitude % 30).toFixed(2)}°`, p.house ?? "–", p.nakshatra ? `${p.nakshatra} ${p.pada}` : "–"])} />
+        {kp.chart && (
+          <><h3 className="heading mt-8 text-lg">KP house cusps</h3>
+            <DataTable caption="KP house cusps" head={["House", "Degrees", "Sign lord", "Star lord", "Sub lord"]} rows={kp.chart.cusps.map((c) => [
+              c.house, `${c.longitude.toFixed(2)}°`, c.sign_lord ?? "Varies", c.star_lord ?? "Varies", c.sub_lord ?? "Varies"])} /></>
         )}
-        {parashari.movements.length > 0 && (
-          <Section title={`Planet movements on ${dateText(result.as_of)}`}>
-            <p className="mb-3 text-sm text-slate-600">Background only. This does not change the readings above.</p>
-            <Table head={["Planet", "Now in", "Effect"]} rows={parashari.movements.map((m) => [m.planet, m.sign, m.direction ? MOVEMENT[m.direction] : "Needs a birth time"])} />
-          </Section>
-        )}
-        <details className="mt-6 rounded-2xl border bg-white p-6">
-          <summary className="cursor-pointer font-semibold">Astrology details</summary>
-          <h3 className="mt-5 text-sm font-semibold">Planet positions</h3>
-          <Table head={["Planet", "Sign", "Degrees", "House", "Star"]} rows={planets.map((p) => [
-            p.name + (p.retrograde && !["Rahu", "Ketu"].includes(p.name) ? " (retrograde)" : ""), p.possible_signs.join(" or "),
-            p.longitude === null ? "–" : `${(p.longitude % 30).toFixed(2)}°`, p.house ?? "–", p.nakshatra ? `${p.nakshatra} ${p.pada}` : "–"])} />
-          {kp.chart && (
-            <><h3 className="mt-6 text-sm font-semibold">KP house cusps</h3>
-              <Table head={["House", "Degrees", "Sign lord", "Star lord", "Sub lord"]} rows={kp.chart.cusps.map((c) => [
-                c.house, `${c.longitude.toFixed(2)}°`, c.sign_lord ?? "Varies", c.star_lord ?? "Varies", c.sub_lord ?? "Varies"])} /></>
-          )}
-        </details>
-      </article>
+      </Disclosure>
     </AppShell>
   );
 }
 
-function PredictionCard({ prediction }: { prediction: Prediction }) {
+function PredictionCard({ prediction, today }: { prediction: Prediction; today: string }) {
   const { topic, outcome, systems, shared_timing } = prediction;
   return (
-    <Section title={topic === "career" ? "Career" : "Money"} aside={<span className={`rounded-full px-3 py-1 text-sm font-medium ${outcome ? TONE[outcome] : "bg-slate-100 text-slate-700"}`}>{outcomeText(outcome)}</span>}>
-      <p className="text-sm text-slate-600">{prediction.agreement_label} ({prediction.systems_answered} of 3 answered).</p>
-      {shared_timing.length > 0 && <Periods title="Periods the agreeing systems share" periods={shared_timing} />}
-      {systems.map((s) => <Answer key={s.system} answer={s} />)}
+    <Section title={topicText(topic)} aside={<Pill tone={outcomeTone(outcome)}>{outcomeText(outcome)}</Pill>}>
+      <p className="mb-5 text-ink-soft">{prediction.agreement_label} ({prediction.systems_answered} of 3 answered).</p>
+      {shared_timing.length > 0 && <div className="mb-7"><Periods title="Periods the agreeing systems share" periods={shared_timing} today={today} /></div>}
+      <Tabs label={`${topicText(topic)}: what each tradition says`} items={systems.map((s) => ({
+        id: s.system, label: SYSTEM[s.system], hint: s.conclusion === "abstained" ? "No answer" : OUTCOME[s.conclusion], content: <Answer answer={s} today={today} />,
+      }))} />
     </Section>
   );
 }
 
-function Answer({ answer }: { answer: SystemAnswer }) {
+function Answer({ answer, today }: { answer: SystemAnswer; today: string }) {
   const findings = applied(answer.findings);
   return (
-    <div className="mt-5 border-t pt-4">
-      <h3 className="text-sm font-semibold">{SYSTEM[answer.system]}: {answer.conclusion === "abstained" ? "No answer" : OUTCOME[answer.conclusion]}</h3>
-      {answer.abstention_reason && <p className="mt-1 text-sm text-slate-600">{REASON[answer.abstention_reason]}</p>}
-      <ul className="mt-2 space-y-2 text-sm leading-6">
+    <>
+      {answer.abstention_reason && <p className="text-ink-soft">{REASON[answer.abstention_reason]}</p>}
+      <ul>
         {findings.map((f) => (
-          <li key={f.rule_id}><span className="font-medium">{DIRECTION[f.direction]}:</span> {f.text}{" "}
-            <span className="text-xs text-slate-500">({f.source.locator})</span></li>
+          <li key={f.rule_id} className="grid gap-x-5 gap-y-1.5 border-t border-line py-3.5 sm:grid-cols-[7.5rem_1fr]">
+            <span><Pill tone={POINTS[f.direction]}>{DIRECTION[f.direction]}</Pill></span>
+            <span className="text-lg leading-7">{f.text} <span className="block text-base leading-6 text-ink-soft">{f.source.locator}</span></span>
+          </li>
         ))}
       </ul>
-      {answer.timing.length > 0 && <Periods title="Periods linked to this" periods={answer.timing} />}
-    </div>
+      {answer.timing.length > 0 && <div className="mt-6"><Periods title="Periods linked to this" periods={answer.timing} today={today} /></div>}
+    </>
   );
 }
 
-function Periods({ title, periods }: { title: string; periods: Period[] }) {
-  return <div className="mt-3 text-sm"><p className="font-medium">{title}</p><ul className="mt-1 list-disc pl-5 leading-6">{periods.map((p) => <li key={p.start}>{span(p)}</li>)}</ul></div>;
-}
-
-function Fact({ term, children }: { term: string; children: React.ReactNode }) {
-  return <div className="rounded-2xl border bg-white p-4"><dt className="text-xs text-slate-500">{term}</dt><dd className="mt-1 text-sm font-medium">{children}</dd></div>;
-}
-
-function Section({ title, aside, children }: { title: string; aside?: React.ReactNode; children: React.ReactNode }) {
-  return <section className="mt-6 rounded-2xl border bg-white p-6"><div className="mb-3 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">{title}</h2>{aside}</div>{children}</section>;
-}
-
-function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
+/** Each period as a bar on one shared line of time, with the day of the reading marked. */
+function Periods({ title, periods, today }: { title: string; periods: Period[]; today: string }) {
+  const times = [...periods.flatMap((p) => [p.start, p.end]), today].map((d) => new Date(d).getTime());
+  const from = Math.min(...times), length = Math.max(...times) - from || 1;
+  const place = (iso: string) => (new Date(iso).getTime() - from) / length * 100;
   return (
-    <div className="mt-2 overflow-x-auto"><table className="w-full text-sm">
-      <thead><tr>{head.map((h) => <th key={h} scope="col" className="px-3 py-2 text-left text-xs font-medium text-slate-500">{h}</th>)}</tr></thead>
-      <tbody>{rows.map((row) => <tr key={row[0]}>{row.map((value, i) => <td key={i} className={cell}>{value}</td>)}</tr>)}</tbody>
-    </table></div>
+    <div>
+      <h3 className="heading text-lg">{title}</h3>
+      <ul className="mt-2 space-y-3">
+        {periods.map((p) => (
+          <li key={p.start}>
+            <span className="tabular-nums">{span(p)}</span>
+            <span aria-hidden className="relative mt-1 block h-3 rounded-full bg-canvas">
+              <span className="grow-x absolute inset-y-0 rounded-full bg-gold" style={{ left: `${place(p.start)}%`, width: `max(${place(p.end) - place(p.start)}%, .75rem)` }} />
+              <span className="absolute -inset-y-1 w-[3px] -translate-x-1/2 rounded-full bg-ink" style={{ left: `${place(today)}%` }} />
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-base text-ink-soft">The dark line is {dateText(today)}, the day of this reading.</p>
+    </div>
   );
 }

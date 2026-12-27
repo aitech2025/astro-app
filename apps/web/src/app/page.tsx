@@ -1,5 +1,47 @@
 import Link from "next/link";
-import { CalendarDays, Compass, Heart, MessageCircle, ShieldCheck, Sparkles, UserRound } from "lucide-react";
-const nav = [{href:"/",label:"Home",icon:Sparkles},{href:"/predictions",label:"Predictions",icon:Compass},{href:"/ask",label:"Ask Astro",icon:MessageCircle},{href:"/compatibility",label:"Compatibility",icon:Heart},{href:"/profile",label:"Profile",icon:UserRound}];
-const cards = [{icon:CalendarDays,title:"Your daily outlook",copy:"A clear view of the day, shaped around your personal birth profile."},{icon:MessageCircle,title:"Ask what matters",copy:"Explore a question in your own words and receive a thoughtful response."},{icon:Compass,title:"See the bigger picture",copy:"Explore life themes and upcoming periods at your own pace."}];
-export default function Home(){return <div className="min-h-screen"><header className="border-b border-black/5 bg-white"><div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5"><Link href="/" className="flex items-center gap-3 font-semibold tracking-[.2em]"><span className="grid h-9 w-9 place-items-center rounded-xl bg-midnight text-gold"><Sparkles size={18}/></span>ASTRO</Link><span className="hidden text-xs text-slate-500 sm:block">Personal astrology, made clear</span><span className="rounded-full border px-4 py-2 text-sm text-slate-500">Foundation preview</span></div></header><main className="mx-auto max-w-7xl px-5 py-8 lg:grid lg:grid-cols-[210px_1fr] lg:gap-8"><aside className="hidden lg:block"><p className="mb-4 text-[10px] font-semibold uppercase tracking-[.2em] text-slate-400">Your space</p><nav className="space-y-2">{nav.map(({href,label,icon:Icon})=><Link key={href} href={href} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-600 hover:bg-amber-50"><Icon size={17}/>{label}</Link>)}</nav><div className="mt-10 rounded-2xl bg-midnight p-4 text-white"><Sparkles className="mb-3 text-gold"/><p className="text-sm font-medium">A little more clarity.</p><p className="mt-1 text-xs leading-5 text-slate-300">Your personal insights will live here once your birth profile is ready.</p></div></aside><div><section className="overflow-hidden rounded-[2rem] bg-midnight px-7 py-10 text-white sm:px-10 sm:py-14"><div className="flex items-center gap-2 text-xs uppercase tracking-[.22em] text-gold"><Sparkles size={14}/> A more personal perspective</div><h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight sm:text-5xl">Your life. Your questions.<br/><span className="font-normal text-gold">Your cosmic guidance.</span></h1><p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">Thoughtful, personalised astrology guidance—made easy to understand, with deeper details there whenever you want them.</p><Link href="/profile" className="mt-8 inline-flex rounded-full bg-gold px-5 py-3 text-sm font-semibold text-midnight">Create your birth profile →</Link><div className="mt-8 flex flex-wrap items-center gap-5 text-xs text-slate-400"><span className="inline-flex items-center gap-2"><ShieldCheck size={14}/> Your details stay yours</span><span>Technical details, when you want them</span></div></section><section className="mt-10"><p className="text-xs font-semibold uppercase tracking-[.2em] text-amber-700">The Astro experience</p><h2 className="mt-2 text-2xl font-semibold">A clearer way to explore</h2><div className="mt-5 grid gap-4 md:grid-cols-3">{cards.map(({icon:Icon,title,copy})=><article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><div className="grid h-10 w-10 place-items-center rounded-xl bg-amber-50 text-amber-800"><Icon size={19}/></div><h3 className="mt-5 font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-500">{copy}</p><p className="mt-5 text-xs text-slate-400">Foundation preview · 0.1</p></article>)}</div></section><p className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-xs leading-6 text-amber-950">Astro presents traditional astrological interpretations for reflection. Astrology is not scientifically established forecasting and should not replace professional medical, legal or financial advice.</p></div></main><nav className="fixed inset-x-0 bottom-0 grid grid-cols-5 border-t bg-white px-2 py-2 lg:hidden">{nav.map(({href,label,icon:Icon})=><Link key={href} href={href} className="flex flex-col items-center gap-1 py-1 text-[10px] text-slate-500"><Icon size={18}/>{label}</Link>)}</nav></div>;}
+import { AppShell } from "@/components/app-shell";
+import { HomeHero } from "@/components/home-hero";
+import { Pill, secondary, type Tone } from "@/components/ui";
+
+const EXAMPLE: { system: string; says: string; tone: Tone; how: string }[] = [
+  { system: "Parāśari", says: "Mostly favourable", tone: "good", how: "Reads the signs, houses and planets at birth." },
+  { system: "KP", says: "Take care", tone: "care", how: "Divides the sky more finely and looks at who rules each part." },
+  { system: "Praśna", says: "Not built yet", tone: "plain", how: "Will answer from the moment you ask a question." },
+];
+
+export default function Home() {
+  return (
+    <AppShell>
+      <HomeHero />
+      <section className="reveal mt-16 rounded-card bg-white p-5 sm:p-9">
+        <h2 className="display max-w-3xl text-[clamp(1.6rem,1.2rem+1.6vw,2.4rem)]">Each tradition answers on its own. Then you get one reading.</h2>
+        <p className="mt-3 max-w-xl text-ink-soft">When they disagree, Astro says so. This example shows how a career reading comes together.</p>
+        <div className="mt-8 grid items-center gap-x-10 gap-y-6 lg:grid-cols-[1fr_auto]">
+          <ul>
+            {EXAMPLE.map((e) => (
+              <li key={e.system} className="grid gap-x-6 gap-y-1 border-t border-line py-4 sm:grid-cols-[7rem_1fr_auto] sm:items-center">
+                <span className="heading text-xl">{e.system}</span><span className="text-ink-soft">{e.how}</span><span><Pill tone={e.tone}>{e.says}</Pill></span>
+              </li>
+            ))}
+          </ul>
+          <div className="on-dark rounded-card bg-ink p-7 text-white lg:w-64">
+            <p className="text-sky">Your reading</p>
+            <p className="display mt-1 text-4xl text-gold">Mixed</p>
+            <p className="mt-3 leading-6 text-sky">The two that answered do not fully agree.</p>
+          </div>
+        </div>
+      </section>
+      <section className="reveal mt-6 grid gap-6 md:grid-cols-2">
+        <div className="rounded-card bg-sky p-5 sm:p-9">
+          <h2 className="heading text-2xl">Come back to a reading</h2>
+          <p className="mb-6 mt-2">Every reading is kept as it was on the day you made it.</p>
+          <Link href="/predictions" className={secondary}>See saved readings</Link>
+        </div>
+        <div className="rounded-card bg-gold-pale p-5 sm:p-9">
+          <h2 className="heading text-2xl">Don&apos;t know the time of birth?</h2>
+          <p className="mt-2">Leave it out. Astro never guesses one. You will still see most planet positions, though career and money usually need a time.</p>
+        </div>
+      </section>
+    </AppShell>
+  );
+}
