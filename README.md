@@ -95,3 +95,15 @@ Authentication, birth-profile persistence, chart calculations, knowledge evaluat
 
 - main — stable release branch.
 - working — active development branch.
+
+
+## Account and birth-profile API
+
+The API now includes provider-neutral OIDC bearer-token verification and authenticated endpoints:
+
+- `GET /api/v1/account/me`
+- `GET /api/v1/birth-profiles`
+- `POST /api/v1/birth-profiles`
+- `PATCH /api/v1/birth-profiles/{profile_id}`
+
+Configure `ASTRO_AUTH_ISSUER`, `ASTRO_AUTH_AUDIENCE`, and `ASTRO_AUTH_JWKS_URL` in `services/api/.env`. See [API setup and security notes](services/api/README.md). No development identity header is enabled. The frontend sign-in/session integration remains pending the identity-provider configuration.
