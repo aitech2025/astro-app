@@ -1,6 +1,6 @@
 # Astro Consumer B2C Development Plan
 
-Status: Execution baseline
+Status: Phase strategy and exit gates. Tasks and progress are in [PROGRESS.md](PROGRESS.md); to resume work, start with [HANDOFF.md](HANDOFF.md).
 Planning cadence: two-week iterations
 Product direction: mass-premium B2C; hybrid predictions and AI conversation; no consultations.
 
