@@ -1,6 +1,5 @@
-from datetime import datetime, timezone
+from datetime import datetime
 from uuid import UUID
-from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -8,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.core.auth import AccountContext, get_current_account
 from app.db.models import BirthProfile, Person
 from app.db.session import get_db
+from app.domains.astronomy.birth_time import BirthTimeError, pinned_zone, resolve_local
 from app.schemas.birth_profile import BirthPlace, BirthProfileCreate, BirthProfileRead, BirthProfileUpdate
 
 router = APIRouter(prefix="/birth-profiles", tags=["birth profiles"])
@@ -16,21 +16,10 @@ def _resolve_birth_instant(payload: BirthProfileCreate) -> datetime | None:
     if payload.local_birth_time is None:
         return None
     local = datetime.combine(payload.birth_date, payload.local_birth_time)
-    zone = ZoneInfo(payload.place.iana_timezone)
-    candidates = [local.replace(tzinfo=zone, fold=fold) for fold in (0, 1)]
-    valid = [candidate for candidate in candidates if candidate.astimezone(timezone.utc).astimezone(zone).replace(tzinfo=None) == local]
-    offsets = {candidate.utcoffset() for candidate in valid}
-    if not valid:
-        raise HTTPException(status_code=422, detail="This local birth time does not exist because of a daylight-saving clock change.")
-    if len(offsets) > 1:
-        if payload.dst_fold is None:
-            raise HTTPException(status_code=422, detail="This local time occurs twice. Select the first or second occurrence.")
-        chosen = next(candidate for candidate in valid if candidate.fold == payload.dst_fold)
-    else:
-        if payload.dst_fold is not None:
-            raise HTTPException(status_code=422, detail="DST occurrence selection is only needed for an ambiguous local time.")
-        chosen = valid[0]
-    return chosen.astimezone(timezone.utc)
+    try:
+        return resolve_local(local, pinned_zone(payload.place.iana_timezone), payload.dst_fold)
+    except BirthTimeError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 def _serialize(person: Person, profile: BirthProfile) -> BirthProfileRead:
     return BirthProfileRead(

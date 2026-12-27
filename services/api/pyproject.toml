@@ -14,7 +14,11 @@ dependencies = [
   "sqlalchemy>=2.0,<3.0",
   "alembic>=1.14,<2.0",
   "psycopg[binary]>=3.2,<4.0",
-  "PyJWT[crypto]>=2.10,<3.0"
+  "PyJWT[crypto]>=2.10,<3.0",
+  # Pinned exactly: a different version can change a calculated result.
+  "skyfield==1.55",
+  "skyfield-data==7.0.0",
+  "tzdata==2026.6"
 ]
 [project.optional-dependencies]
 dev = ["pytest>=8.3,<9.0", "httpx>=0.28,<1.0", "ruff>=0.8,<1.0"]
@@ -28,3 +32,7 @@ testpaths = ["tests"]
 where = ["."]
 include = ["app*"]
 exclude = ["tests*", "migrations*"]
+
+[tool.setuptools.package-data]
+"app" = ["rule_packs/*.json"]
+"app.domains.places" = ["*.gz"]

@@ -102,7 +102,7 @@ The public launch needs an approved rule pack for all three systems on the launc
 | System | Source position on 2026-12-27 | Needed before launch |
 |---|---|---|
 | Parāśari | Brihat Jataka (Aiyar, 1905) is recorded as public domain. Its career chapter relies on Navāṃśa (D9). No mention of Vimśottarī was found in that text. | D9 in the first release, and a cleared source for Vimśottarī timing |
-| KP | *Astrology for Beginners* (K. Subramaniam) appears to be in copyright | Written permission, or original rules by a KP expert with legal review |
+| KP | *Astrology for Beginners* (K. Subramaniam) appears to be in copyright. The owner confirmed access to use it on 2026-12-27. Draft rules use its method in our own words | A KP reviewer's approval, and legal review of the rights for commercial use |
 | Praśna | No cleared Praśna text in the repository | A cleared edition or licensed translation, and the choice of tradition |
 
 ## 10. Decisions still open

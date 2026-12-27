@@ -15,7 +15,7 @@ Consumer astrology app: Next.js in `apps/web`, FastAPI and PostgreSQL in `servic
 - Keep Parāśari, KP and Praśna rules separate. Combine conclusions only, following `product/CONSOLIDATED-PREDICTION-POLICY.md`.
 - Never invent a birth time. Unknown stays empty.
 - Never show a probability, score or claim of accuracy.
-- Use only rules with a cleared source and a named reviewer's approval. Do not use the KP book's text until M0.2 is answered.
+- Use only rules with a cleared source and a named reviewer's approval. Draft rules may run only in internal previews, behind `ASTRO_ALLOW_DRAFT_RULES`. The KP book may be used for its method, in our own words with page references. Do not quote it or copy its text into rules, tests or prompts.
 - Take the account from the verified token, never from the request. Keep birth details and questions out of logs.
 - Every schema change needs an explicit migration that works on an empty and an existing database.
 - Do not mark a task done without running its check.

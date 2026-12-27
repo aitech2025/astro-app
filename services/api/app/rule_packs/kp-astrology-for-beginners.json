@@ -1,0 +1,343 @@
+{
+ "pack_id": "kp-astrology-for-beginners",
+ "version": "0.1.0",
+ "system": "kp",
+ "status": "draft",
+ "reviewed_by": [],
+ "note": "Draft. Written in our own words from the method in K. Subramaniam, Astrology for Beginners; no text is quoted. The owner confirmed access to the book on 2026-12-27. A KP reviewer must check the rules, how nodes stand in for other planets, and how rules become a conclusion. Left out: conjunctions and aspects to the nodes, because the source gives no distance; and statements on health, death, marriage and children.",
+ "rules": [
+  {
+   "rule_id": "KP-AFB-3.317.CAREER-PROMISED",
+   "topics": [
+    "career"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 10,
+     "houses": [
+      2,
+      6,
+      10
+     ],
+     "match": "any"
+    },
+    {
+     "op": "cusp_sub_lord_moves_forward",
+     "cusp": 10,
+     "value": true
+    }
+   ],
+   "text": "The planet that decides career points to income, service or profession, so steady work is promised.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 3, PDF p. 317",
+    "file": "knowledge-base/volume-3.md"
+   }
+  },
+  {
+   "rule_id": "KP-AFB-3.317.CAREER-NOT-SHOWN",
+   "topics": [
+    "career"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 10,
+     "houses": [
+      2,
+      6,
+      10
+     ],
+     "match": "none"
+    },
+    {
+     "op": "cusp_sub_lord_moves_forward",
+     "cusp": 10,
+     "value": true
+    }
+   ],
+   "text": "The planet that decides career points away from income, service and profession, so work takes more effort to establish.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 3, PDF p. 317",
+    "file": "knowledge-base/volume-3.md"
+   }
+  },
+  {
+   "rule_id": "KP-AFB-3.317.CAREER-RETROGRADE",
+   "topics": [
+    "career"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_moves_forward",
+     "cusp": 10,
+     "value": false
+    }
+   ],
+   "text": "The planet that decides career is held back by backward motion, so results may not follow the effort.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 3, PDF p. 317",
+    "file": "knowledge-base/volume-3.md"
+   }
+  },
+  {
+   "rule_id": "KP-AFB-4.923.CAREER-PROMOTION",
+   "topics": [
+    "career"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 10,
+     "houses": [
+      10,
+      11
+     ],
+     "match": "all"
+    },
+    {
+     "op": "cusp_sub_lord_moves_forward",
+     "cusp": 10,
+     "value": true
+    }
+   ],
+   "text": "Profession and gains are linked, which is read as a sign of promotion.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 4, PDF p. 923",
+    "file": "knowledge-base/volume-4.md"
+   }
+  },
+  {
+   "rule_id": "KP-AFB-4.923.CAREER-LOSS",
+   "topics": [
+    "career"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 10,
+     "houses": [
+      5,
+      12
+     ],
+     "match": "all"
+    }
+   ],
+   "text": "The links shown are read as a risk of losing a position.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 4, PDF p. 923",
+    "file": "knowledge-base/volume-4.md"
+   }
+  },
+  {
+   "rule_id": "KP-AFB-4.876.CAREER-HASTE",
+   "topics": [
+    "career"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 10,
+     "houses": [
+      2,
+      10
+     ],
+     "match": "any"
+    },
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 10,
+     "houses": [
+      8
+     ],
+     "match": "any"
+    }
+   ],
+   "text": "Dissatisfaction could lead to leaving a job in haste, or to obstacles at work.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 4, PDF p. 876",
+    "file": "knowledge-base/volume-4.md"
+   }
+  },
+  {
+   "rule_id": "KP-AFB-4.955.CAREER-CHANGE",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 10,
+     "houses": [
+      2,
+      6,
+      10
+     ],
+     "match": "any"
+    },
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 10,
+     "houses": [
+      9
+     ],
+     "match": "any"
+    }
+   ],
+   "text": "A change of job is more likely than staying in one post.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 4, PDF p. 955",
+    "file": "knowledge-base/volume-4.md"
+   }
+  },
+  {
+   "rule_id": "KP-AFB-4.865.MONEY-GOOD",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 2,
+     "houses": [
+      2,
+      6,
+      10,
+      11
+     ],
+     "match": "any"
+    },
+    {
+     "op": "cusp_sub_lord_moves_forward",
+     "cusp": 2,
+     "value": true
+    }
+   ],
+   "text": "The planet that decides money points to income, service, profession or gains, which supports earnings.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 4, PDF p. 865",
+    "file": "knowledge-base/volume-4.md"
+   }
+  },
+  {
+   "rule_id": "KP-AFB-4.868.MONEY-NOT-SHOWN",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 2,
+     "houses": [
+      2,
+      6,
+      10,
+      11
+     ],
+     "match": "none"
+    },
+    {
+     "op": "cusp_sub_lord_moves_forward",
+     "cusp": 2,
+     "value": true
+    }
+   ],
+   "text": "The planet that decides money points away from income and gains, so savings build slowly.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 4, PDF p. 868",
+    "file": "knowledge-base/volume-4.md"
+   }
+  },
+  {
+   "rule_id": "KP-AFB-3.317.MONEY-RETROGRADE",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_moves_forward",
+     "cusp": 2,
+     "value": false
+    }
+   ],
+   "text": "The planet that decides money is held back by backward motion, so results may not follow the effort.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 3, PDF p. 317",
+    "file": "knowledge-base/volume-3.md"
+   }
+  },
+  {
+   "rule_id": "KP-AFB-4.866.MONEY-STRAIN",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "cusp_sub_lord_signifies",
+     "cusp": 2,
+     "houses": [
+      8,
+      12
+     ],
+     "match": "any"
+    }
+   ],
+   "text": "There are signs of unplanned spending or strain on money.",
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 4, PDF p. 866",
+    "file": "knowledge-base/volume-4.md"
+   }
+  }
+ ],
+ "periods": [
+  {
+   "topic": "career",
+   "houses": [
+    2,
+    6,
+    10
+   ],
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 3, PDF p. 318",
+    "file": "knowledge-base/volume-3.md"
+   }
+  },
+  {
+   "topic": "money",
+   "houses": [
+    2,
+    6,
+    10,
+    11
+   ],
+   "source": {
+    "source_id": "kp-astrology-for-beginners",
+    "locator": "Astrology for Beginners, vol. 4, PDF p. 865",
+    "file": "knowledge-base/volume-4.md"
+   }
+  }
+ ]
+}
