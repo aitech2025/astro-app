@@ -21,7 +21,7 @@ This is the task list and the only record of what is done. For where work stoppe
 | M0 | Decisions and rights | None | 2 of 8 |
 | M1 | Repaired data model | M1.1 first | 1 of 9 |
 | M2 | A person can sign up and save birth details | M1 | 0 of 7 |
-| M3 | A tested birth chart | M1, M0.4 | 3 of 8 |
+| M3 | A tested birth chart | M1, M0.4 | 6 of 11 |
 | M4 | A published set of approved rules | M1, M0.5, M0.6 | 0 of 6 |
 | M5 | Parāśari conclusion | M3, M4 | 3 of 5 |
 | M6 | KP conclusion | M5, M0.7 | 1 of 4 |
@@ -83,9 +83,12 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 - [x] M3.3 Build the ephemeris adapter and planet positions. Done when: reference charts pass.
 - [x] M3.4 Add ascendant, signs, houses, nakṣatra and pāda. Done when: reference and boundary tests pass, and unknown time gives no ascendant.
 - [ ] M3.5 Store chart facts with availability and provenance. Done when: conflicting facts are refused and equal inputs give equal hashes.
-- [~] M3.6 Add D9. Done when: reference charts pass. Built and tested against the source text; independent D9 charts are still needed.
-- [~] M3.7 Add Vimśottarī periods. Done when: reference dates and boundaries pass. Built and tested for sequence and length; independent dates are still needed.
+- [x] M3.6 Add D9. Done when: reference charts pass. Matches PyJHora; the profile adds the other fourteen charts.
+- [x] M3.7 Add Vimśottarī periods. Done when: reference dates and boundaries pass. Start dates match PyJHora within 5 days.
 - [x] M3.8 Add the calculation API and a simple chart page. Done when: a saved profile shows its real chart.
+- [x] M3.9 Build the complete Vedic profile: identity, Panchanga, planets, houses, sixteen charts, life periods, strengths, yogas and advanced factors, saved by version. Done when: reference values pass, unknown time invents nothing, and old versions stay unchanged. See [VEDIC-PROFILE.md](../architecture/VEDIC-PROFILE.md).
+- [ ] M3.10 Approve the profile's conventions and yoga rules. **Owner** names the reviewer (M0.5). Done when: the reviewer signs off each row and rule, and "general practice" rules have a cleared source.
+- [ ] M3.11 Build the profile pages: identity, Kundli, Dasha, planets, advanced and calculation details. Done when: a saved profile can be read on a phone, including one with no birth time.
 
 ## M4: Approved rules
 

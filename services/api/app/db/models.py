@@ -106,6 +106,27 @@ class Reading(Base):
         Index("ix_readings_workspace_person", "workspace_id", "person_id"),
     )
 
+class VedicProfile(Base):
+    """One calculated profile, with the birth details it used. Editing them, or a new engine version,
+    adds another row. A database trigger refuses updates."""
+    __tablename__ = "vedic_profiles"
+    id: Mapped[uuid.UUID] = uuid_pk()
+    workspace_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workspaces.id", ondelete="CASCADE"), nullable=False)
+    person_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    birth_snapshot: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    engine_version: Mapped[str] = mapped_column(String(48), nullable=False)
+    input_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    config_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    output_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = created_at()
+    __table_args__ = (
+        ForeignKeyConstraint(["workspace_id", "person_id"], ["people.workspace_id", "people.id"],
+                             name="fk_vedic_profiles_person_in_workspace", ondelete="CASCADE"),
+        UniqueConstraint("person_id", "input_hash", "config_hash", name="uq_vedic_profiles_person_inputs"),
+        Index("ix_vedic_profiles_workspace_person", "workspace_id", "person_id"),
+    )
+
 class CalculationProfile(Base):
     __tablename__ = "calculation_profiles"
     id: Mapped[uuid.UUID] = uuid_pk()

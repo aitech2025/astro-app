@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.auth import AccountContext, get_current_account
 from app.core.config import settings
-from app.db.models import BirthProfile, Person, Reading, User, Workspace
+from app.db.models import BirthProfile, Person, Reading, User, VedicProfile, Workspace
 from app.db.session import engine, get_db
 from app.main import app
 
@@ -144,3 +144,75 @@ def test_only_one_profile_is_the_account_holders(client):
 def test_details_that_cannot_give_a_reading_are_not_saved(client, changes):
     assert client.post("birth-profiles", json=BODY | changes).status_code == 422
     assert client.get("birth-profiles").json() == []
+
+
+# Vedic profiles
+
+def vedic(client, profile):
+    return client.post(f"birth-profiles/{profile['id']}/vedic-profile")
+
+
+def test_a_vedic_profile_is_calculated_once_and_reopens_unchanged(client):
+    profile = save(client)
+    first, again = vedic(client, profile), vedic(client, profile)
+    assert (first.status_code, again.status_code) == (201, 200), first.text
+    assert first.json() == again.json() == client.get(f"vedic-profiles/{first.json()['id']}").json()
+    assert first.json()["current_periods"][0]["level"] == "Mahadasha"
+    assert "Sample" not in first.text
+
+
+def test_editing_birth_details_recalculates_and_keeps_the_old_version(client):
+    profile = save(client)
+    old = vedic(client, profile).json()
+    client.patch(f"birth-profiles/{profile['id']}", json=BODY | {"local_birth_time": "18:30"})
+    new = vedic(client, profile)
+    assert new.status_code == 201 and new.json()["birth"]["local_birth_time"] == "18:30:00"
+    assert new.json()["result"]["identity"]["ascendant_sign"] != old["result"]["identity"]["ascendant_sign"]
+    assert client.get(f"vedic-profiles/{old['id']}").json()["result"] == old["result"]
+    versions = client.get(f"birth-profiles/{profile['id']}/vedic-profiles").json()
+    assert {v["id"] for v in versions} == {old["id"], new.json()["id"]}
+
+
+def test_a_new_name_does_not_recalculate(client):
+    profile = save(client)
+    vedic(client, profile)
+    client.patch(f"birth-profiles/{profile['id']}", json=BODY | {"display_name": "Other"})
+    assert vedic(client, profile).status_code == 200
+
+
+def test_drafts_saved_earlier_are_hidden_once_draft_rules_are_off(client, monkeypatch):
+    profile = save(client)
+    old = vedic(client, profile).json()
+    assert old["result"]["yogas"]["findings"]
+    monkeypatch.setattr(settings, "allow_draft_rules", False)
+    for shown in (client.get(f"vedic-profiles/{old['id']}").json(), vedic(client, profile).json()):
+        assert shown["result"]["yogas"]["findings"] is None is shown["result"]["compatibility"]["manglik"]
+
+
+def test_life_periods_open_level_by_level(client):
+    saved = vedic(client, save(client)).json()
+    inside = client.get(f"vedic-profiles/{saved['id']}/dashas", params={"path": "Moon/Mercury"}).json()
+    assert [p["level"] for p in inside] == ["Pratyantardasha"] * 9 and inside[0]["planet"] == "Mercury"
+    assert client.get(f"vedic-profiles/{saved['id']}/dashas", params={"path": "Pluto"}).status_code == 422
+    unknown = vedic(client, save(client, relationship="other", local_birth_time=None, time_precision="unknown")).json()
+    assert client.get(f"vedic-profiles/{unknown['id']}/dashas").status_code == 422
+
+
+def test_another_account_cannot_reach_a_vedic_profile(client, db):
+    profile = save(client)
+    saved = vedic(client, profile).json()
+    client.sign_in_as(account(db))
+    replies = [vedic(client, profile), client.get(f"vedic-profiles/{saved['id']}"),
+               client.get(f"vedic-profiles/{saved['id']}/dashas"),
+               client.get(f"birth-profiles/{profile['id']}/vedic-profiles")]
+    assert [r.status_code for r in replies] == [404] * 4
+
+
+def test_vedic_profiles_cannot_be_changed_and_go_with_the_person(client, db):
+    profile = save(client)
+    vedic(client, profile)
+    with pytest.raises(DBAPIError, match="cannot be changed"), db.begin_nested():
+        db.execute(text("UPDATE vedic_profiles SET engine_version = 'x' WHERE person_id = :p"),
+                   {"p": profile["person_id"]})
+    assert client.delete(f"birth-profiles/{profile['id']}").status_code == 204
+    assert db.scalar(select(VedicProfile.id).where(VedicProfile.person_id == UUID(profile["person_id"]))) is None

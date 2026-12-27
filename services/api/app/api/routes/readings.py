@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
+from app.api.birth_input import birth_snapshot
 from app.core.auth import AccountContext, get_current_account
 from app.db.models import BirthProfile, Person, Reading
 from app.db.session import get_db
@@ -47,16 +48,7 @@ class ReadingRead(BaseModel):
 def save_reading(db: Session, person: Person, profile: BirthProfile,
                  result: dict[str, Any]) -> tuple[Reading, bool]:
     """Store the result, or return the identical reading already stored for this person."""
-    snapshot = {
-        "display_name": person.display_name,
-        "birth_date": profile.birth_date.isoformat(),
-        "local_birth_time": profile.local_birth_time.isoformat() if profile.local_birth_time else None,
-        "time_precision": profile.time_precision,
-        "time_uncertainty_minutes": profile.time_uncertainty_minutes,
-        "dst_fold": profile.dst_fold,
-        "place": {"label": profile.place_label, "latitude": profile.latitude,
-                  "longitude": profile.longitude, "iana_timezone": profile.iana_timezone},
-    }
+    snapshot = {"display_name": person.display_name, **birth_snapshot(profile)}
     content = json.dumps([snapshot, result["result_hash"]], sort_keys=True, ensure_ascii=False)
     content_hash = hashlib.sha256(content.encode()).hexdigest()
     created = db.scalar(

@@ -5,8 +5,9 @@ from sqlalchemy.orm import Session
 
 from app.api.birth_input import birth_input, calculate_for, check_birth, resolve_instant
 from app.api.routes.readings import ReadingRead, save_reading
+from app.api.routes.vedic_profiles import VedicProfileRead, VedicProfileSummary, save_vedic_profile
 from app.core.auth import AccountContext, get_current_account
-from app.db.models import BirthProfile, Person, Workspace
+from app.db.models import BirthProfile, Person, VedicProfile, Workspace
 from app.db.session import get_db
 from app.schemas.birth_profile import BirthPlace, BirthProfileRead, BirthProfileSave, BirthProfileUpdate
 
@@ -103,7 +104,7 @@ def update_birth_profile(profile_id: UUID, payload: BirthProfileUpdate, account:
 
 @router.delete("/{profile_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_birth_profile(profile_id: UUID, account: AccountContext = Depends(get_current_account), db: Session = Depends(get_db)):
-    """Delete the person, their birth details and every saved reading."""
+    """Delete the person, their birth details and every saved reading and Vedic profile."""
     person, _ = _owned(db, account, profile_id)
     db.delete(person)
     db.commit()
@@ -117,3 +118,23 @@ def create_reading(profile_id: UUID, response: Response, account: AccountContext
     if not created:
         response.status_code = status.HTTP_200_OK
     return ReadingRead.of(reading)
+
+@router.post("/{profile_id}/vedic-profile", response_model=VedicProfileRead, status_code=status.HTTP_201_CREATED)
+def create_vedic_profile(profile_id: UUID, response: Response, account: AccountContext = Depends(get_current_account), db: Session = Depends(get_db)):
+    """The person's up-to-date Vedic profile. It is recalculated only if their birth details, or how Astro
+    calculates, changed since it was last saved. Earlier versions are kept."""
+    _, profile = _owned(db, account, profile_id)
+    saved, created = save_vedic_profile(db, profile)
+    if not created:
+        response.status_code = status.HTTP_200_OK
+    return VedicProfileRead.of(saved)
+
+@router.get("/{profile_id}/vedic-profiles", response_model=list[VedicProfileSummary])
+def list_vedic_profiles(profile_id: UUID, account: AccountContext = Depends(get_current_account), db: Session = Depends(get_db)):
+    """Every version saved for this person, newest first."""
+    person, _ = _owned(db, account, profile_id)
+    rows = db.execute(
+        select(VedicProfile.id, VedicProfile.created_at, VedicProfile.engine_version, VedicProfile.birth_snapshot)
+        .where(VedicProfile.workspace_id == account.workspace.id, VedicProfile.person_id == person.id)
+        .order_by(VedicProfile.created_at.desc()))
+    return [VedicProfileSummary(id=id_, created_at=created, engine_version=version, birth=birth) for id_, created, version, birth in rows]

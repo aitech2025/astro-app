@@ -4,14 +4,14 @@ Everything is geocentric, apparent, and measured on the true ecliptic of date.
 """
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from importlib.metadata import version
 from importlib.resources import files
 
 import numpy as np
-from skyfield import nutationlib
-from skyfield.api import load, load_file
+from skyfield import almanac, nutationlib
+from skyfield.api import load, load_file, wgs84
 
 PLANETS = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn")
 _TARGETS = {"Sun": "sun", "Moon": "moon", "Mars": "mars", "Mercury": "mercury",
@@ -41,6 +41,10 @@ class Sky:
     ayanamsha: np.ndarray
     # Placidus house cusps, shape (12, instants). The first equals the ascendant.
     cusps: np.ndarray
+    # Ecliptic latitude in degrees. The lunar nodes are always at 0.
+    latitude: dict[str, np.ndarray]
+    # True obliquity of the ecliptic in degrees.
+    obliquity: np.ndarray
 
 
 def ephemeris_version() -> str:
@@ -118,6 +122,13 @@ def _placidus(ramc, obliquity, phi, ascendant):
     return np.array([(upper | opposite)[house] for house in range(1, 13)])
 
 
+def _tropical(name, when):
+    """Apparent ecliptic latitude and longitude of date, in degrees."""
+    seen = _kernel()["earth"].at(when).observe(_kernel()[_TARGETS[name]]).apparent()
+    latitude, longitude, _ = seen.ecliptic_latlon("date")
+    return latitude.degrees, longitude.degrees
+
+
 def check_year(year: int) -> None:
     first, last = SUPPORTED_YEARS
     if not first <= year <= last:
@@ -130,24 +141,21 @@ def sky_at(instants: tuple[datetime, ...], latitude: float, longitude: float,
     for instant in instants:
         check_year(instant.year)
     t = _times(instants)
-    earth = _kernel()["earth"]
     dpsi, deps = nutationlib.iau2000a_radians(t)
     ayanamsha = ayanamsha_at(t.tt)
     offset = ayanamsha + np.degrees(dpsi)
 
-    def tropical(name, when):
-        _, lon, _ = earth.at(when).observe(_kernel()[_TARGETS[name]]).apparent().ecliptic_latlon("date")
-        return lon.degrees
-
-    longitudes, speeds = {}, {}
+    longitudes, speeds, latitudes = {}, {}, {}
     before, after = _timescale().tt_jd(t.tt - 0.05), _timescale().tt_jd(t.tt + 0.05)
     for name in PLANETS:
-        longitudes[name] = (tropical(name, t) - offset) % 360
-        change = tropical(name, after) - tropical(name, before)
+        latitudes[name], at = _tropical(name, t)
+        longitudes[name] = (at - offset) % 360
+        change = _tropical(name, after)[1] - _tropical(name, before)[1]
         speeds[name] = ((change + 180) % 360 - 180) / 0.1
     # The mean node is already free of nutation.
     longitudes["Rahu"] = (_mean_node(t.tt) - ayanamsha) % 360
     longitudes["Ketu"] = (longitudes["Rahu"] + 180) % 360
+    latitudes["Rahu"] = latitudes["Ketu"] = np.zeros(len(instants))
     speeds["Rahu"] = speeds["Ketu"] = np.full(len(instants), -1934.1362891 / 36525)
 
     obliquity = np.radians(nutationlib.mean_obliquity(t.tdb) / 3600.0) + deps
@@ -156,4 +164,47 @@ def sky_at(instants: tuple[datetime, ...], latitude: float, longitude: float,
     ascendant = np.degrees(np.arctan2(
         np.cos(ramc), -(np.sin(ramc) * np.cos(obliquity) + np.tan(phi) * np.sin(obliquity))))
     cusps = _placidus(ramc, obliquity, phi, ascendant)
-    return Sky(longitudes, speeds, (ascendant - offset) % 360, ayanamsha, (cusps - offset) % 360)
+    return Sky(longitudes, speeds, (ascendant - offset) % 360, ayanamsha, (cusps - offset) % 360,
+               latitudes, np.degrees(obliquity))
+
+
+def _instant(t) -> datetime:
+    """The reverse of _times, for one moment."""
+    utc = t.utc_datetime()
+    if utc.year >= 1972:
+        return utc
+    return datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(days=float(t.ut1) - 2440587.5)
+
+
+def sunrise_sunset(start: datetime, end: datetime, latitude: float,
+                   longitude: float) -> tuple[datetime | None, datetime | None]:
+    """First sunrise and sunset between two moments: the Sun's upper edge on a sea-level horizon,
+    with standard refraction (its centre 50 arcminutes below). None if it does not happen."""
+    first, last = (_times((moment.astimezone(timezone.utc),))[0] for moment in (start, end))
+    observer = _kernel()["earth"] + wgs84.latlon(latitude, longitude)
+    found = []
+    for search in (almanac.find_risings, almanac.find_settings):
+        times, happens = search(observer, _kernel()["sun"], first, last)
+        real = [_instant(t) for t, yes in zip(times, happens) if yes]
+        found.append(real[0] if real else None)
+    return found[0], found[1]
+
+
+def _from_new_moon(moment: datetime) -> tuple[float, float]:
+    """Degrees since the nearest new moon (negative before it), and the Sun's sidereal longitude."""
+    t = _times((moment,))
+    sun, moon = _tropical("Sun", t)[1][0], _tropical("Moon", t)[1][0]
+    dpsi, _ = nutationlib.iau2000a_radians(t)
+    offset = float(lahiri_ayanamsha(t.tt)[0] + np.degrees(dpsi)[0])
+    return float((moon - sun + 180) % 360 - 180), float((sun - offset) % 360)
+
+
+def new_moon(near: datetime) -> tuple[datetime, float]:
+    """The new moon closest to a moment within a day or two of it, and the Sun's sidereal longitude then."""
+    moment = near.astimezone(timezone.utc)
+    for _ in range(20):
+        gap, sun = _from_new_moon(moment)
+        if abs(gap) < 1e-6:
+            return moment, sun
+        moment -= timedelta(days=gap / 12.190749)
+    raise ArithmeticError("The new moon did not settle.")
