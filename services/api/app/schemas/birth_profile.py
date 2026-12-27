@@ -56,3 +56,22 @@ class BirthProfileCreate(BaseModel):
         if self.time_precision == TimePrecision.UNKNOWN and self.dst_fold is not None:
             raise ValueError("DST fold is not applicable when birth time is unknown.")
         return self
+
+
+class BirthProfileRead(BaseModel):
+    id: str
+    person_id: str
+    display_name: str
+    birth_date: date
+    local_birth_time: time | None
+    time_precision: TimePrecision
+    time_uncertainty_minutes: int | None
+    dst_fold: int | None
+    place: BirthPlace
+    created_at: str
+    updated_at: str
+
+
+class BirthProfileUpdate(BirthProfileCreate):
+    """Full replacement of the editable birth-profile fields."""
+    pass
