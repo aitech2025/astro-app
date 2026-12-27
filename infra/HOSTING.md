@@ -35,3 +35,7 @@ Use Supabase's session pooler: Vercel cannot reach the direct address, which is 
 1. Add an Alembic migration and test it as usual.
 2. Run `alembic upgrade head` as the `postgres` user, or apply the output of `alembic upgrade <current>:head --sql`.
 3. If it adds a table, turn on row-level security for it and run the last block of [app-role.sql](supabase/app-role.sql) again.
+
+## Update the test site
+
+Merging does not deploy. Change the database first, then create a Vercel deployment of `working` with the target `staging`. Never use `production`.

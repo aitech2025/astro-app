@@ -68,7 +68,7 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 
 ## M2: Sign-up and birth details
 
-- [~] M2.1 Choose and connect a sign-in provider. **Owner** creates the account. Done when: a person can sign in and out in the web app. The web app works with any standard provider and was tested with a stand-in; a real one is not chosen.
+- [~] M2.1 Choose and connect a sign-in provider. **Owner** creates the account. Done when: a person can sign in and out in the web app. Google is connected on the private test site and the owner has signed in there; signing out is not yet checked.
 - [~] M2.2 Choose a place search provider and connect it. Done when: a place returns coordinates and timezone, with a clear failure state. Built and used by the birth details page. Offline, so no provider or cost; the owner has not confirmed the choice.
 - [ ] M2.3 Build onboarding: language, notice and consent. Done when: consent is stored with its notice version and can be withdrawn.
 - [~] M2.4 Build the birth details screen, with adults-only and future-date checks and whose profile it is. Done when: exact, approximate, unknown, ambiguous and under-18 cases are tested. Built. Each case was tried in a browser or an API test, but the browser script is not in the repository (M2.7).

@@ -5,16 +5,16 @@ This is the project's memory between work sessions. Read it first when resuming.
 ## Now
 
 **Updated:** 2026-12-27
-**State:** A signed-in person can enter birth details, get a draft reading from Parāśari and KP, save it, reopen it and delete it. The API can also calculate and save a complete Vedic profile ([how](../architecture/VEDIC-PROFILE.md)); no page shows it yet. The app is hosted as a private test on Vercel with a Supabase database ([hosting](../infra/HOSTING.md)), but nobody can sign in there until the Google client exists.
+**State:** A signed-in person can enter birth details, get a draft reading from Parāśari and KP, save it, reopen it and delete it. The API can also calculate and save a complete Vedic profile ([how](../architecture/VEDIC-PROFILE.md)); no page shows it yet. The app is hosted as a private test on Vercel with a Supabase database ([hosting](../infra/HOSTING.md)). Google sign-in works there, and the owner has saved a first reading.
 **In progress:** Nothing half-finished. Tasks marked `[~]` in PROGRESS.md say what each still needs.
-**Next task:** once the owner supplies the Google client ID and adds its secret in Vercel, set the ID, redeploy and test saving a reading there (M2.1). Until then, M3.11: the Vedic profile pages. M1.2 (keep accounts apart in the database itself) is still needed before real users.
-**Hosted database:** needs migration `0004` and the last block of `infra/supabase/app-role.sql` before this version is deployed ([steps](../infra/HOSTING.md)).
+**Next task:** M3.11: the Vedic profile pages. M2.1 only needs signing out checked on the test site. M1.2 (keep accounts apart in the database itself) is still needed before real users.
+**Hosted test:** runs `working` at `0ae0c71`, with the database at migration `0004`. It does not update by itself: after a merge, follow [the steps](../infra/HOSTING.md).
 **Try it:** see "Run the web app" in the root README, and "Prediction engine" and "Vedic profile" in `services/api/README.md`.
 
 **Waiting on the owner**
 1. M0.5: name a Parāśari and a KP reviewer. The 95 and 11 draft rules, the settings and the way rules become a conclusion all need approval before real users see predictions. The Vedic profile's conventions and 28 yoga and dosha rules need it too (M3.10).
 2. M0.2: whether the KP book's full text may stay in this public repository. Its method may be used.
-3. M2.1: create the Google sign-in client. Before real people use it, M2.3 (consent notice) and M1.2 must also be done.
+3. Before real people use the app, M2.3 (consent notice) and M1.2 must be done.
 4. M0.3: confirm career as the launch topic. Money was added as a second draft topic because the same source covers it.
 
 ## To resume
