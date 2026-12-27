@@ -198,14 +198,28 @@ def test_life_periods_open_level_by_level(client):
     assert client.get(f"vedic-profiles/{unknown['id']}/dashas").status_code == 422
 
 
+def test_todays_positions_and_the_yearly_chart_come_from_the_saved_profile(client):
+    saved = vedic(client, save(client)).json()
+    now = client.get(f"vedic-profiles/{saved['id']}/transits").json()
+    assert len(now["planets"]) == 9 and all(p["house"] and p["house_from_moon"] for p in now["planets"])
+    year = client.get(f"vedic-profiles/{saved['id']}/years/2026")
+    assert year.status_code == 200 and year.json()["completed_age"] == 36
+    assert [client.get(f"vedic-profiles/{saved['id']}/years/{y}").status_code for y in (1989, 2052, 9999)] == [422] * 3
+    unknown = vedic(client, save(client, relationship="other", local_birth_time=None, time_precision="unknown")).json()
+    assert client.get(f"vedic-profiles/{unknown['id']}/years/2026").status_code == 422
+    assert {p["house"] for p in client.get(f"vedic-profiles/{unknown['id']}/transits").json()["planets"]} == {None}
+
+
 def test_another_account_cannot_reach_a_vedic_profile(client, db):
     profile = save(client)
     saved = vedic(client, profile).json()
     client.sign_in_as(account(db))
     replies = [vedic(client, profile), client.get(f"vedic-profiles/{saved['id']}"),
                client.get(f"vedic-profiles/{saved['id']}/dashas"),
+               client.get(f"vedic-profiles/{saved['id']}/transits"),
+               client.get(f"vedic-profiles/{saved['id']}/years/2026"),
                client.get(f"birth-profiles/{profile['id']}/vedic-profiles")]
-    assert [r.status_code for r in replies] == [404] * 4
+    assert [r.status_code for r in replies] == [404] * 6
 
 
 def test_vedic_profiles_cannot_be_changed_and_go_with_the_person(client, db):

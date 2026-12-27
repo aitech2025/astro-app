@@ -5,10 +5,10 @@ This is the project's memory between work sessions. Read it first when resuming.
 ## Now
 
 **Updated:** 2026-12-27
-**State:** A signed-in person can enter birth details, get a draft reading from Parāśari and KP, save it, reopen it and delete it. The API can also calculate and save a complete Vedic profile ([how](../architecture/VEDIC-PROFILE.md)); no page shows it yet. The app is hosted as a private test on Vercel with a Supabase database ([hosting](../infra/HOSTING.md)). Google sign-in works there, and the owner has saved a first reading.
-**In progress:** Nothing half-finished. Tasks marked `[~]` in PROGRESS.md say what each still needs.
-**Next task:** M3.11: the Vedic profile pages. M2.1 only needs signing out checked on the test site. M1.2 (keep accounts apart in the database itself) is still needed before real users.
-**Hosted test:** runs `working` at `0ae0c71`, with the database at migration `0004`. It does not update by itself: after a merge, follow [the steps](../infra/HOSTING.md).
+**State:** A signed-in person can enter birth details, get a draft reading from Parāśari and KP, save it, reopen it and delete it. They can also open a complete Vedic profile with drawn charts ([how](../architecture/VEDIC-PROFILE.md)). The app is hosted as a private test on Vercel with a Supabase database ([hosting](../infra/HOSTING.md)). Google sign-in works there, and the owner has saved a first reading.
+**In progress:** A redesign of the whole web app is under way on branch `claude/project-thread-zs7vuh`; it will restyle the Vedic pages too. Tasks marked `[~]` in PROGRESS.md say what each still needs.
+**Next task:** M1.2 (keep accounts apart in the database itself), which is needed before real users. M2.1 only needs signing out checked on the test site.
+**Hosted test:** last updated to `02c07ab` (PR 12), with the database at migration `0004`. It does not update by itself: after a merge, follow [the steps](../infra/HOSTING.md).
 **Try it:** see "Run the web app" in the root README, and "Prediction engine" and "Vedic profile" in `services/api/README.md`.
 
 **Waiting on the owner**
@@ -53,6 +53,7 @@ Add new rows at the bottom. To change a decision, add a row that replaces it.
 | 2026-12-27 | Make the Vedic profile one saved, unchangeable record that other features read. Any change to birth details, settings or engine adds a new version | Owner's specification | [Vedic profile](../architecture/VEDIC-PROFILE.md) |
 | 2026-12-27 | Follow Parashara for charts, dignity and Shadbala in the profile. Ashtakavarga stays on Brihat Jataka, like the prediction engine | Engineering choice; reviewer to confirm | [Conventions](../architecture/VEDIC-PROFILE.md#conventions) |
 | 2026-12-27 | Give varna by Moon sign only, leave out the star-based caste grouping, and withhold gemstones | Engineering choice; reviewer to confirm | [Conventions](../architecture/VEDIC-PROFILE.md#conventions) |
+| 2026-12-27 | Add what a commercial report had and ours lacked, except its predictions, remedies and untraceable lucky lists. Outer planets, Western aspects, KP and Lal Kitab stay in their own sections | Owner asked for the additions; the limits are an engineering choice | [Not included](../architecture/VEDIC-PROFILE.md#not-included) |
 
 ## Things learned
 
@@ -68,7 +69,9 @@ Add new rows at the bottom. To change a decision, add a row that replaces it.
 - The KP book's two worked tables of significators are not fully consistent about Rahu and Ketu. The code matches every entry except one in the first table (Saturn, sub column) and the star column for Saturn, Rahu and Ketu in the second. `tests/test_kp.py` says why; a KP reviewer should decide.
 - The KP book also counts planets joined with or aspecting a node, but gives no distance, so the code leaves this out.
 - PyJHora is a useful comparison but not an answer key: it does not wrap angles past 180° in two strengths and differs on hora lords. Keep it out of the app; its licence is AGPL.
+- Comparing one chart with a commercial report found two mistakes that PyJHora had not: the Sun's ayana strength was not doubled, and equal lords of Scorpio or Aquarius were settled by degree instead of the longer count.
 - Python 3.12 changed how `sum` rounds. The profile rounds before hashing so versions agree.
+- A long page without a `loading.tsx` sometimes failed to hydrate, because React started before all its HTML had arrived. Add one to long pages.
 - KP often gives a cautious answer because one retrograde planet withholds the promise (vol. 3, PDF p. 317). Ask the reviewer if that is meant so strictly for birth charts.
 
 ## Session log
@@ -77,6 +80,8 @@ One line per session, newest first.
 
 | Date | Done | Result |
 |---|---|---|
+| 2026-12-27 | Added Sade Sati, Yogini Dasha, house strength, yearly chart, transits, KP and other tables (engine 0.2.0); built the Vedic profile pages with drawn charts | 259 API tests pass; seven views checked in Chromium at phone and desktop widths for exact, approximate and unknown birth times |
+| 2026-12-27 | Compared a profile with a commercial report; fixed the Sun's Shadbala and a tie in Chara Dasha (engine 0.1.1) | 248 tests pass; every remaining difference in that chart has a known cause |
 | 2026-12-27 | Built the Vedic profile engine, its storage and API | 243 tests pass; 60 invented births compared with Swiss Ephemeris and PyJHora |
 | 2026-12-27 | Set up private hosting on Vercel and Supabase; added migration `0003` | 158 tests pass as the limited database user; the hosted database accepts that user and refuses schema changes. Sign-in and saving are untested there |
 | 2026-12-27 | Fixed migration `0001`; added saved readings, sign-in, the birth details page and the reading page | 158 API tests pass; the full journey passed in Chromium with a stand-in sign-in provider. That browser script is not in the repository (M2.7) |

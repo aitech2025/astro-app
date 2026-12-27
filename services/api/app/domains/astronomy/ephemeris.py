@@ -16,6 +16,9 @@ from skyfield.api import load, load_file, wgs84
 PLANETS = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn")
 _TARGETS = {"Sun": "sun", "Moon": "moon", "Mars": "mars", "Mercury": "mercury",
             "Jupiter": "jupiter barycenter", "Venus": "venus", "Saturn": "saturn barycenter"}
+# Not part of classical astrology. Shown apart, and used by no rule.
+OUTER_PLANETS = ("Uranus", "Neptune", "Pluto")
+_TARGETS |= {name: f"{name.lower()} barycenter" for name in OUTER_PLANETS}
 # DE421 starts in July 1899 and ends in October 2053.
 SUPPORTED_YEARS = (1900, 2052)
 
@@ -166,6 +169,62 @@ def sky_at(instants: tuple[datetime, ...], latitude: float, longitude: float,
     cusps = _placidus(ramc, obliquity, phi, ascendant)
     return Sky(longitudes, speeds, (ascendant - offset) % 360, ayanamsha, (cusps - offset) % 360,
                latitudes, np.degrees(obliquity))
+
+
+def _sidereal(name: str, t) -> np.ndarray:
+    dpsi, _ = nutationlib.iau2000a_radians(t)
+    return (_tropical(name, t)[1] - lahiri_ayanamsha(t.tt) - np.degrees(dpsi)) % 360
+
+
+def outer_planets_at(instants: tuple[datetime, ...]) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """Sidereal longitude and daily speed of Uranus, Neptune and Pluto."""
+    t = _times(tuple(i.astimezone(timezone.utc) for i in instants))
+    before, after = _timescale().tt_jd(t.tt - 0.05), _timescale().tt_jd(t.tt + 0.05)
+    return {name: (_sidereal(name, t),
+                   ((_tropical(name, after)[1] - _tropical(name, before)[1] + 180) % 360 - 180) / 0.1)
+            for name in OUTER_PLANETS}
+
+
+def sun_reaches(longitude: float, near: datetime) -> datetime:
+    """When the Sun is at this sidereal longitude, close to a moment within a few days of it."""
+    moment = near.astimezone(timezone.utc)
+    for _ in range(20):
+        gap = float((_sidereal("Sun", _times((moment,)))[0] - longitude + 180) % 360 - 180)
+        if abs(gap) < 1e-7:
+            return moment
+        moment -= timedelta(days=gap / 0.98565)
+    raise ArithmeticError("The Sun's return did not settle.")
+
+
+@lru_cache(maxsize=1)
+def saturn_signs() -> tuple[tuple[datetime, int], ...]:
+    """Every time Saturn enters a sign in the supported years, with the sign number, oldest first.
+
+    The first entry is the start of the supported years, when it was already in that sign.
+    """
+    first, last = (datetime(year, 1, 1, tzinfo=timezone.utc) for year in (SUPPORTED_YEARS[0], SUPPORTED_YEARS[1] + 1))
+
+    def longitudes(offsets):
+        return _sidereal("Saturn", _timescale().tt_jd(_times((first,)).tt[0] + offsets))
+
+    def signs(offsets):
+        return (longitudes(offsets) // 30).astype(int) % 12
+
+    # Saturn moves less than 0.14 degrees a day, so only look closely when a sign's edge is within reach.
+    coarse = np.append(np.arange(0, (last - first).days, 16.0), (last - first).days)
+    inside = longitudes(coarse) % 30
+    near = np.minimum(inside, 30 - inside) < 16 * 0.14
+    close = np.flatnonzero(near[:-1] | near[1:])
+    days = np.unique(np.concatenate([coarse, *(np.arange(coarse[i], coarse[i + 1], 2.0) for i in close)]))
+    found = signs(days)
+    changes = np.flatnonzero(found[1:] != found[:-1])
+    low, high, before = days[changes], days[changes + 1], found[changes]
+    for _ in range(20):
+        middle = (low + high) / 2
+        passed = signs(middle) != before
+        low, high = np.where(passed, low, middle), np.where(passed, middle, high)
+    return ((first, int(found[0])),
+            *((first + timedelta(days=float(day)), int(sign)) for day, sign in zip(high, found[changes + 1])))
 
 
 def _instant(t) -> datetime:

@@ -110,7 +110,43 @@ def _strengths(r: dict[str, Any]) -> list[str]:
              o["avasthas"]["by_degree"]] for s, o in zip(r["shadbala"], r["other_strengths"])]
     return ["", "## Strengths", *_table(["Planet", "Shadbala (rupas)", "Needed", "Ishta", "Kashta", "State"], rows),
             "", "Ashtakavarga points in each sign:",
-            *_table(["", *points["signs"]], [["All planets", *(points["sarvashtakavarga"] or [None] * 12)]])]
+            *_table(["", *points["signs"]], [["All planets", *(points["sarvashtakavarga"] or [None] * 12)]]),
+            *_houses(r)]
+
+
+def _houses(r: dict[str, Any]) -> list[str]:
+    if r["ascendant"]["sign"] is None:
+        return []
+    parts = ("lord", "direction", "aspect", "occupants", "rising", "rupas")
+    return ["", "House strength (Bhava Bala), in sixtieths of a rupa, with the total in rupas:",
+            *_table(["House", "Lord", "Direction", "Aspects", "Planets in it", "Rising sign", "Total (rupas)"],
+                    [[b["house"], *(b[part] for part in parts)] for b in r["bhava_bala"]])]
+
+
+def _more_periods(r: dict[str, Any]) -> list[str]:
+    saturn = r["saturn_periods"]
+    if not saturn["available"]:
+        return ["", "## Sade Sati and other periods", "", "These need a birth time."]
+    out = ["", "## Sade Sati and Small Panoti", "", f"Saturn over and near the Moon sign, up to {saturn['until']}.",
+           *_table(["Period", "Phase", "Saturn in", "From", "To"],
+                   [[p["kind"], p["phase"] or "-", p["saturn_sign"], p["start"], p["end"] or f"after {saturn['until']}"]
+                    for p in saturn["periods"]])]
+    for title, key, name in (("Yogini Dasha", "yogini", "yogini"), ("Chara Dasha", "chara", "sign")):
+        if r["dashas"][key].get("periods"):
+            out += ["", f"## {title}", *_table(["Period", "Years", "From", "To"], [
+                [p[name], p["years"], p["start"], p["end"]] for p in r["dashas"][key]["periods"]])]
+    return out
+
+
+def _kp(r: dict[str, Any]) -> list[str]:
+    kp = r["kp"]
+    if not kp["available"]:
+        return []
+    lords = ("sign_lord", "star_lord", "sub_lord", "sub_sub_lord")
+    head = ["Sign lord", "Star lord", "Sub lord", "Sub-sub lord"]
+    return ["", "## KP system", "", "A separate system with its own zodiac offset and houses, so positions differ slightly.",
+            *_table(["Cusp", *head], [[c["house"], *(c[x] for x in lords)] for c in kp["cusps"]]),
+            *_table(["Planet", "House", *head], [[p["name"], p["house"], *(p[x] for x in lords)] for p in kp["planets"]])]
 
 
 def _yogas(r: dict[str, Any]) -> list[str]:
@@ -139,7 +175,7 @@ def _advanced(r: dict[str, Any]) -> list[str]:
     lucky = r["traditional"]["findings"]
     if lucky:
         out += ["", "## Traditional associations", "", "Folk associations, in draft. Gemstones are left out until reviewed.",
-                *_table(["", ""], [[k.replace("_", " ").capitalize(), v] for k, v in lucky.items() if k != "withheld"])]
+                *_table(["", ""], [[k.replace("_", " ").capitalize(), v] for k, v in lucky.items() if k not in ("withheld", "unfavourable")])]
     return out
 
 
@@ -162,6 +198,6 @@ def render(name: str, r: dict[str, Any], at: datetime) -> str:
     lines = [f"# Vedic profile: {name}", "",
              f"Born {b['date']} at {b['time'] or 'an unknown time'}, {b['place']['label']}.", "", NOTE,
              *(["", f"**{w['text']}**"] if (w := next(iter(r["reliability"]["warnings"]), None)) else []),
-             *_identity(r), *_panchanga(r), *_kundli(r), *_dashas(r, at), *_strengths(r), *_yogas(r),
-             *_advanced(r), *_calculation(r)]
+             *_identity(r), *_panchanga(r), *_kundli(r), *_dashas(r, at), *_more_periods(r), *_strengths(r), *_yogas(r),
+             *_advanced(r), *_kp(r), *_calculation(r)]
     return "\n".join(lines) + "\n"

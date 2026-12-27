@@ -15,6 +15,7 @@ from app.core.config import settings
 from app.db.models import BirthProfile, VedicProfile
 from app.db.session import get_db
 from app.domains.profile.dashas import UnknownPeriod, current, expand
+from app.domains.profile.moving import transits, year_chart
 from app.domains.profile.profile import config_hash, input_hash, without_drafts
 
 router = APIRouter(prefix="/vedic-profiles", tags=["vedic profiles"])
@@ -92,4 +93,21 @@ def read_dashas(saved_id: UUID, path: str = Query("", max_length=60, examples=["
     try:
         return expand(saved.result["dashas"]["vimshottari"], [name for name in path.split("/") if name])
     except UnknownPeriod as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@router.get("/{saved_id}/transits", response_model=dict[str, Any])
+def read_transits(saved_id: UUID, account: AccountContext = Depends(get_current_account),
+                  db: Session = Depends(get_db)):
+    """Where the planets are now, counted from this birth chart. It changes with the date, so it is not saved."""
+    return transits(_owned(db, account, saved_id).result, datetime.now(timezone.utc))
+
+
+@router.get("/{saved_id}/years/{year}", response_model=dict[str, Any])
+def read_year_chart(saved_id: UUID, year: int, account: AccountContext = Depends(get_current_account),
+                    db: Session = Depends(get_db)):
+    """The yearly chart (Varshaphal) for the birthday in this year."""
+    try:
+        return year_chart(_owned(db, account, saved_id).result, year)
+    except ValueError as exc:  # No exact birth time, or a year outside the range.
         raise HTTPException(status_code=422, detail=str(exc)) from exc
