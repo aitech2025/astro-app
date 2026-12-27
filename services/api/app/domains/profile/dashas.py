@@ -182,6 +182,11 @@ _FORWARD = (0, 1, 2, 6, 7, 8)
 def _chara_years(m: Moment, sign: int) -> int:
     """Parashara 46.155-167. Scorpio and Aquarius have a node as second lord."""
     planets = m.chart.longitude
+
+    def count(p):
+        place = m.chart.sign(p)
+        return ((place - sign) % 12 if sign in _FORWARD else (sign - place) % 12) or 12
+
     lord = SIGN_LORDS[sign]
     node = {7: "Ketu", 10: "Rahu"}.get(sign)
     if node:
@@ -194,11 +199,11 @@ def _chara_years(m: Moment, sign: int) -> int:
             def rank(p):
                 place = m.chart.sign(p)
                 company = sum(m.chart.sign(o) == place for o in planets if o != p)
-                return (EXALTATION.get(p) == place, company, place % 3, planets[p] % 30)
+                # When the signs are equally strong, the longer count is used.
+                return (EXALTATION.get(p) == place, company, place % 3, count(p))
             lord = max((lord, node), key=rank)
     place = m.chart.sign(lord)
-    years = (place - sign) % 12 if sign in _FORWARD else (sign - place) % 12
-    years = years or 12
+    years = count(lord)
     if lord in EXALTATION:
         years += (place == EXALTATION[lord]) - (place == (EXALTATION[lord] + 6) % 12)
     return min(years, 12)

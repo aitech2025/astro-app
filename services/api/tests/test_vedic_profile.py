@@ -13,7 +13,7 @@ from app.domains.astronomy.chart import SIGNS, Chart
 from app.domains.astronomy.ephemeris import PLANETS
 from app.domains.interpretation.systems.base import BirthInput
 from app.domains.profile import yogas
-from app.domains.profile.dashas import UnknownPeriod, current, expand
+from app.domains.profile.dashas import UnknownPeriod, _chara_years, current, expand
 from app.domains.profile.moment import LunarMonth, Moment
 from app.domains.profile.panchanga import karana_of, lunar_month
 from app.domains.profile.profile import build_profile, config_hash, without_drafts
@@ -175,6 +175,12 @@ def test_shadbala_adds_up_and_house_rows_agree(exact):
         assert [p["name"] for p in exact["planets"] if p["house"] == house["house"]] == house["planets"]
 
 
+def test_the_suns_declination_strength_is_doubled_then_counted_as_motion(exact):
+    sun, moon = exact["shadbala"][:2]
+    assert sun["parts"]["kala"]["ayana"] == pytest.approx(2 * sun["cheshta"])
+    assert 0 <= moon["parts"]["kala"]["ayana"] <= 61
+
+
 def test_a_retrograde_planet_opposite_the_sun_moves_strongest(exact):
     # Jupiter was a few days past opposition; Saturn was close to the Sun.
     strong = {row["planet"]: row["cheshta"] for row in exact["shadbala"]}
@@ -283,6 +289,18 @@ def moment(ascendant="Aries", **signs):
     now = datetime(2000, 1, 1, tzinfo=timezone.utc)
     chart = Chart(at, dict.fromkeys(at, 1.0), SIGNS.index(ascendant) * 30 + 15.0)
     return Moment(now, chart, dict.fromkeys(at, 0.0), 0.0, 24.0, 23.4, None, LunarMonth(now, now, 0.0, 30.0))
+
+
+@pytest.mark.parametrize("sign, years, signs", [
+    # One planet in each sign and both signs dual, so the longer count wins whatever the planets' degrees.
+    ("Scorpio", 10, {"Mars": "Virgo", "Ketu": "Gemini"}), ("Scorpio", 10, {"Mars": "Gemini", "Ketu": "Virgo"}),
+    # Company beats a longer count, and a fixed sign beats a movable one.
+    ("Scorpio", 7, {"Mars": "Virgo", "Ketu": "Gemini", "Sun": "Gemini"}),
+    ("Scorpio", 3, {"Mars": "Libra", "Ketu": "Aquarius"}),
+])
+def test_scorpio_counts_to_its_stronger_lord(sign, years, signs):
+    apart_from_lords = dict.fromkeys((*PLANETS, "Rahu"), "Pisces")
+    assert _chara_years(moment(**(apart_from_lords | signs)), SIGNS.index(sign)) == years
 
 
 def status(rule, m):
