@@ -56,6 +56,10 @@ Start local PostgreSQL:
 docker compose -f infra/docker-compose.yml up -d
 ```
 
+### Run the web app with sign-in
+
+Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in the sign-in provider's issuer, client ID and secret. Any OpenID Connect provider works if its ID tokens are signed with RS256 and carry a verified email. In the API, set `ASTRO_AUTH_AUDIENCE` to the same client ID. Without a provider, the pages say that sign-in is not set up.
+
 ## Current implementation status
 
 Initial foundation scaffold:
@@ -65,7 +69,7 @@ Initial foundation scaffold:
 - Local PostgreSQL container definition.
 - Product, feature and development documentation.
 
-The API can check sign-in tokens and save birth profiles, but the web app is not connected to it yet. A first calculation and prediction engine runs in the API with draft Parāśari and KP rules and combines their conclusions. Saved predictions, Praśna, AI answers, payments and paid reports are not yet implemented. Placeholder UI must not be presented as a real personalised prediction.
+The API can check sign-in tokens and save birth profiles, and the web app uses it for sign-in, birth details and saved readings. A first calculation and prediction engine runs in the API with draft Parāśari and KP rules and combines their conclusions. Praśna, AI answers, payments and paid reports are not yet implemented. Placeholder UI must not be presented as a real personalised prediction.
 
 ## Product and technical source of truth
 
@@ -113,4 +117,4 @@ The API now includes provider-neutral OIDC bearer-token verification and authent
 - `POST /api/v1/birth-profiles`
 - `PATCH /api/v1/birth-profiles/{profile_id}`
 
-Configure `ASTRO_AUTH_ISSUER`, `ASTRO_AUTH_AUDIENCE`, and `ASTRO_AUTH_JWKS_URL` in `services/api/.env`. See [API setup and security notes](services/api/README.md). No development identity header is enabled. The frontend sign-in/session integration remains pending the identity-provider configuration.
+Configure `ASTRO_AUTH_ISSUER`, `ASTRO_AUTH_AUDIENCE`, and `ASTRO_AUTH_JWKS_URL` in `services/api/.env`. See [API setup and security notes](services/api/README.md). No development identity header is enabled.

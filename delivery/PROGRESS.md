@@ -19,9 +19,9 @@ This is the task list and the only record of what is done. For where work stoppe
 |---|---|---|---|
 | Foundation | Existing scaffold | None | 6 of 6 |
 | M0 | Decisions and rights | None | 2 of 8 |
-| M1 | Repaired data model | M1.1 first | 0 of 9 |
+| M1 | Repaired data model | M1.1 first | 1 of 9 |
 | M2 | A person can sign up and save birth details | M1 | 0 of 7 |
-| M3 | A tested birth chart | M1, M0.4 | 2 of 8 |
+| M3 | A tested birth chart | M1, M0.4 | 3 of 8 |
 | M4 | A published set of approved rules | M1, M0.5, M0.6 | 0 of 6 |
 | M5 | Parāśari conclusion | M3, M4 | 3 of 5 |
 | M6 | KP conclusion | M5, M0.7 | 1 of 4 |
@@ -56,11 +56,11 @@ M2, M3 and M4 can run in parallel. So can M6 and M7. The rights and reviewer tas
 
 Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.md).
 
-- [ ] M1.1 Rewrite migration `0001` as explicit operations. Done when: schema dumps before and after match, and CI upgrades an empty database and finds no model differences.
+- [x] M1.1 Rewrite migration `0001` as explicit operations. Done when: schema dumps before and after match, and CI upgrades an empty database and finds no model differences.
 - [ ] M1.2 Add workspace-scoped foreign keys and row-level security with a limited app role. Done when: tests using that role cannot read, write or link another account's records.
-- [ ] M1.3 Add birth profile versions. Done when: an edit creates a version and old calculations keep theirs.
-- [ ] M1.4 Add calculation status, errors and a defined `request_hash`. Done when: three systems can calculate the same birth, retries reuse one run, and failures are stored.
-- [ ] M1.5 Write the deletion policy and build erasure. Done when: a test finds no birth details left after deleting a person or an account. **Owner** gets legal advice on retention.
+- [~] M1.3 Add birth profile versions. Done when: an edit creates a version and old calculations keep theirs. Each reading keeps its own copy of the birth details; there is no separate version list.
+- [~] M1.4 Add calculation status, errors and a defined `request_hash`. Done when: three systems can calculate the same birth, retries reuse one run, and failures are stored. Finished readings are saved in one `readings` table and retries reuse them; the older calculation tables are unchanged.
+- [~] M1.5 Write the deletion policy and build erasure. Done when: a test finds no birth details left after deleting a person or an account. **Owner** gets legal advice on retention. Deleting a person removes their birth details and readings; deleting an account is not built.
 - [ ] M1.6 Protect finished calculations, published releases and calculation profiles from changes; remove hidden defaults. Done when: update attempts fail in tests.
 - [ ] M1.7 Add value checks and the needed indexes. Done when: every invalid example in the review is refused.
 - [ ] M1.8 Add questions, revisions, consolidated predictions and members, and extend interpretations and charts. Done when: a stored three-system example, including one abstention, can be read back.
@@ -68,11 +68,11 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 
 ## M2: Sign-up and birth details
 
-- [ ] M2.1 Choose and connect a sign-in provider. **Owner** creates the account. Done when: a person can sign in and out in the web app.
-- [~] M2.2 Choose a place search provider and connect it. Done when: a place returns coordinates and timezone, with a clear failure state. Offline search works in the API; the web app does not use it yet.
+- [~] M2.1 Choose and connect a sign-in provider. **Owner** creates the account. Done when: a person can sign in and out in the web app. The web app works with any standard provider and was tested with a stand-in; a real one is not chosen.
+- [~] M2.2 Choose a place search provider and connect it. Done when: a place returns coordinates and timezone, with a clear failure state. Built and used by the birth details page. Offline, so no provider or cost; the owner has not confirmed the choice.
 - [ ] M2.3 Build onboarding: language, notice and consent. Done when: consent is stored with its notice version and can be withdrawn.
-- [~] M2.4 Build the birth details screen, with adults-only and future-date checks and whose profile it is. Done when: exact, approximate, unknown, ambiguous and under-18 cases are tested. The prediction preview has the age and date checks; saved profiles and the screen do not.
-- [ ] M2.5 Confirm the resolved place and time before saving. Done when: the person sees and accepts both.
+- [~] M2.4 Build the birth details screen, with adults-only and future-date checks and whose profile it is. Done when: exact, approximate, unknown, ambiguous and under-18 cases are tested. Built. Each case was tried in a browser or an API test, but the browser script is not in the repository (M2.7).
+- [~] M2.5 Confirm the resolved place and time before saving. Done when: the person sees and accepts both. The chosen place and its timezone are shown before saving; the converted time is not.
 - [ ] M2.6 Build privacy settings with export and deletion. Done when: both work from the web app.
 - [ ] M2.7 Add end-to-end tests for this journey. Done when: they run in CI.
 
@@ -85,7 +85,7 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 - [ ] M3.5 Store chart facts with availability and provenance. Done when: conflicting facts are refused and equal inputs give equal hashes.
 - [~] M3.6 Add D9. Done when: reference charts pass. Built and tested against the source text; independent D9 charts are still needed.
 - [~] M3.7 Add Vimśottarī periods. Done when: reference dates and boundaries pass. Built and tested for sequence and length; independent dates are still needed.
-- [ ] M3.8 Add the calculation API and a simple chart page. Done when: a saved profile shows its real chart.
+- [x] M3.8 Add the calculation API and a simple chart page. Done when: a saved profile shows its real chart.
 
 ## M4: Approved rules
 
@@ -124,8 +124,8 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 - [ ] M8.2 Add the AI explanation with citation checks. Done when: invented citations, hidden disagreement and probabilities are refused, and an outage still shows the prediction.
 - [ ] M8.3 Add question classification and declining. Done when: unsupported and high-stakes questions are declined in tests.
 - [ ] M8.4 Build Ask Astro. Done when: a career question gives one consolidated answer end to end.
-- [ ] M8.5 Build Astrology Details. Done when: each system's conclusion, settings and sources are shown, including why one abstained.
-- [ ] M8.6 Add history, saving and feedback. Done when: past answers stay unchanged after a new release.
+- [~] M8.5 Build Astrology Details. Done when: each system's conclusion, settings and sources are shown, including why one abstained. The reading page shows all but the settings.
+- [~] M8.6 Add history, saving and feedback. Done when: past answers stay unchanged after a new release. Saving and history work; feedback does not exist.
 - [ ] M8.7 Add logs, cost and failure tracking without personal data. Done when: a test finds none in the logs.
 
 ## M9: Paid plan and report

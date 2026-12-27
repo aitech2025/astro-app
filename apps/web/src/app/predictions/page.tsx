@@ -1,3 +1,31 @@
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
-export default function Predictions(){return <AppShell><h1 className="text-3xl font-semibold">Predictions</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">Explore career, relationships, family and personal growth. Personal predictions will be enabled after your birth profile and calculation foundation are connected.</p><div className="mt-8 grid gap-4 sm:grid-cols-2">{["Career & work","Love & relationships","Family & home","Learning & growth"].map(x=><article key={x} className="rounded-2xl border bg-white p-6"><h2 className="font-semibold">{x}</h2><p className="mt-2 text-sm text-slate-500">Personalised insights are part of the upcoming foundation milestones.</p><p className="mt-5 text-xs text-slate-400">Not yet enabled</p></article>)}</div></AppShell>;}
+import { Problem, primary } from "@/components/notices";
+import { read } from "@/lib/api";
+import type { ReadingSummary } from "@/lib/types";
+import { dateText, outcomeText } from "@/lib/words";
+
+export default async function Predictions() {
+  const readings = await read<ReadingSummary[]>("readings");
+  if (readings.status !== "ok") return <Problem title="Predictions" status={readings.status} />;
+  return (
+    <AppShell>
+      <h1 className="text-3xl font-semibold">Saved readings</h1>
+      {readings.data.length === 0 && (
+        <><p className="mt-4 text-sm text-slate-600">Your readings will be kept here.</p>
+          <Link href="/profile" className={`${primary} mt-6`}>Go to birth profiles</Link></>
+      )}
+      <ul className="mt-6 max-w-3xl space-y-3">
+        {readings.data.map((r) => (
+          <li key={r.id}>
+            <Link href={`/readings/${r.id}`} className="block rounded-2xl border bg-white p-5 hover:border-amber-600">
+              <span className="flex flex-wrap items-baseline justify-between gap-2"><span className="break-words font-semibold">{r.display_name}</span>
+                <span className="text-xs text-slate-500">{dateText(r.created_at)}</span></span>
+              <span className="mt-2 block text-sm first-letter:uppercase text-slate-600">{r.outcomes.map((o) => `${o.topic}: ${outcomeText(o.outcome).toLowerCase()}`).join(" · ")}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </AppShell>
+  );
+}

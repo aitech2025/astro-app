@@ -16,10 +16,10 @@ API docs: http://localhost:8000/api/v1/docs
 
 ## Authentication
 
-Protected endpoints use OAuth 2.0/OIDC bearer access tokens. Configure:
+Protected endpoints use OIDC bearer tokens. The web app sends the ID token, because it always carries the email. Configure:
 
 - `ASTRO_AUTH_ISSUER`: exact issuer URL from provider discovery metadata.
-- `ASTRO_AUTH_AUDIENCE`: API audience expected in the access token.
+- `ASTRO_AUTH_AUDIENCE`: audience expected in the token. For the web app, this is its client ID.
 - `ASTRO_AUTH_JWKS_URL`: provider JWKS endpoint.
 
 The API currently accepts RS256 JWTs with valid issuer, audience, expiry, issued-at and subject claims, plus a verified email claim. Configure the identity provider to issue these claims to the API audience. No local development identity header or client-supplied user ID is supported.
@@ -32,6 +32,9 @@ On the first authenticated request, Astro provisions a user and a personal works
 - `GET /api/v1/birth-profiles` — list birth profiles in the caller's personal workspace.
 - `POST /api/v1/birth-profiles` — create the caller's own birth profile.
 - `PATCH /api/v1/birth-profiles/{profile_id}` — replace editable fields on a profile in the caller's workspace.
+- `DELETE /api/v1/birth-profiles/{profile_id}` — delete the person, their birth details and their readings.
+- `POST /api/v1/birth-profiles/{profile_id}/readings` — calculate and save today's reading; asking again the same day returns the same one.
+- `GET /api/v1/readings` and `GET /api/v1/readings/{reading_id}` — saved readings. They never change, even if the profile is edited.
 
 All profile queries are scoped to the authenticated account's workspace. Do not add endpoints that accept a workspace ID as an authorization substitute.
 

@@ -43,7 +43,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -e ".[dev]"
         working-directory: services/api
-      - run: alembic upgrade head
+      - run: alembic upgrade head && alembic check
         working-directory: services/api
       - run: pytest
         working-directory: services/api

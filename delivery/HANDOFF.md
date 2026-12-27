@@ -5,15 +5,16 @@ This is the project's memory between work sessions. Read it first when resuming.
 ## Now
 
 **Updated:** 2026-12-27
-**State:** The engine works from birth details to a draft reading. Parāśari and KP answer separately and are then combined. It does not save anything, and the web app does not use it yet.
+**State:** A signed-in person can enter birth details, get a draft reading from Parāśari and KP, save it, reopen it and delete it. No sign-in provider or hosting is set up, so nobody outside development can use it yet.
 **In progress:** Nothing half-finished. Tasks marked `[~]` in PROGRESS.md say what each still needs.
-**Next task:** M1.1, rewrite migration `0001`, then M1.4 so that calculations can be saved.
-**Try it:** see "Prediction engine" in `services/api/README.md`.
+**Next task:** once the owner picks a sign-in provider, finish M2.1. Until then, M1.2: keep accounts apart in the database itself.
+**Try it:** see "Run the web app" in the root README, and "Prediction engine" in `services/api/README.md`.
 
 **Waiting on the owner**
 1. M0.5: name a Parāśari and a KP reviewer. The 95 and 11 draft rules, the settings and the way rules become a conclusion all need approval before real users see predictions.
 2. M0.2: whether the KP book's full text may stay in this public repository. Its method may be used.
-3. M0.3: confirm career as the launch topic. Money was added as a second draft topic because the same source covers it.
+3. M2.1: choose a sign-in provider and hosting. Before real people use it, M2.3 (consent notice) and M1.2 must also be done.
+4. M0.3: confirm career as the launch topic. Money was added as a second draft topic because the same source covers it.
 
 ## To resume
 
@@ -44,11 +45,13 @@ Add new rows at the bottom. To change a decision, add a row that replaces it.
 | 2026-12-27 | Draft rules run only when `ASTRO_ALLOW_DRAFT_RULES` is on, or in the command-line report | Engineering choice | [API notes](../services/api/README.md) |
 | 2026-12-27 | The KP book may be used. Rules are in our own words with page references and quote nothing | Owner confirmed access; wording rule is an engineering choice | [KP rules](../services/api/app/rule_packs/kp-astrology-for-beginners.json) |
 | 2026-12-27 | Cast KP cusps with Placidus, Krishnamurti ayanamsha and geocentric latitude, as the book does | Engineering choice; reviewer to confirm | [KP module](../services/api/app/domains/interpretation/systems/kp.py) |
+| 2026-12-27 | Save each reading as one unchangeable record with its own copy of the birth details. Split it into the calculation and interpretation tables only when something needs to query them | Engineering choice | [Model](../services/api/app/db/models.py) |
+| 2026-12-27 | Sign in through any OpenID Connect provider. The web server keeps the token in a cookie that scripts cannot read, and passes requests to the API | Engineering choice; owner picks the provider | [Sign-in code](../apps/web/src/lib/oidc.ts) |
 | 2026-12-27 | Leave out source statements on health, death, children, caste, sexuality and appearance | Engineering choice; reviewer to confirm | Rule pack note |
 
 ## Things learned
 
-- `0001` builds from the current models, so any new table breaks empty databases until M1.1 is done.
+- `0001` now lists its own operations and gives the same schema as before. Add tables only in new migrations.
 - The local and CI database user is a superuser. It bypasses row-level security, so isolation tests need a separate role.
 - The 252 rules in the classical library are research notes. They do not fit the rule schema, and none mentions a career or profession.
 - Parāśari and KP agreeing is not independent confirmation. Never show agreement as a probability.
@@ -67,6 +70,7 @@ One line per session, newest first.
 
 | Date | Done | Result |
 |---|---|---|
+| 2026-12-27 | Fixed migration `0001`; added saved readings, sign-in, the birth details page and the reading page | 158 API tests pass; the full journey passed in Chromium with a stand-in sign-in provider. That browser script is not in the repository (M2.7) |
 | 2026-12-27 | Added KP, planet movements and one module per system | 144 tests pass; KP cusps match Swiss Ephemeris within 6 arcseconds |
 | 2026-12-27 | Built the first calculation and prediction engine | 122 tests pass; positions match Swiss Ephemeris within 6 arcseconds |
 | 2026-12-27 | Reviewed the data model on PostgreSQL 16; wrote the tracker and this file | Migration and 13 tests pass; 20 findings |

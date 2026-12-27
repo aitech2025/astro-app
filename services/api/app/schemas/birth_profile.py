@@ -1,5 +1,6 @@
 from datetime import date, time
 from enum import StrEnum
+from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -58,10 +59,20 @@ class BirthProfileCreate(BaseModel):
         return self
 
 
+Relationship = Literal["self", "family", "friend", "other"]
+
+
+class BirthProfileSave(BirthProfileCreate):
+    """Birth details to keep, with whose they are."""
+
+    relationship: Relationship
+
+
 class BirthProfileRead(BaseModel):
     id: str
     person_id: str
     display_name: str
+    relationship: str | None
     birth_date: date
     local_birth_time: time | None
     time_precision: TimePrecision
@@ -72,6 +83,5 @@ class BirthProfileRead(BaseModel):
     updated_at: str
 
 
-class BirthProfileUpdate(BirthProfileCreate):
+class BirthProfileUpdate(BirthProfileSave):
     """Full replacement of the editable birth-profile fields."""
-    pass

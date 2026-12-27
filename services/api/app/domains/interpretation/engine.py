@@ -17,16 +17,20 @@ from app.domains.interpretation.systems.base import TOPICS, BirthInput, Request,
 ENGINE_VERSION = "0.2.0"
 MAX_LATITUDE = 66.0
 
-__all__ = ["BirthInput", "UnsupportedPlace", "predict"]
+__all__ = ["BirthInput", "UnsupportedPlace", "check_place", "predict"]
 
 
 class UnsupportedPlace(ValueError):
     pass
 
 
-def predict(birth: BirthInput, as_of: datetime, allow_draft_rules: bool) -> dict[str, Any]:
-    if abs(birth.latitude) > MAX_LATITUDE:
+def check_place(latitude: float) -> None:
+    if abs(latitude) > MAX_LATITUDE:
         raise UnsupportedPlace("Birthplaces inside the polar circles are not supported yet.")
+
+
+def predict(birth: BirthInput, as_of: datetime, allow_draft_rules: bool) -> dict[str, Any]:
+    check_place(birth.latitude)
     stated = birth_window(birth.birth_date, birth.local_birth_time, birth.iana_timezone,
                           birth.dst_fold, 0).stated
     request = Request(birth, as_of, allow_draft_rules)

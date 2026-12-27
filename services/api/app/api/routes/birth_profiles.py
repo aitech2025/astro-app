@@ -1,29 +1,44 @@
-from datetime import datetime
 from uuid import UUID
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.api.birth_input import birth_input, calculate_for, check_birth, resolve_instant
+from app.api.routes.readings import ReadingRead, save_reading
 from app.core.auth import AccountContext, get_current_account
-from app.db.models import BirthProfile, Person
+from app.db.models import BirthProfile, Person, Workspace
 from app.db.session import get_db
-from app.domains.astronomy.birth_time import BirthTimeError, pinned_zone, resolve_local
-from app.schemas.birth_profile import BirthPlace, BirthProfileCreate, BirthProfileRead, BirthProfileUpdate
+from app.schemas.birth_profile import BirthPlace, BirthProfileRead, BirthProfileSave, BirthProfileUpdate
 
 router = APIRouter(prefix="/birth-profiles", tags=["birth profiles"])
 
-def _resolve_birth_instant(payload: BirthProfileCreate) -> datetime | None:
-    if payload.local_birth_time is None:
-        return None
-    local = datetime.combine(payload.birth_date, payload.local_birth_time)
-    try:
-        return resolve_local(local, pinned_zone(payload.place.iana_timezone), payload.dst_fold)
-    except BirthTimeError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+def _owned(db: Session, account: AccountContext, profile_id: UUID) -> tuple[Person, BirthProfile]:
+    row = db.execute(
+        select(Person, BirthProfile).join(BirthProfile, BirthProfile.person_id == Person.id)
+        .where(BirthProfile.id == profile_id, BirthProfile.workspace_id == account.workspace.id,
+               Person.workspace_id == account.workspace.id, Person.archived_at.is_(None))
+    ).first()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Birth profile not found.")
+    return row
+
+def _check_only_self(db: Session, account: AccountContext, payload: BirthProfileSave, person_id: UUID | None = None) -> None:
+    """One profile per account can be the account holder's own. The lock stops two saves racing."""
+    if payload.relationship != "self":
+        return
+    db.execute(select(Workspace.id).where(Workspace.id == account.workspace.id).with_for_update())
+    taken = select(Person.id).where(
+        Person.workspace_id == account.workspace.id, Person.relationship_label == "self", Person.archived_at.is_(None))
+    if person_id:
+        # A profile saved as "self" before this rule stays editable.
+        if person_id in db.scalars(taken).all():
+            return
+    if db.scalar(taken.limit(1)):
+        raise HTTPException(status_code=409, detail="You already have a profile for yourself. Edit it, or choose who this one is for.")
 
 def _serialize(person: Person, profile: BirthProfile) -> BirthProfileRead:
     return BirthProfileRead(
-        id=str(profile.id), person_id=str(person.id), display_name=person.display_name,
+        id=str(profile.id), person_id=str(person.id), display_name=person.display_name, relationship=person.relationship_label,
         birth_date=profile.birth_date, local_birth_time=profile.local_birth_time,
         time_precision=profile.time_precision, time_uncertainty_minutes=profile.time_uncertainty_minutes,
         dst_fold=profile.dst_fold,
@@ -41,9 +56,11 @@ def list_birth_profiles(account: AccountContext = Depends(get_current_account), 
     return [_serialize(person, profile) for person, profile in rows]
 
 @router.post("", response_model=BirthProfileRead, status_code=status.HTTP_201_CREATED)
-def create_birth_profile(payload: BirthProfileCreate, account: AccountContext = Depends(get_current_account), db: Session = Depends(get_db)):
-    instant = _resolve_birth_instant(payload)
-    person = Person(workspace_id=account.workspace.id, created_by=account.user.id, display_name=payload.display_name, relationship_label="self")
+def create_birth_profile(payload: BirthProfileSave, account: AccountContext = Depends(get_current_account), db: Session = Depends(get_db)):
+    check_birth(payload)
+    instant = resolve_instant(payload)
+    _check_only_self(db, account, payload)
+    person = Person(workspace_id=account.workspace.id, created_by=account.user.id, display_name=payload.display_name, relationship_label=payload.relationship)
     db.add(person)
     db.flush()
     profile = BirthProfile(
@@ -62,14 +79,11 @@ def create_birth_profile(payload: BirthProfileCreate, account: AccountContext = 
 
 @router.patch("/{profile_id}", response_model=BirthProfileRead)
 def update_birth_profile(profile_id: UUID, payload: BirthProfileUpdate, account: AccountContext = Depends(get_current_account), db: Session = Depends(get_db)):
-    row = db.execute(
-        select(Person, BirthProfile).join(BirthProfile, BirthProfile.person_id == Person.id)
-        .where(BirthProfile.id == profile_id, BirthProfile.workspace_id == account.workspace.id, Person.workspace_id == account.workspace.id)
-    ).first()
-    if row is None:
-        raise HTTPException(status_code=404, detail="Birth profile not found.")
-    person, profile = row
-    instant = _resolve_birth_instant(payload)
+    person, profile = _owned(db, account, profile_id)
+    check_birth(payload)
+    instant = resolve_instant(payload)
+    _check_only_self(db, account, payload, person.id)
+    person.relationship_label = payload.relationship
     person.display_name = payload.display_name
     profile.birth_date = payload.birth_date
     profile.local_birth_time = payload.local_birth_time
@@ -86,3 +100,20 @@ def update_birth_profile(profile_id: UUID, payload: BirthProfileUpdate, account:
     db.refresh(person)
     db.refresh(profile)
     return _serialize(person, profile)
+
+@router.delete("/{profile_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_birth_profile(profile_id: UUID, account: AccountContext = Depends(get_current_account), db: Session = Depends(get_db)):
+    """Delete the person, their birth details and every saved reading."""
+    person, _ = _owned(db, account, profile_id)
+    db.delete(person)
+    db.commit()
+
+@router.post("/{profile_id}/readings", response_model=ReadingRead, status_code=status.HTTP_201_CREATED)
+def create_reading(profile_id: UUID, response: Response, account: AccountContext = Depends(get_current_account), db: Session = Depends(get_db)):
+    """Calculate today's reading and keep it. Asking again on the same day returns the same one."""
+    person, profile = _owned(db, account, profile_id)
+    result = calculate_for(birth_input(profile))
+    reading, created = save_reading(db, person, profile, result)
+    if not created:
+        response.status_code = status.HTTP_200_OK
+    return ReadingRead.of(reading)
