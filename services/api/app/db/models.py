@@ -70,6 +70,7 @@ class BirthProfile(Base):
     local_birth_time: Mapped[time | None] = mapped_column(Time)
     time_precision: Mapped[str] = mapped_column(String(16), nullable=False)
     time_uncertainty_minutes: Mapped[int | None] = mapped_column(Integer)
+    dst_fold: Mapped[int | None] = mapped_column(Integer)
     place_label: Mapped[str] = mapped_column(String(160), nullable=False)
     latitude: Mapped[float] = mapped_column(Float, nullable=False)
     longitude: Mapped[float] = mapped_column(Float, nullable=False)
