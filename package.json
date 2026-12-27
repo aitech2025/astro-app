@@ -1,0 +1,1 @@
+{"name":"astro-platform","version":"0.1.0","private":true,"workspaces":["apps/*"],"scripts":{"dev:web":"npm --workspace @astro/web run dev","build:web":"npm --workspace @astro/web run build","typecheck:web":"npm --workspace @astro/web run typecheck"},"engines":{"node":">=20.0.0"}}
