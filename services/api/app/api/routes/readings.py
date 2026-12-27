@@ -1,4 +1,7 @@
-"""Saved readings. Each keeps the birth details and engine result it was made with, and never changes."""
+"""Saved readings. Each keeps the birth details and engine result it was made with, and never changes.
+
+The stored result says how each method answered. What is sent to the app does not.
+"""
 import hashlib
 import json
 from datetime import datetime
@@ -15,6 +18,7 @@ from app.api.birth_input import birth_snapshot
 from app.core.auth import AccountContext, get_current_account
 from app.db.models import BirthProfile, Person, Reading
 from app.db.session import get_db
+from app.domains.interpretation.summary import for_consumer
 
 router = APIRouter(prefix="/readings", tags=["readings"])
 
@@ -42,7 +46,7 @@ class ReadingRead(BaseModel):
     @classmethod
     def of(cls, reading: Reading) -> "ReadingRead":
         return cls(id=reading.id, person_id=reading.person_id, created_at=reading.created_at,
-                   birth=reading.birth_snapshot, result=reading.result)
+                   birth=reading.birth_snapshot, result=for_consumer(reading.result))
 
 
 def save_reading(db: Session, person: Person, profile: BirthProfile,

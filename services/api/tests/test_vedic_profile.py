@@ -11,7 +11,7 @@ import pytest
 
 from app.domains.astronomy.chart import SIGNS, Chart
 from app.domains.astronomy.ephemeris import PLANETS, saturn_signs, sky_at
-from app.domains.interpretation.systems.base import BirthInput
+from app.domains.astronomy.birth import BirthInput
 from app.domains.profile import yogas
 from app.domains.profile.dashas import UnknownPeriod, _chara_years, current, expand
 from app.domains.profile.moment import LunarMonth, Moment

@@ -58,6 +58,8 @@ def _direction(rules: list[Rule]) -> str:
 
 def evaluate(pack: RulePack, charts: list[Chart], topic: Topic, time_known: bool) -> TopicResult:
     rules = [r for r in pack.rules if topic in r.topics]
+    if not rules:
+        return TopicResult("abstained", "topic_not_covered", ())
     outcomes = {r.rule_id: [_outcome(r, chart) for chart in charts] for r in rules}
     findings = []
     for rule in rules:

@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 ORDER = (("Ketu", 7), ("Venus", 20), ("Sun", 6), ("Moon", 10), ("Mars", 7),
          ("Rahu", 18), ("Jupiter", 16), ("Saturn", 19), ("Mercury", 17))
 CYCLE_YEARS = 120
+YEAR_DAYS = 365.25
 _ARC = 360 / 27
 
 

@@ -1,4 +1,7 @@
+import copy
 import itertools
+import json
+import re
 from datetime import date, datetime, time, timezone
 from pathlib import Path
 
@@ -10,18 +13,25 @@ from pydantic import ValidationError
 from app.api.birth_input import check_adult
 from app.core.auth import get_current_account
 from app.core.config import settings
+from app.domains.astronomy.birth import BirthInput, UnsupportedPlace
 from app.domains.astronomy.chart import Chart
+from app.domains.interpretation import engine
 from app.domains.interpretation.consolidation import consolidate
-from app.domains.interpretation.engine import BirthInput, UnsupportedPlace, predict
 from app.domains.interpretation.evaluator import evaluate
-from app.domains.interpretation.report import render
+from app.domains.interpretation.report import render, render_evidence
 from app.domains.interpretation.rules import RulePack, load_pack
 from app.domains.places.search import search_places
+from app.domains.interpretation.summary import for_consumer, summarise
+from app.domains.profile.moving import planets_on
+from app.domains.profile.profile import build_profile
 from app.main import app
+from tests.engines import predict
 
 PACK = load_pack("parashari-brihat-jataka")
 REPOSITORY = Path(__file__).resolve().parents[3]
 AS_OF = datetime(2026, 12, 27, tzinfo=timezone.utc)
+# The three methods, their books and their technical terms.
+METHOD_WORDS = re.compile(r"par[aā][sś][aā]r|\bKP\b|krishnamurti|pra[sś]h?na|jataka|for beginners|sub.lord|\bsystem", re.I)
 BODIES = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn")
 
 
@@ -158,8 +168,55 @@ def test_polar_birthplace_is_refused():
 @pytest.mark.parametrize("allow", [True, False])
 @pytest.mark.parametrize("details", [birth(), birth(None, "unknown"), birth(time(12), "rounded")])
 def test_report_renders_and_makes_no_accuracy_claim(details, allow):
-    text = render("Sample", "1 January 1990", "Hyderabad", predict(details, AS_OF, allow))
-    assert "Draft" in text and "None" not in text and "%" not in text
+    for write in (render, render_evidence):
+        text = write("Sample", "1 January 1990", "Hyderabad", predict(details, AS_OF, allow))
+        assert "Draft" in text and "None" not in text and "%" not in text
+
+
+@pytest.mark.parametrize("allow", [True, False])
+@pytest.mark.parametrize("details", [birth(), birth(None, "unknown"), birth(time(12), "approximate", 90)])
+def test_people_never_see_which_methods_were_used(details, allow):
+    result = predict(details, AS_OF, allow)
+    for shown in (json.dumps(for_consumer(result), ensure_ascii=False), render("Sample", "", "", result)):
+        assert not METHOD_WORDS.search(shown), METHOD_WORDS.search(shown)
+
+
+def test_a_reading_saved_by_an_earlier_engine_is_shown_the_same_way():
+    result = predict(birth(), AS_OF, True)
+    old = {k: v for k, v in result.items() if k not in ("consumer", "calculation")}
+    assert for_consumer(old) == summarise(old) == result["consumer"]
+
+
+def test_the_summary_covers_both_sides_and_adds_nothing():
+    result = predict(birth(), AS_OF, True)
+    told = result["consumer"]
+    known = {f["text"] for p in result["predictions"] for s in p["systems"] for f in s["findings"]
+             if f["status"] == "applied"}
+    shown = {p["text"] for a in told["areas"] for p in a["points"]} | {t for a in told["areas"] for t in a["themes"]}
+    assert shown == known
+    career = told["areas"][0]
+    assert (career["outcome"], {p["kind"] for p in career["points"]}) == ("mixed", {"favourable", "cautionary"})
+    assert any(line.startswith("In favour: ") for line in told["summary"])
+    assert any(line.startswith("Take care: ") for line in told["summary"])
+
+
+def test_the_summary_says_when_the_birth_time_is_missing():
+    told = predict(birth(None, "unknown"), AS_OF, True)["consumer"]
+    assert told["summary"] == ["Predictions need a more exact time of birth."]
+    assert {(a["outcome"], a["answer"]) for a in told["areas"]} == {(None, "This needs the time of birth.")}
+    off = predict(birth(), AS_OF, False)["consumer"]
+    assert (off["predictions_available"], off["areas"], off["summary"]) == (False, [], [])
+
+
+def test_predictions_rest_on_the_saved_calculation_alone():
+    profile = build_profile(birth(), "Hyderabad", True)
+    result = engine.predict(profile, planets_on(AS_OF), AS_OF, True)
+    assert result["calculation"]["output_hash"] == profile["output_hash"]
+    moved = copy.deepcopy(profile)
+    moved["candidates"]["moments"][0]["ascendant"] += 30
+    changed = engine.predict(moved, planets_on(AS_OF), AS_OF, True)
+    assert changed["systems"]["parashari"]["chart"]["rising_sign"] == "Aries"
+    assert changed["systems"]["kp"] == result["systems"]["kp"]
 
 
 def test_place_search():
@@ -193,7 +250,7 @@ def test_api_preview_and_places():
         client = TestClient(app)
         reply = client.post("/api/v1/predictions/preview", json=PAYLOAD)
         assert reply.status_code == 200
-        assert reply.json()["result"]["systems"]["parashari"]["chart"]["rising_sign"] == "Pisces"
+        assert reply.json()["result"]["chart"]["rising_sign"] == "Pisces" and not METHOD_WORDS.search(reply.text)
         assert client.get("/api/v1/places", params={"q": "Pune"}).json()[0]["iana_timezone"] == "Asia/Kolkata"
         child = client.post("/api/v1/predictions/preview", json=PAYLOAD | {"birth_date": "2020-01-01"})
         old = client.post("/api/v1/predictions/preview", json=PAYLOAD | {"birth_date": "1850-01-01"})

@@ -98,7 +98,7 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 - [ ] M4.3 Add release membership, source passages and strict evidence links. Done when: draft, wrong-system and out-of-release rules are refused.
 - [ ] M4.4 Build the review steps from draft to published. Done when: skipped steps are refused and approvals are recorded.
 - [ ] M4.5 Build releases that cannot change. Done when: a checksum confirms contents and edits fail.
-- [~] M4.6 Write and approve the Parāśari career rules. Done when: the named reviewer approves rules, positive and negative examples, and how they become a conclusion. 95 draft rules written for career, money and character.
+- [~] M4.6 Write and approve the Parāśari career rules. Done when: the named reviewer approves rules, positive and negative examples, and how they become a conclusion. 128 draft rules written for career, money, home life, learning, getting on with others, and character.
 
 ## M5: Parāśari
 
@@ -106,7 +106,7 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 - [x] M5.2 Build the condition checker. Done when: unknown operators and facts are refused.
 - [~] M5.3 Build the Parāśari evaluator with evidence, exceptions and abstention. Done when: approved examples pass. Works with draft rules.
 - [x] M5.4 Build the prediction result. Done when: every factor links to evidence and the same input gives the same result.
-- [~] M5.5 Add an internal view of one Parāśari prediction. Done when: a reviewer can trace it to its sources. Command-line report only.
+- [~] M5.5 Add an internal view of one Parāśari prediction. Done when: a reviewer can trace it to its sources. Command-line report only (`--evidence`).
 
 ## M6: KP
 
@@ -128,7 +128,7 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 - [ ] M8.2 Add the AI explanation with citation checks. Done when: invented citations, hidden disagreement and probabilities are refused, and an outage still shows the prediction.
 - [ ] M8.3 Add question classification and declining. Done when: unsupported and high-stakes questions are declined in tests.
 - [ ] M8.4 Build Ask Astro. Done when: a career question gives one consolidated answer end to end.
-- [~] M8.5 Build Astrology Details. Done when: each system's conclusion, settings and sources are shown, including why one abstained. The reading page shows all but the settings.
+- [~] M8.5 Build the evidence view for reviewers. Done when: each system's conclusion, settings and sources are shown, including why one abstained. The owner decided that users do not see this. Command-line report only; the stored reading has it all.
 - [~] M8.6 Add history, saving and feedback. Done when: past answers stay unchanged after a new release. Saving and history work; feedback does not exist.
 - [ ] M8.7 Add logs, cost and failure tracking without personal data. Done when: a test finds none in the logs.
 

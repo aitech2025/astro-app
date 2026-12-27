@@ -4,7 +4,7 @@ from datetime import date, datetime, timedelta
 from typing import Any
 
 from app.domains.astronomy.birth_time import BirthWindow
-from app.domains.astronomy.chart import NAKSHATRAS, SIGNS, house_from, nakshatra_of, sign_of
+from app.domains.astronomy.chart import NAKSHATRAS, SIGNS, Chart, charts_from, house_from, nakshatra_of, sign_of
 from app.domains.astronomy.ephemeris import SUPPORTED_YEARS, saturn_signs, sky_at, sun_reaches
 from app.domains.astronomy.vimshottari import CYCLE_YEARS, ORDER
 from app.domains.profile.moment import Moment, moments
@@ -43,6 +43,11 @@ def _placed(name: str, longitude: float, speed: float, rising: int | None) -> di
     return {"name": name, "sign": SIGNS[sign], "longitude": round(longitude, 6), "degree": round(longitude % 30, 6),
             "nakshatra": NAKSHATRAS[star], "nakshatra_pada": pada, "retrograde": speed < 0,
             "house": None if rising is None else house_from(rising, sign)}
+
+
+def planets_on(at: datetime) -> Chart:
+    """Where the planets are at a moment. Its ascendant means nothing, because no place is given."""
+    return charts_from(sky_at((at,), 0.0, 0.0))[0]
 
 
 def transits(profile: dict[str, Any], at: datetime) -> dict[str, Any]:

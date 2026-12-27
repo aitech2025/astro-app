@@ -5,14 +5,14 @@ This is the project's memory between work sessions. Read it first when resuming.
 ## Now
 
 **Updated:** 2026-12-27
-**State:** A signed-in person can enter birth details, get a draft reading from Parāśari and KP, save it, reopen it and delete it. They can also open a complete Vedic profile with drawn charts ([how](../architecture/VEDIC-PROFILE.md)). The app is hosted as a private test on Vercel with a Supabase database ([hosting](../infra/HOSTING.md)), but nobody can sign in there until the Google client exists.
+**State:** Two engines run in a row. The calculation engine makes the saved Vedic profile. The prediction engine reads that profile, asks each method separately, and writes one summary covering career, money, home life, learning and getting on with others. Users never see which methods were used; the stored reading keeps the evidence. The app is hosted as a private test on Vercel with a Supabase database ([hosting](../infra/HOSTING.md)).
 **In progress:** Nothing half-finished. The web app was redesigned (M2.8); how the look works is in [UX-STRUCTURE.md](../ux/UX-STRUCTURE.md#in-the-web-app). Tasks marked `[~]` in PROGRESS.md say what each still needs.
 **Next task:** once the owner supplies the Google client ID and adds its secret in Vercel, set the ID, redeploy and test saving a reading there (M2.1). Until then, M1.2 (keep accounts apart in the database itself), which is needed before real users.
 **Hosted database:** has migration `0004` and the access rules for it ([steps](../infra/HOSTING.md)).
 **Try it:** see "Run the web app" in the root README, and "Prediction engine" and "Vedic profile" in `services/api/README.md`.
 
 **Waiting on the owner**
-1. M0.5: name a Parāśari and a KP reviewer. The 95 and 11 draft rules, the settings and the way rules become a conclusion all need approval before real users see predictions. The Vedic profile's conventions and 28 yoga and dosha rules need it too (M3.10).
+1. M0.5: name a Parāśari and a KP reviewer. The 128 and 11 draft rules, the settings and the way rules become a conclusion all need approval before real users see predictions. The Vedic profile's conventions and 28 yoga and dosha rules need it too (M3.10).
 2. M0.2: whether the KP book's full text may stay in this public repository. Its method may be used.
 3. M2.1: create the Google sign-in client. Before real people use it, M2.3 (consent notice) and M1.2 must also be done.
 4. M0.3: confirm career as the launch topic. Money was added as a second draft topic because the same source covers it.
@@ -53,6 +53,9 @@ Add new rows at the bottom. To change a decision, add a row that replaces it.
 | 2026-12-27 | Make the Vedic profile one saved, unchangeable record that other features read. Any change to birth details, settings or engine adds a new version | Owner's specification | [Vedic profile](../architecture/VEDIC-PROFILE.md) |
 | 2026-12-27 | Follow Parashara for charts, dignity and Shadbala in the profile. Ashtakavarga stays on Brihat Jataka, like the prediction engine | Engineering choice; reviewer to confirm | [Conventions](../architecture/VEDIC-PROFILE.md#conventions) |
 | 2026-12-27 | Give varna by Moon sign only, leave out the star-based caste grouping, and withhold gemstones | Engineering choice; reviewer to confirm | [Conventions](../architecture/VEDIC-PROFILE.md#conventions) |
+| 2026-12-27 | Do not show users which methods Astro uses. Names, rules, sources and KP tables stay in the stored data and the reviewer's report (`--evidence`); the API leaves them out | Owner asked; hiding the KP section of the Vedic profile is our reading of it | [Summary](../services/api/app/domains/interpretation/summary.py), [Policy 0.2](../product/CONSOLIDATED-PREDICTION-POLICY.md) |
+| 2026-12-27 | The prediction engine calculates nothing. It reads the charts for every possible birth moment from the saved profile | Owner asked for predictions to use the calculation engine's data | [Engine](../services/api/app/domains/interpretation/engine.py) |
+| 2026-12-27 | Predict home life, learning and getting on with others too, from Brihat Jataka 20 only. Statements on health, children, death and relationships stay out | Engineering choice; reviewer to confirm | [Rules](../services/api/app/rule_packs/parashari-brihat-jataka.json) |
 | 2026-12-27 | Add what a commercial report had and ours lacked, except its predictions, remedies and untraceable lucky lists. Outer planets, Western aspects, KP and Lal Kitab stay in their own sections | Owner asked for the additions; the limits are an engineering choice | [Not included](../architecture/VEDIC-PROFILE.md#not-included) |
 
 ## Things learned
@@ -80,6 +83,7 @@ One line per session, newest first.
 
 | Date | Done | Result |
 |---|---|---|
+| 2026-12-27 | Made the prediction engine read the saved profile; added one summary, three areas and 33 rules; removed method names from the app and API | 271 tests pass; career and money conclusions are the same as before for 48 invented births; journey and seven profile views passed in Chromium |
 | 2026-12-27 | Redesigned the web app and added motion (M2.8) | Type check and build pass; the journey from home page to reading passed in Chromium with a stand-in sign-in provider |
 | 2026-12-27 | Added Sade Sati, Yogini Dasha, house strength, yearly chart, transits, KP and other tables (engine 0.2.0); built the Vedic profile pages with drawn charts | 259 API tests pass; seven views checked in Chromium at phone and desktop widths for exact, approximate and unknown birth times |
 | 2026-12-27 | Compared a profile with a commercial report; fixed the Sun's Shadbala and a tie in Chara Dasha (engine 0.1.1) | 248 tests pass; every remaining difference in that chart has a known cause |

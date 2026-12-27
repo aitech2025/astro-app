@@ -16,7 +16,7 @@ from app.db.models import BirthProfile, VedicProfile
 from app.db.session import get_db
 from app.domains.profile.dashas import UnknownPeriod, current, expand
 from app.domains.profile.moving import transits, year_chart
-from app.domains.profile.profile import config_hash, input_hash, without_drafts
+from app.domains.profile.profile import config_hash, for_consumer, input_hash, without_drafts
 
 router = APIRouter(prefix="/vedic-profiles", tags=["vedic profiles"])
 
@@ -47,7 +47,7 @@ class VedicProfileRead(BaseModel):
     @classmethod
     def of(cls, saved: VedicProfile) -> "VedicProfileRead":
         return cls(id=saved.id, person_id=saved.person_id, created_at=saved.created_at, birth=saved.birth_snapshot,
-                   result=saved.result if settings.allow_draft_rules else without_drafts(saved.result),
+                   result=for_consumer(saved.result if settings.allow_draft_rules else without_drafts(saved.result)),
                    current_periods=current(saved.result["dashas"]["vimshottari"], datetime.now(timezone.utc)))
 
 

@@ -4,9 +4,10 @@ from typing import Any
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
 
-from app.api.birth_input import calculate
+from app.api.birth_input import preview
 from app.core.auth import AccountContext, get_current_account
 from app.domains.places.search import search_places
+from app.domains.interpretation.summary import for_consumer
 from app.schemas.birth_profile import BirthPlace, BirthProfileCreate
 
 router = APIRouter(tags=["predictions"])
@@ -31,4 +32,4 @@ def find_places(q: str = Query(min_length=2, max_length=100),
 @router.post("/predictions/preview", response_model=PredictionPreview)
 def preview_prediction(payload: BirthProfileCreate,
                        _: AccountContext = Depends(get_current_account)) -> PredictionPreview:
-    return PredictionPreview(display_name=payload.display_name, result=calculate(payload))
+    return PredictionPreview(display_name=payload.display_name, result=for_consumer(preview(payload)))

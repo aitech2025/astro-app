@@ -68,7 +68,7 @@ Use a five-destination mobile bottom navigation. Technical charting is not a pri
 - Supporting rule references and source citations.
 - Calculation settings, birth-time precision, evaluator version and knowledge release.
 - Plain-language glossary for technical terms.
-- Keep each system's analysis separately labelled, and state disagreements plainly.
+- Do not name the systems used, their rules or their sources to users. State it plainly when the signs disagree.
 - Do not expose unsupported internal confidence as certainty.
 
 ## Profile and settings
@@ -95,7 +95,7 @@ Consumer-first, editorial and reassuring. Clear hierarchy, readable cards, warm 
 
 ### In the web app
 - Colours and type are in `apps/web/tailwind.config.ts` and `globals.css`: pale sky background, white cards, dark ink, and marigold for the sun and the current choice. Teal, marigold and brick mark favourable, mixed and take care, always with words. The typeface is Anek, which also has Devanagari and Telugu versions for later.
-- Shared pieces are in `src/components/ui.tsx` and `tabs.tsx`. Use them for new pages. The menu and footer are in the root layout, so they stay still between pages.
+- Shared pieces are in `src/components/ui.tsx`. Use them for new pages. The menu and footer are in the root layout, so they stay still between pages.
 - The birth dial (`moment-dial.tsx`) shows only the date and time entered. The sky ring (`sky-ring.tsx`) shows only positions the engine calculated.
 - Motion shows what changed: one main movement at a time, mostly under half a second. All of it stops when the person's device asks for reduced motion.
 

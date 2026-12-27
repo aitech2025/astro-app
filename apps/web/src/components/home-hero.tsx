@@ -13,7 +13,7 @@ export function HomeHero() {
     <section className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[1.05fr_1fr]">
       <div>
         <h1 className="display max-w-xl text-[clamp(2.4rem,1.5rem+3.9vw,4.4rem)]">It starts with the moment you were born</h1>
-        <p className="mt-5 max-w-lg text-lg leading-7 text-ink-soft">Astro works out where the planets were, then explains in plain words what two Indian traditions say about your career and money.</p>
+        <p className="mt-5 max-w-lg text-lg leading-7 text-ink-soft">Astro works out where the planets were, then explains in plain words what they are said to mean for your work, money, home and more.</p>
         <form className="mt-7 max-w-lg" onSubmit={(e) => { e.preventDefault(); keepMoment({ date, time }); router.push("/profile/new"); }}>
           <div className="grid grid-cols-2 gap-3">
             <label className="min-w-0 font-medium">Date of birth
