@@ -1,39 +1,113 @@
-# Astro — Vedic Astrology Knowledge Base
+# Astro
 
-A source-traceable, English-first knowledge and software foundation for **Parāśari**, **Krishnamurti Paddhati (KP)** and **Praśna (Horary)** astrology.
+**Your life. Your questions. Your cosmic guidance.**
 
-> **Important:** Astrology is a traditional belief and interpretive practice; its predictive claims are not scientifically established. This repository is for study, documentation and software research, not medical, legal, financial or other professional advice.
+Astro is a consumer-first, mass-premium astrology platform. The default experience presents understandable personalised predictions and conversational guidance. Optional Astrology Details exposes the method and supporting evidence for users who want to explore further.
 
-## Project principles
+Astrology is a traditional belief and interpretive practice; predictive claims are not scientifically established. Astro does not provide medical diagnosis, legal advice, investment advice or guaranteed outcomes.
 
-1. **Keep systems distinct.** Parāśari, KP and Praśna have separate rule sets, assumptions and judgment workflows. Shared astronomical and calendrical foundations do not imply interchangeable interpretive rules.
-2. **Trace every rule.** Record source, edition, page/verse, translator, interpretation status and exceptions. Unverified statements remain hypotheses.
-3. **Separate calculation from interpretation.** Deterministic astronomical calculations must be testable independently from interpretive rules.
-4. **Represent uncertainty.** Preserve birth-time precision, location, time zone, ayanāṃśa, house system and ephemeris provenance.
-5. **Respect source rights.** Do not commit pirated scans, copyrighted book text, or substantial copyrighted translations. Store bibliographic metadata, lawful links and original notes/summaries. Add full texts only when their public-domain or licensed status is verified.
+## Product direction
 
-## Repository map
+- B2C freemium with premium subscriptions and optional one-time reports.
+- Hybrid experience: structured predictions/reports plus conversational Ask Astro.
+- No astrologer marketplace or consultations in the initial product.
+- Parāśari, KP and Praśna are evaluated independently, then consolidated into one prediction; consumers do not need to select a method.
+- Responsive web first; mobile apps will use the same versioned API.
+- Initial language architecture: English, Hindi and Telugu.
 
-- `knowledge-base/foundations/` — shared Sanskrit terminology and astronomy/astrology concepts.
-- `knowledge-base/parashari/` — Parāśari principles and workflows.
-- `knowledge-base/kp/` — KP concepts and workflows.
-- `knowledge-base/prashna/` — horary concepts and workflows.
-- `knowledge-base/life-events/` — domain indexes; each system's judgment remains separate.
-- `knowledge-base/classical-library/` — public-domain and openly licensed Vedic and Western texts, study notes and search data; [index](knowledge-base/classical-library/README.md).
-- `knowledge-base/sources/` — bibliography and source verification register.
-- `knowledge-base/case-studies/` — consented, provenance-rich research cases.
-- `data/` — versioned reference data; derived values must state their generation method.
-- `schemas/` — JSON Schemas for structured knowledge.
-- `tests/` — validation and regression tests.
+## Repository structure
 
-## Status
+- apps/web — Next.js consumer web application.
+- services/api — FastAPI REST API.
+- services/worker — planned asynchronous jobs.
+- domain — planned calculation and interpretation modules.
+- knowledge-base — governed source corpus and rules; preserve provenance and source rights.
+- schemas, data — versioned contracts and reference data.
+- infra — local infrastructure.
+- product, architecture, api, ux, delivery — product and engineering specifications.
 
-Initial curated scaffold (v0.1). The content is an original research framework, not a claim to reproduce any lineage's complete teaching. Detailed rules must be added only with source references and review.
+## Local development
 
-## Getting started
+Requires Node.js 20+.
 
-Read [the specification](documentation/knowledge-base-specification.md), [source policy](documentation/source-policy.md), and [contribution guide](documentation/contribution-guide.md). See [the source register](knowledge-base/sources/source-register.yaml).
+```bash
+npm install
+npm run dev:web
+```
 
-## Contributions
+Open http://localhost:3000.
 
-Propose corrections with exact source citations and identify the astrological system. Do not merge conflicting traditions into a single universal rule.
+API requires Python 3.11+.
+
+```bash
+cd services/api
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+uvicorn app.main:app --reload --port 8000
+```
+
+Health: http://localhost:8000/health  
+OpenAPI docs: http://localhost:8000/api/v1/docs
+
+Start local PostgreSQL:
+
+```bash
+docker compose -f infra/docker-compose.yml up -d
+```
+
+## Current implementation status
+
+Initial foundation scaffold:
+- Consumer web shell and navigation destinations.
+- Responsive home, predictions, Ask Astro, compatibility and profile placeholders.
+- FastAPI health and metadata endpoints.
+- Local PostgreSQL container definition.
+- Product, feature and development documentation.
+
+Authentication, birth-profile persistence, chart calculations, knowledge evaluation, AI answers, payments and reports are not yet implemented. Placeholder UI must not be presented as a real personalised prediction.
+
+## Product and technical source of truth
+
+- Product strategy: product/PRODUCT-STRATEGY.md
+- Business requirements: product/BUSINESS-REQUIREMENTS.md
+- PRD: product/PRODUCT-REQUIREMENTS.md
+- Feature catalogue: product/FEATURE-CATALOG.md
+- Consolidated prediction policy: product/CONSOLIDATED-PREDICTION-POLICY.md
+- Core processing engine PRD: product/CORE-PROCESSING-ENGINE-PRD.md
+- Core processing engine features: product/CORE-PROCESSING-ENGINE-FEATURES.md
+- Core processing engine architecture: architecture/CORE-PROCESSING-ENGINE-ARCHITECTURE.md
+- System architecture: architecture/SYSTEM-ARCHITECTURE.md
+- Database design: architecture/DATABASE-DESIGN.md
+- API specification: api/API-SPECIFICATION.md
+- UX structure: ux/UX-STRUCTURE.md
+- Development plan: delivery/DEVELOPMENT-PLAN.md
+- Implementation roadmap: delivery/IMPLEMENTATION-ROADMAP.md
+
+## Engineering principles
+
+1. Inspect and preserve existing functionality before replacing it.
+2. Separate astronomy calculations, traditional rule evaluation and AI narrative.
+3. Keep Parāśari, KP and Praśna rule sets independent; consolidate conclusions, never rules.
+4. Preserve birth-time precision, calculation settings, engine versions and result provenance.
+5. AI explains structured evidence; it does not invent calculations or rules.
+6. Only approved, source-traceable knowledge rules can power production predictions.
+7. Protect birth data, apply account ownership checks and avoid PII in logs.
+8. Review ephemeris and source-text licensing before production use.
+
+## Branch policy
+
+- main — stable release branch.
+- working — active development branch.
+
+
+## Account and birth-profile API
+
+The API now includes provider-neutral OIDC bearer-token verification and authenticated endpoints:
+
+- `GET /api/v1/account/me`
+- `GET /api/v1/birth-profiles`
+- `POST /api/v1/birth-profiles`
+- `PATCH /api/v1/birth-profiles/{profile_id}`
+
+Configure `ASTRO_AUTH_ISSUER`, `ASTRO_AUTH_AUDIENCE`, and `ASTRO_AUTH_JWKS_URL` in `services/api/.env`. See [API setup and security notes](services/api/README.md). No development identity header is enabled. The frontend sign-in/session integration remains pending the identity-provider configuration.

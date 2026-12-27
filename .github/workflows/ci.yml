@@ -1,0 +1,49 @@
+name: Astro foundation CI
+
+on:
+  push:
+    branches: [working, main]
+  pull_request:
+    branches: [working, main]
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run typecheck:web
+      - run: npm run build:web
+
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: astro
+          POSTGRES_USER: astro
+          POSTGRES_PASSWORD: astro
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U astro -d astro"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ASTRO_DATABASE_URL: postgresql+psycopg://astro:astro@localhost:5432/astro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+        working-directory: services/api
+      - run: alembic upgrade head
+        working-directory: services/api
+      - run: pytest
+        working-directory: services/api

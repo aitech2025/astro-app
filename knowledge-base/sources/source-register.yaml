@@ -162,3 +162,15 @@ sources:
     rights_status: public_domain
     verification_status: bibliographic_record_only
     notes: "Full text and rights evidence in knowledge-base/classical-library/SOURCES.md. Rough OCR; check a scan before quoting. Western text; do not merge with Prashna."
+  - source_id: SRC-KP-SUBRAMANIAM-BEGINNERS
+    title: Astrology for Beginners (Vol. 1-6 set)
+    author: "K. Subramaniam"
+    source_type: modern_school_publication
+    languages: [English]
+    topics: [kp, stellar_astrology, sub_lords]
+    edition: null
+    translator: null
+    publisher: "Krishman & Co."
+    rights_status: copyrighted_assume_protected
+    verification_status: bibliographic_record_only
+    notes: "Appears to be in copyright; no permission on record. Do not use for production rules or publish its text without written permission."
