@@ -6,12 +6,13 @@ from zoneinfo import ZoneInfo
 from app.domains.astronomy.chart import EXALTATION, NAKSHATRAS, SIGN_LORDS, SIGNS, nakshatra_of
 from app.domains.astronomy.vimshottari import ORDER
 from app.domains.profile.advanced import advanced
+from app.domains.profile.extras import astronomy, friendships, lal_kitab_houses, outer_planets, western_aspects
 from app.domains.profile.moment import Moment
 from app.domains.profile.panchanga import panchanga
-from app.domains.profile.strength import ashtakavarga, in_moolatrikona, other_strengths, shadbala, wars
+from app.domains.profile.strength import ashtakavarga, bhava_bala, in_moolatrikona, other_strengths, shadbala, wars
 from app.domains.profile.tables import (
-    ASPECTS, ELEMENTS, HOUSES, MODALITIES, NAKSHATRA_FACTS, NODES, PLANET_SANSKRIT, SIGN_SANSKRIT, VARNAS, nadi_of,
-    owned_signs)
+    ASPECTS, ELEMENTS, GHATAK, HOUSES, MODALITIES, NAKSHATRA_FACTS, NODES, PLANET_SANSKRIT, SIGN_SANSKRIT, VARNAS,
+    nadi_of, owned_signs, paya_of, vashya_of)
 from app.domains.profile.vargas import divisional_charts, is_pushkara, varga_of
 from app.domains.profile.yogas import find_yogas
 
@@ -39,7 +40,8 @@ def identity(m: Moment) -> dict[str, Any]:
         **_sign("sun", m.chart.sign("Sun")),
         "nakshatra": NAKSHATRAS[star], "nakshatra_pada": pada, "nakshatra_lord": ORDER[star % 9][0],
         **{f"nakshatra_{key}": value for key, value in NAKSHATRA_FACTS[star].items()},
-        "nakshatra_nadi": nadi_of(star), "moon_sign_varna": VARNAS[m.chart.sign("Moon") % 4]}
+        "nakshatra_nadi": nadi_of(star), "moon_sign_varna": VARNAS[m.chart.sign("Moon") % 4],
+        "moon_sign_vashya": vashya_of(m.chart.longitude["Moon"])}
 
 
 def _dignity(m: Moment, planet: str) -> str:
@@ -130,24 +132,28 @@ def _lucky(m: Moment) -> dict[str, Any]:
     return {"favourable_planet": lord, "number": number, "day": day, "colour": colour, "direction": direction,
             "favourable_signs": [SIGNS[(rising + n) % 12] for n in (4, 8)],
             "favourable_nakshatras": [NAKSHATRAS[(star + n) % 27] for n in range(27) if n % 9 in (1, 3, 5, 7, 8)],
+            "paya": paya_of(star), "unfavourable": GHATAK[m.chart.sign("Moon")],
             # Needs its own review, and must never read as something to buy.
             "withheld": ["gemstone"]}
 
 
 def facts(m: Moment, zone: ZoneInfo, allow_draft_rules: bool) -> dict[str, Any]:
-    strengths, points = shadbala(m), ashtakavarga(m)
+    strengths, points, chalit = shadbala(m), ashtakavarga(m), _bhava_chalit(m)
+    middles = [row["middle"] for row in chalit]
     found = {
         "identity": identity(m), "panchanga": panchanga(m, zone), "planets": planet_rows(m),
         "conditions": _pairs(m),
         "ascendant": {"longitude": m.chart.ascendant, "sign": SIGNS[m.chart.sign("Lagna")],
                       "nakshatra": NAKSHATRAS[nakshatra_of(m.chart.ascendant)[0]],
                       "nakshatra_pada": nakshatra_of(m.chart.ascendant)[1]},
-        "houses": houses(m, strengths, points), "bhava_chalit": _bhava_chalit(m),
+        "houses": houses(m, strengths, points), "bhava_chalit": chalit,
+        "bhava_bala": bhava_bala(m, middles, strengths), "friendships": friendships(m),
+        "outer_planets": outer_planets(m), "western_aspects": western_aspects(m, middles), "astronomy": astronomy(m),
         "divisional_charts": divisional_charts(m.chart),
         "shadbala": strengths, "other_strengths": other_strengths(m), "ashtakavarga": points,
         "advanced": advanced(m), "ayanamsha": m.ayanamsha}
     if allow_draft_rules:
-        found |= {"yogas": find_yogas(m), "traditional": _lucky(m)}
+        found |= {"yogas": find_yogas(m), "traditional": _lucky(m), "lal_kitab": lal_kitab_houses(m)}
     return found
 
 

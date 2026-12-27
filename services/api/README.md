@@ -37,6 +37,7 @@ On the first authenticated request, Astro provisions a user and a personal works
 - `POST /api/v1/birth-profiles/{profile_id}/vedic-profile` — the person's current Vedic profile, recalculated only when something it depends on changed.
 - `GET /api/v1/birth-profiles/{profile_id}/vedic-profiles` — every saved version.
 - `GET /api/v1/vedic-profiles/{id}` and `GET /api/v1/vedic-profiles/{id}/dashas?path=Moon/Mercury` — one version, and the life periods inside a path.
+- `GET /api/v1/vedic-profiles/{id}/transits` and `GET /api/v1/vedic-profiles/{id}/years/2026` — planets now, and the yearly chart, both worked out on request.
 - `GET /api/v1/readings` and `GET /api/v1/readings/{reading_id}` — saved readings. They never change, even if the profile is edited.
 
 All profile queries are scoped to the authenticated account's workspace. Do not add endpoints that accept a workspace ID as an authorization substitute.

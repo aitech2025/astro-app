@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Compass, Heart, Home, MessageCircle, UserRound } from "lucide-react";
+import { LinkPending } from "./link-pending";
 import { useSlider } from "./use-slider";
 
 const ITEMS = [
@@ -29,7 +30,7 @@ export function SiteHeader() {
             <span aria-hidden style={marker} className="absolute left-0 top-0 rounded-full bg-ink" />
             {ITEMS.map(({ href, label }) => (
               <Link key={href} href={href} aria-current={href === current ? "page" : undefined} data-active={href === current}
-                className={`relative rounded-full px-4 py-2.5 text-base font-medium transition-colors duration-300 ${href === current ? "text-white" : "text-ink-soft hover:text-ink"}`}>{label}</Link>
+                className={`relative rounded-full px-4 py-2.5 text-base font-medium transition-colors duration-300 ${href === current ? "text-white" : "text-ink-soft hover:text-ink"}`}>{label}<LinkPending className="-bottom-1 left-1/2 -translate-x-1/2" /></Link>
             ))}
           </div>
         </nav>
@@ -48,7 +49,7 @@ export function TabBar() {
         {ITEMS.map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} aria-current={href === current ? "page" : undefined} data-active={href === current}
             className={`relative flex min-h-12 flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors duration-300 ${href === current ? "text-ink" : "text-ink-soft"}`}>
-            <Icon size={20} aria-hidden />{label}
+            <Icon size={20} aria-hidden />{label}<LinkPending className="right-3 top-1" />
           </Link>
         ))}
       </div>

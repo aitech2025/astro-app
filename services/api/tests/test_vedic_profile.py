@@ -10,16 +10,18 @@ from pathlib import Path
 import pytest
 
 from app.domains.astronomy.chart import SIGNS, Chart
-from app.domains.astronomy.ephemeris import PLANETS
+from app.domains.astronomy.ephemeris import PLANETS, saturn_signs, sky_at
 from app.domains.interpretation.systems.base import BirthInput
 from app.domains.profile import yogas
 from app.domains.profile.dashas import UnknownPeriod, _chara_years, current, expand
 from app.domains.profile.moment import LunarMonth, Moment
+from app.domains.profile.extras import lal_kitab_periods
+from app.domains.profile.moving import NeedsBirthTime, transits, year_chart
 from app.domains.profile.panchanga import karana_of, lunar_month
 from app.domains.profile.profile import build_profile, config_hash, without_drafts
 from app.domains.profile.report import render
 from app.domains.profile.strength import sight
-from app.domains.profile.tables import KARANAS, MONTHS, TITHIS, YOGAS
+from app.domains.profile.tables import GHATAK, KARANAS, MONTHS, TITHIS, YOGAS
 from app.domains.profile.vargas import CHARTS, varga_of
 
 REFERENCE = json.loads((Path(__file__).parent / "fixtures" / "profile_reference.json").read_text())
@@ -335,6 +337,94 @@ def test_a_month_without_a_sign_change_is_extra():
                      "month": LunarMonth(m.instant, m.instant, 1.0, 29.0)})
     assert lunar_month(same)["extra_month"] and not lunar_month(m)["extra_month"]
 
+
+
+def test_saturn_changes_sign_when_found():
+    entries = saturn_signs()
+    for at, sign in entries[1 :: len(entries) // 12]:
+        x = sky_at((at - timedelta(minutes=30), at + timedelta(minutes=30)), 0.0, 0.0).longitude["Saturn"]
+        assert int(x[0] // 30) != sign and int(x[1] // 30) == sign
+
+
+def test_sade_sati_follows_saturn_around_the_moon(exact, unknown):
+    # Moon in Aquarius: Saturn passes Capricorn, Aquarius and Pisces, then Taurus and Virgo.
+    assert exact["identity"]["moon_sign"] == "Aquarius"
+    found = exact["saturn_periods"]["periods"]
+    assert {(p["phase"], p["saturn_sign"]) for p in found} == {
+        ("Rising", "Capricorn"), ("Peak", "Aquarius"), ("Setting", "Pisces"), (None, "Taurus"), (None, "Virgo")}
+    assert all(p["end"] is None or p["start"] < p["end"] for p in found)
+    assert not unknown["saturn_periods"]["available"] and unknown["saturn_periods"]["periods"] is None
+
+
+def test_yogini_periods_run_in_order_and_fill_their_parents(exact, unknown):
+    periods = exact["dashas"]["yogini"]["periods"]
+    assert [p["years"] for p in periods[:8]] == [(periods[0]["years"] - 1 + n) % 8 + 1 for n in range(8)]
+    assert all(a["end"] == b["start"] for a, b in zip(periods, periods[1:]))
+    for p in (*periods, *exact["dashas"]["chara"]["periods"]):
+        inside = p["sub_periods"]
+        assert (inside[0]["start"], inside[-1]["end"]) == (p["start"], p["end"])
+    assert not unknown["dashas"]["yogini"]["available"]
+
+
+def test_house_strength_adds_up_and_needs_a_birth_time(exact, unknown):
+    totals = {s["planet"]: s["total"] for s in exact["shadbala"]}
+    for b, h in zip(exact["bhava_bala"], exact["houses"]):
+        assert b["total"] == pytest.approx(sum(b[k] for k in ("lord", "direction", "aspect", "occupants", "rising")))
+        assert 0 <= b["direction"] <= 60 and b["lord"] in [pytest.approx(t) for t in totals.values()] and h["sign"]
+    assert all(b["total"] is None for b in unknown["bhava_bala"])
+
+
+def test_detailed_ashtakavarga_adds_up_to_the_points(exact):
+    points = exact["ashtakavarga"]
+    for planet, given in points["prastarashtakavarga"].items():
+        assert [sum(column) for column in zip(*given.values())] == points["bhinnashtakavarga"][planet]
+
+
+def test_kp_keeps_its_own_section(exact, unknown):
+    kp = exact["kp"]
+    assert kp["settings"]["ayanamsha"] == "krishnamurti" and len(kp["cusps"]) == 12 and len(kp["planets"]) == 9
+    # Its zodiac offset is smaller, so its positions are slightly further on.
+    assert 0 < kp["planets"][0]["longitude"] - exact["planets"][0]["longitude"] < 0.2
+    assert unknown["kp"] == {"available": False, "reason": "birth_time_needed"}
+
+
+def test_the_yearly_chart_starts_when_the_sun_returns(exact, unknown):
+    year = year_chart(exact, 2026)
+    at = datetime.fromisoformat(year["start"])
+    assert at.date() in (date(2025, 12, 31), date(2026, 1, 1), date(2026, 1, 2)) and year["completed_age"] == 36
+    returned = sky_at((at,), 0.0, 0.0).longitude["Sun"][0]
+    assert apart(returned, exact["planets"][0]["longitude"]) < 0.0001
+    # Thirty-six years bring the muntha back to the ascendant.
+    assert year["muntha"]["sign"] == exact["ascendant"]["sign"]
+    dasha = year["mudda_dasha"]
+    assert (dasha[0]["start"], dasha[-1]["end"]) == (year["start"][:10], year["end"][:10]) and len(dasha) == 9
+    assert year_chart(exact, 1990)["ascendant"]["sign"] == exact["ascendant"]["sign"]
+    with pytest.raises(NeedsBirthTime):
+        year_chart(unknown, 2026)
+    for bad in (1989, 2052):
+        with pytest.raises(ValueError):
+            year_chart(exact, bad)
+
+
+def test_transits_at_birth_repeat_the_birth_chart(exact, unknown):
+    at = datetime.fromisoformat(exact["birth"]["utc"])
+    for now, then in zip(transits(exact, at)["planets"], exact["planets"]):
+        assert (now["name"], now["sign"], now["house"]) == (then["name"], then["sign"], then["house"])
+    assert all(p["house"] is None for p in transits(unknown, at)["planets"])
+
+
+def test_lal_kitab_round_is_35_years_even_from_a_leap_day():
+    periods = lal_kitab_periods(date(1992, 2, 29))
+    assert (periods[0]["start"], periods[9]["start"]) == ("1992-02-29", "2027-03-01")
+    assert all(a["end"] == b["start"] for a, b in zip(periods, periods[1:]))
+
+
+def test_new_draft_sections_are_hidden_with_the_rest(exact):
+    assert exact["lal_kitab"]["findings"] and exact["traditional"]["findings"]["unfavourable"] in GHATAK
+    assert without_drafts(exact)["lal_kitab"]["findings"] is None
+    # Profiles saved by engine 0.1 have no such section.
+    old = {k: v for k, v in exact.items() if k != "lal_kitab"}
+    assert without_drafts(old)["lal_kitab"]["findings"] is None
 
 
 def test_reports_read_well(exact, unknown):

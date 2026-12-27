@@ -56,11 +56,13 @@ body { margin: 0; background: #e8eff2; color: #0e2230; font-size: 1.0625rem; lin
 .panel-in { animation: rise .4s var(--settle) backwards; }
 .roll { display: inline-block; transform-box: fill-box; animation: roll .26s var(--swap) backwards; }
 .turning { animation: turn 7s linear infinite; }
+.frame-in { animation: fade .5s var(--swap) backwards; }
 .grow-x { transform-origin: left; animation: grow-x .7s var(--settle) .15s backwards; }
 
 /* Long pages: later sections arrive as they scroll in, where the browser can do it without scripts. */
 @supports (animation-timeline: view()) {
   .reveal { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  .enter > .reveal { animation-delay: 0s; }
   .reveal .grow-x { animation: grow-x linear backwards; animation-timeline: view(); animation-range: entry 10% entry 100%; }
 }
 
@@ -70,8 +72,8 @@ body { margin: 0; background: #e8eff2; color: #0e2230; font-size: 1.0625rem; lin
 .disclosure[open]::details-content { height: auto; }
 .disclosure > summary { list-style: none; }
 .disclosure > summary::-webkit-details-marker { display: none; }
-.disclosure > summary svg { transition: rotate .32s var(--settle); }
-.disclosure[open] > summary svg { rotate: 180deg; }
+.disclosure > summary > svg { transition: rotate .32s var(--settle); }
+.disclosure[open] > summary > svg { rotate: 180deg; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

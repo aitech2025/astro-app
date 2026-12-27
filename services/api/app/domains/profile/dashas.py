@@ -21,6 +21,10 @@ _ASHTOTTARI = (("Sun", 6), ("Moon", 15), ("Mars", 8), ("Mercury", 17), ("Saturn"
 _ASHTOTTARI_STARS = ((5, 6, 7, 8), (9, 10, 11), (12, 13, 14, 15), (16, 17, 18), (19, 20, "Abhijit", 21),
                      (22, 23, 24), (25, 26, 0, 1), (2, 3, 4))
 
+# In order of length: Mangala one year, Sankata eight.
+YOGINIS = (("Mangala", "Moon"), ("Pingala", "Sun"), ("Dhanya", "Jupiter"), ("Bhramari", "Mars"),
+           ("Bhadrika", "Mercury"), ("Ulka", "Saturn"), ("Siddha", "Venus"), ("Sankata", "Rahu"))
+
 
 class UnknownPeriod(ValueError):
     pass
@@ -176,6 +180,30 @@ def ashtottari(window: BirthWindow, moments: Sequence[Moment]) -> dict[str, Any]
     return {"available": True, "recommended_for_chart": suits, "periods": periods}
 
 
+def yogini(window: BirthWindow, moments: Sequence[Moment]) -> dict[str, Any]:
+    """Eight periods of one to eight years, three times over (Parashara 46.195-199)."""
+    places = [divmod(m.chart.longitude["Moon"], _STAR) for m in moments]
+    firsts = list(dict.fromkeys((int(star) + 3) % 8 for star, _ in places))
+    if len(firsts) > 1 or window.stated is None:
+        return {"available": False, "reason": "birth_time_needed", "possible_first": [YOGINIS[i][0] for i in firsts]}
+    first, inside = firsts[0], places[window.samples.index(window.stated)][1]
+    begins = window.stated - timedelta(days=inside / _STAR * (first + 1) * YEAR_DAYS)
+    periods = []
+    for turn in range(24):
+        index = (first + turn) % 8
+        years, parts, passed = index + 1, [], 0.0
+        for n in range(8):
+            name, planet = YOGINIS[(index + n) % 8]
+            length = years * ((index + n) % 8 + 1) / 36
+            parts.append({"yogini": name, "planet": planet, "start": _day(_end(begins, passed)),
+                          "end": _day(_end(begins, passed + length))})
+            passed += length
+        periods.append({"yogini": YOGINIS[index][0], "planet": YOGINIS[index][1], "years": years,
+                        "start": _day(begins), "end": _day(_end(begins, years)), "sub_periods": parts})
+        begins = _end(begins, years)
+    return {"available": True, "periods": periods}
+
+
 _FORWARD = (0, 1, 2, 6, 7, 8)
 
 
@@ -221,6 +249,11 @@ def chara(window: BirthWindow, moments: Sequence[Moment]) -> dict[str, Any]:
         return {"available": False, "reason": "birth_time_needed"}
     begins, periods = window.stated, []
     for sign, years in agreed:
-        periods.append({"sign": SIGNS[sign], "years": years, "start": _day(begins), "end": _day(_end(begins, years))})
+        # Twelve equal parts from the next sign on, ending with its own, in the direction its ninth sign gives.
+        step = 1 if (sign + 8) % 12 in _FORWARD else -1
+        parts = [(SIGNS[(sign + step * (n + 1)) % 12], _end(begins, years * n / 12), _end(begins, years * (n + 1) / 12))
+                 for n in range(12)]
+        periods.append({"sign": SIGNS[sign], "years": years, "start": _day(begins), "end": _day(_end(begins, years)),
+                        "sub_periods": [{"sign": s, "start": _day(a), "end": _day(b)} for s, a, b in parts]})
         begins = _end(begins, years)
     return {"available": True, "periods": periods}
