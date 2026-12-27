@@ -47,6 +47,7 @@ Add new rows at the bottom. To change a decision, add a row that replaces it.
 | 2026-12-27 | Cast KP cusps with Placidus, Krishnamurti ayanamsha and geocentric latitude, as the book does | Engineering choice; reviewer to confirm | [KP module](../services/api/app/domains/interpretation/systems/kp.py) |
 | 2026-12-27 | Save each reading as one unchangeable record with its own copy of the birth details. Split it into the calculation and interpretation tables only when something needs to query them | Engineering choice | [Model](../services/api/app/db/models.py) |
 | 2026-12-27 | Sign in through any OpenID Connect provider. The web server keeps the token in a cookie that scripts cannot read, and passes requests to the API | Engineering choice; owner picks the provider | [Sign-in code](../apps/web/src/lib/oidc.ts) |
+| 2026-12-27 | Host the private test on one Vercel project (web app, with the API reachable only from it) and Supabase Postgres in Mumbai. Preview deployments only, because on the free plan a production address is public | Owner asked for Vercel and Supabase; layout is an engineering choice | [Hosting](../infra/HOSTING.md) |
 | 2026-12-27 | Leave out source statements on health, death, children, caste, sexuality and appearance | Engineering choice; reviewer to confirm | Rule pack note |
 
 ## Things learned
