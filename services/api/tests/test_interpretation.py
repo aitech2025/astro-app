@@ -110,37 +110,43 @@ def test_all_64_consolidation_cases(combination):
 def test_prediction_is_reproducible_and_lists_every_system():
     first, second = predict(birth(), AS_OF, True), predict(birth(), AS_OF, True)
     assert first == second and len(first["result_hash"]) == 64
-    assert first["chart"]["rising_sign"] == "Pisces"
+    assert first["systems"]["parashari"]["chart"]["rising_sign"] == "Pisces"
     career = first["predictions"][0]
-    assert (career["agreement_label"], career["outcome"]) == ("One system only", "mixed")
+    assert career["systems_answered"] == 2
     assert [s["system"] for s in career["systems"]] == ["parashari", "kp", "prashna"]
-    assert all(f["source"]["locator"] for p in first["predictions"] for f in p["systems"][0]["findings"])
+    assert all(f["source"]["locator"] for p in first["predictions"] for s in p["systems"]
+               for f in s["findings"])
 
 
 def test_unknown_time_never_yields_time_dependent_facts():
     result = predict(birth(None, "unknown"), AS_OF, True)
-    assert result["utc_instant"] is None and result["chart"]["rising_sign"] is None
-    assert all(p["house"] is None and p["longitude"] is None for p in result["chart"]["planets"])
-    assert result["chart"]["planets"][1]["possible_signs"] == ["Capricorn", "Aquarius"]
-    assert {p["systems"][0]["abstention_reason"] for p in result["predictions"]} == {"birth_time_needed"}
-    assert result["current_period"] is None
+    assert result["utc_instant"] is None and result["systems"]["parashari"]["chart"]["rising_sign"] is None
+    assert all(p["house"] is None and p["longitude"] is None for p in result["systems"]["parashari"]["chart"]["planets"])
+    assert result["systems"]["parashari"]["chart"]["planets"][1]["possible_signs"] == ["Capricorn", "Aquarius"]
+    assert {s["abstention_reason"] for p in result["predictions"] for s in p["systems"][:2]} == {
+        "birth_time_needed"}
+    assert result["systems"]["kp"]["chart"] is None
+    assert all(m["house"] is None for m in result["systems"]["parashari"]["movements"])
+    assert result["systems"]["parashari"]["current_period"] is None
 
 
 def test_approximate_time_agrees_with_every_exact_time_inside_it():
     wide = predict(birth(time(12), "approximate", 30), AS_OF, True)
-    applied = {f["rule_id"] for p in wide["predictions"] for f in p["systems"][0]["findings"]
+    applied = {f["rule_id"] for p in wide["predictions"] for s in p["systems"] for f in s["findings"]
                if f["status"] == "applied"}
     assert applied
     for at in (time(11, 31), time(12), time(12, 29)):
         exact = predict(birth(at), AS_OF, True)
         assert applied <= {f["rule_id"] for p in exact["predictions"]
-                           for f in p["systems"][0]["findings"] if f["status"] == "applied"}
+                           for s in p["systems"] for f in s["findings"] if f["status"] == "applied"}
 
 
 def test_draft_rules_are_off_unless_allowed():
     result = predict(birth(), AS_OF, False)
-    assert result["chart"]["rising_sign"] == "Pisces" and result["themes"] == []
-    assert {p["systems"][0]["abstention_reason"] for p in result["predictions"]} == {"no_approved_rules"}
+    assert result["systems"]["parashari"]["chart"]["rising_sign"] == "Pisces" and result["themes"] == []
+    assert {s["abstention_reason"] for p in result["predictions"] for s in p["systems"][:2]} == {
+        "no_approved_rules"}
+    assert result["systems"]["parashari"]["movements"] == []
     assert type(settings).model_fields["allow_draft_rules"].default is False
 
 
@@ -187,7 +193,7 @@ def test_api_preview_and_places():
         client = TestClient(app)
         reply = client.post("/api/v1/predictions/preview", json=PAYLOAD)
         assert reply.status_code == 200
-        assert reply.json()["result"]["chart"]["rising_sign"] == "Pisces"
+        assert reply.json()["result"]["systems"]["parashari"]["chart"]["rising_sign"] == "Pisces"
         assert client.get("/api/v1/places", params={"q": "Pune"}).json()[0]["iana_timezone"] == "Asia/Kolkata"
         child = client.post("/api/v1/predictions/preview", json=PAYLOAD | {"birth_date": "2020-01-01"})
         old = client.post("/api/v1/predictions/preview", json=PAYLOAD | {"birth_date": "1850-01-01"})

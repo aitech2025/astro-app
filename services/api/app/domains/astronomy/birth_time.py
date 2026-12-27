@@ -58,21 +58,21 @@ class BirthWindow:
 
 
 def birth_window(day: date, local_time: time | None, zone_name: str, fold: int | None,
-                 margin_minutes: int) -> BirthWindow:
+                 margin_minutes: int, step: timedelta = SAMPLE_STEP) -> BirthWindow:
     zone = pinned_zone(zone_name)
     if local_time is None:
         # Midnight can be skipped by a clock change; converting through UTC still gives the day's edge.
         first = datetime.combine(day, time(0), zone).astimezone(timezone.utc)
         last = datetime.combine(day + timedelta(days=1), time(0), zone).astimezone(timezone.utc)
-        return BirthWindow(None, _spread(first, last))
+        return BirthWindow(None, _spread(first, last, step))
     stated = resolve_local(datetime.combine(day, local_time), zone, fold)
     if margin_minutes == 0:
         return BirthWindow(stated, (stated,))
     margin = timedelta(minutes=margin_minutes)
-    around = {stated, *_spread(stated - margin, stated + margin)}
+    around = {stated, *_spread(stated - margin, stated + margin, step)}
     return BirthWindow(stated, tuple(sorted(around)))
 
 
-def _spread(first: datetime, last: datetime) -> tuple[datetime, ...]:
-    steps = max(1, math.ceil((last - first) / SAMPLE_STEP))
+def _spread(first: datetime, last: datetime, step: timedelta) -> tuple[datetime, ...]:
+    steps = max(1, math.ceil((last - first) / step))
     return tuple(first + (last - first) * i / steps for i in range(steps + 1))

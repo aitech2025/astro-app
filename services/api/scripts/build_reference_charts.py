@@ -1,12 +1,14 @@
 """Rebuild tests/fixtures/reference_charts.json with Swiss Ephemeris, which shares no code with Astro.
 
-Usage: pip install pyswisseph==2.10.3.2 && python scripts/build_reference_charts.py
+Usage: pip install pyswisseph==2.10.3.2 && PYTHONPATH=. python scripts/build_reference_charts.py
 Swiss Ephemeris is AGPL or paid. Use it only here, never as an app dependency.
 """
 import json
 from pathlib import Path
 
 import swisseph as swe
+
+from app.domains.astronomy.ephemeris import geocentric_latitude
 
 CASES = [  # UTC date and time, latitude, longitude
     ("1901-03-04T05:06:07", 28.61, 77.21), ("1925-11-30T23:40:00", 51.51, -0.13),
@@ -21,17 +23,20 @@ OUT = Path(__file__).resolve().parents[1] / "tests/fixtures/reference_charts.jso
 
 
 def main() -> None:
-    swe.set_sid_mode(swe.SIDM_LAHIRI)
     charts = []
     for stamp, latitude, longitude in CASES:
         day, clock = stamp.split("T")
         jd = swe.utc_to_jd(*map(int, day.split("-")), *map(int, clock.split(":")), swe.GREG_CAL)[1]
+        swe.set_sid_mode(swe.SIDM_LAHIRI)
         found = {n: round(swe.calc_ut(jd, i, swe.FLG_MOSEPH | swe.FLG_SIDEREAL)[0][0], 6)
                  for n, i in BODIES.items()}
         rising = swe.houses_ex(jd, latitude, longitude, b"W", swe.FLG_SIDEREAL)[1][0]
+        swe.set_sid_mode(swe.SIDM_KRISHNAMURTI)
+        cusps = swe.houses_ex(jd, geocentric_latitude(latitude), longitude, b"P", swe.FLG_SIDEREAL)[0]
         charts.append({"utc": stamp + "+00:00", "latitude": latitude, "longitude": longitude,
-                       "ascendant": round(rising, 6), "bodies": found})
-    OUT.write_text(json.dumps({"source": f"Swiss Ephemeris {swe.version}, Moshier model, Lahiri, mean node",
+                       "ascendant": round(rising, 6), "bodies": found,
+                       "kp_cusps": [round(c, 6) for c in cusps]})
+    OUT.write_text(json.dumps({"source": f"Swiss Ephemeris {swe.version}, Moshier model, Lahiri, mean node; KP cusps Krishnamurti, Placidus",
                                "charts": charts}, indent=1) + "\n")
 
 

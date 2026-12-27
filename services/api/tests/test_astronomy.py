@@ -6,7 +6,8 @@ import pytest
 
 from app.domains.astronomy.birth_time import SAMPLE_STEP, birth_window
 from app.domains.astronomy.chart import Chart, nakshatra_of, navamsa_of, sign_of
-from app.domains.astronomy.ephemeris import UnsupportedDate, sky_at
+from app.domains.astronomy.ephemeris import (
+    UnsupportedDate, geocentric_latitude, krishnamurti_ayanamsha, sky_at)
 from app.domains.astronomy.vimshottari import ORDER, sub_periods
 
 REFERENCE = json.loads((Path(__file__).parent / "fixtures/reference_charts.json").read_text())
@@ -22,6 +23,13 @@ def test_positions_match_independent_software(case):
     for body, expected in case["bodies"].items():
         assert arcseconds(sky.longitude[body][0], expected) < 3, body
     assert arcseconds(sky.ascendant[0], case["ascendant"]) < 10
+
+
+@pytest.mark.parametrize("case", REFERENCE["charts"], ids=lambda c: c["utc"][:10])
+def test_kp_cusps_match_independent_software(case):
+    sky = sky_at((datetime.fromisoformat(case["utc"]),), geocentric_latitude(case["latitude"]),
+                 case["longitude"], krishnamurti_ayanamsha)
+    assert max(arcseconds(ours, theirs) for ours, theirs in zip(sky.cusps[:, 0], case["kp_cusps"])) < 10
 
 
 def test_dates_outside_the_ephemeris_are_refused():

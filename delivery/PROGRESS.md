@@ -23,8 +23,8 @@ This is the task list and the only record of what is done. For where work stoppe
 | M2 | A person can sign up and save birth details | M1 | 0 of 7 |
 | M3 | A tested birth chart | M1, M0.4 | 2 of 8 |
 | M4 | A published set of approved rules | M1, M0.5, M0.6 | 0 of 6 |
-| M5 | Parāśari conclusion | M3, M4 | 2 of 5 |
-| M6 | KP conclusion | M5, M0.7 | 0 of 4 |
+| M5 | Parāśari conclusion | M3, M4 | 3 of 5 |
+| M6 | KP conclusion | M5, M0.7 | 1 of 4 |
 | M7 | Praśna conclusion | M5, M0.8 | 0 of 4 |
 | M8 | One consolidated answer, explained | M2, M6, M7 | 0 of 7 |
 | M9 | Paid plan and one report | M8 | 0 of 4 |
@@ -44,12 +44,12 @@ M2, M3 and M4 can run in parallel. So can M6 and M7. The rights and reviewer tas
 ## M0: Decisions and rights
 
 - [x] M0.1 **Owner:** review and merge [PR 4](https://github.com/aitech2025/astro-app/pull/4). Done when: merged into `working`.
-- [ ] M0.2 **Owner:** confirm permission to use the KP book, or make the repository private. Done when: the answer is in the decision log.
+- [~] M0.2 **Owner:** confirm permission to use the KP book, or make the repository private. Done when: the answer is in the decision log. The owner confirmed access to use it. Still open: whether the full text may stay in a public repository.
 - [ ] M0.3 **Owner:** confirm career as the launch topic. Done when: logged. Until then, build on career as the working assumption.
 - [x] M0.4 Compare ephemeris options on accuracy, dates covered and licence, and recommend one. **Owner** approves any cost. Done when: a decision record is committed. See [ADR-09](../architecture/ADR-09-EPHEMERIS.md).
 - [ ] M0.5 **Owner:** name a reviewer for each system. Done when: three names are logged.
 - [~] M0.6 Clear a Parāśari source for career and for Vimśottarī timing. Done when: edition, rights and passages are in the source register. Career rules use Brihat Jataka chapters 10, 13, 17 and 20. A Vimśottarī source is still missing.
-- [ ] M0.7 Clear a KP source: written permission, or original rules by an expert. Done when: as M0.6.
+- [~] M0.7 Clear a KP source: written permission, or original rules by an expert. Done when: as M0.6. The owner allows use; rights for commercial use are not reviewed.
 - [ ] M0.8 Choose the Praśna tradition and clear a source. Done when: as M0.6.
 
 ## M1: Data model repairs
@@ -98,7 +98,7 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 
 ## M5: Parāśari
 
-- [ ] M5.1 Define the evaluator contract. Done when: contract tests pass.
+- [x] M5.1 Define the evaluator contract. Done when: contract tests pass.
 - [x] M5.2 Build the condition checker. Done when: unknown operators and facts are refused.
 - [~] M5.3 Build the Parāśari evaluator with evidence, exceptions and abstention. Done when: approved examples pass. Works with draft rules.
 - [x] M5.4 Build the prediction result. Done when: every factor links to evidence and the same input gives the same result.
@@ -106,10 +106,10 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 
 ## M6: KP
 
-- [ ] M6.1 Add cusps and the 249 subdivisions. Done when: exact boundary tests pass.
-- [ ] M6.2 Add KP reference charts and significators. Done when: the reviewer accepts them.
-- [ ] M6.3 Write and approve the KP career rules. Done when: as M4.6, for KP.
-- [ ] M6.4 Build the KP evaluator. Done when: approved examples pass, and it abstains without a birth time.
+- [x] M6.1 Add cusps and the 249 subdivisions. Done when: exact boundary tests pass.
+- [~] M6.2 Add KP reference charts and significators. Done when: the reviewer accepts them. Ten Swiss Ephemeris charts and two worked tables from the book are in the tests.
+- [~] M6.3 Write and approve the KP career rules. Done when: as M4.6, for KP. 11 draft rules written for career and money.
+- [~] M6.4 Build the KP evaluator. Done when: approved examples pass, and it abstains without a birth time. Works with draft rules and abstains as required.
 
 ## M7: Praśna
 
