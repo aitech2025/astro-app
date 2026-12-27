@@ -1,6 +1,81 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: #f7f6f2; color: #111827; }
+
+:root { --settle: cubic-bezier(.22, .8, .2, 1); --swap: cubic-bezier(.4, 0, .2, 1); color-scheme: light; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #e8eff2; color: #0e2230; font-size: 1.0625rem; line-height: 1.55; }
+::selection { background: #f7ab0a; color: #0e2230; }
+:focus-visible { outline: 3px solid #0e2230; outline-offset: 3px; }
+/* The sun on the dial gets a round focus mark instead of a box. */
+.dial-sun, .dial-sun:focus-visible { outline: none; }
+.dial-sun:focus-visible { stroke: #fff; stroke-width: 5; filter: drop-shadow(0 0 1.5px #0e2230); }
+.on-dark :focus-visible { outline-color: #f7ab0a; }
+
+@layer components {
+  /* Anek has a width axis. Headings use the wide end, small labels the normal one. */
+  .display { font-stretch: 116%; font-weight: 640; letter-spacing: -.022em; line-height: 1.06; text-wrap: balance; }
+  .heading { font-stretch: 108%; font-weight: 640; letter-spacing: -.012em; line-height: 1.2; }
+
+  /* The one expressive response on a button: colour rises from the bottom edge, like a sunrise. */
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2 text-base font-semibold;
+    background-repeat: no-repeat; background-position: bottom; background-size: 100% 0%;
+    transition: background-size .32s var(--settle), color .2s var(--swap), scale .12s var(--swap); }
+  .btn:active { scale: .97; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn-primary { @apply bg-ink text-white; background-image: linear-gradient(#f7ab0a, #f7ab0a); }
+  .btn-secondary { @apply bg-white text-ink; box-shadow: inset 0 0 0 1.5px #cbd8de; background-image: linear-gradient(#ffedc4, #ffedc4); }
+  .btn-danger { @apply bg-care text-white; }
+  @media (hover: hover) {
+    .btn-primary:not(:disabled):hover { @apply text-ink; background-size: 100% 100%; }
+    .btn-secondary:not(:disabled):hover { background-size: 100% 100%; }
+  }
+
+  .field { @apply mt-2 block min-h-12 w-full rounded-xl bg-white px-4 py-2.5 text-ink; font-size: 1.0625rem;
+    border: 1.5px solid #9fb2bc; transition: border-color .2s var(--swap), box-shadow .2s var(--swap); }
+  .field:hover { border-color: #465c69; }
+  .field:focus { outline: none; border-color: #0e2230; box-shadow: 0 0 0 3px #f7ab0a; }
+  .link { @apply font-medium underline decoration-gold decoration-2 underline-offset-4; transition: text-decoration-thickness .2s; }
+  .link:hover { text-decoration-thickness: 3px; }
+}
+
+/* Entrances. Content is visible without them; they only run backwards from the resting state. */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes roll { from { opacity: 0; transform: translateY(70%); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes to-place { from { opacity: 0; transform: rotate(0deg) translateY(-40px) rotate(0deg); } }
+
+.enter > * { animation: rise .55s var(--settle) backwards; }
+.enter > :nth-child(2) { animation-delay: 60ms; }
+.enter > :nth-child(3) { animation-delay: 120ms; }
+.enter > :nth-child(4) { animation-delay: 180ms; }
+.enter > :nth-child(n + 5) { animation-delay: 240ms; }
+.stagger > * { animation: rise .5s var(--settle) backwards; animation-delay: calc(min(var(--i, 0), 8) * 60ms); }
+.panel-in { animation: rise .4s var(--settle) backwards; }
+.roll { display: inline-block; transform-box: fill-box; animation: roll .26s var(--swap) backwards; }
+.turning { animation: turn 7s linear infinite; }
+.frame-in { animation: fade .5s var(--swap) backwards; }
+.grow-x { transform-origin: left; animation: grow-x .7s var(--settle) .15s backwards; }
+
+/* Long pages: later sections arrive as they scroll in, where the browser can do it without scripts. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  .enter > .reveal { animation-delay: 0s; }
+  .reveal .grow-x { animation: grow-x linear backwards; animation-timeline: view(); animation-range: entry 10% entry 100%; }
+}
+
+/* Disclosure: opens to its real height where supported, instantly elsewhere. */
+.disclosure { interpolate-size: allow-keywords; }
+.disclosure::details-content { height: 0; overflow: clip; transition: height .42s var(--settle), content-visibility .42s allow-discrete; }
+.disclosure[open]::details-content { height: auto; }
+.disclosure > summary { list-style: none; }
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary > svg { transition: rotate .32s var(--settle); }
+.disclosure[open] > summary > svg { rotate: 180deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, .disclosure::details-content { animation: none !important; transition: none !important; }
+}

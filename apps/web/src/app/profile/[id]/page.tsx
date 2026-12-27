@@ -1,6 +1,7 @@
 import { AppShell } from "@/components/app-shell";
 import { BirthForm } from "@/components/birth-form";
 import { Problem } from "@/components/notices";
+import { PageTitle } from "@/components/ui";
 import { read } from "@/lib/api";
 import type { BirthProfile } from "@/lib/types";
 import { latestBirthDate } from "@/lib/words";
@@ -13,8 +14,7 @@ export default async function EditProfile({ params }: { params: Promise<{ id: st
   if (!profile) return <Problem title="Edit birth details" status="missing" />;
   return (
     <AppShell>
-      <h1 className="text-3xl font-semibold">Edit birth details</h1>
-      <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">Earlier readings stay as they were. Saving makes a new one.</p>
+      <PageTitle title="Edit birth details">Earlier readings stay as they were. Saving makes a new one.</PageTitle>
       <BirthForm profile={profile} latestBirthDate={latestBirthDate()}
         hasOwnProfile={profiles.data.some((p) => p.relationship === "self" && p.id !== id) && profile.relationship !== "self"} />
     </AppShell>
