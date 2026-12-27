@@ -73,6 +73,9 @@ Authentication, birth-profile persistence, chart calculations, knowledge evaluat
 - Business requirements: product/BUSINESS-REQUIREMENTS.md
 - PRD: product/PRODUCT-REQUIREMENTS.md
 - Feature catalogue: product/FEATURE-CATALOG.md
+- Core processing engine PRD: product/CORE-PROCESSING-ENGINE-PRD.md
+- Core processing engine features: product/CORE-PROCESSING-ENGINE-FEATURES.md
+- Core processing engine architecture: architecture/CORE-PROCESSING-ENGINE-ARCHITECTURE.md
 - System architecture: architecture/SYSTEM-ARCHITECTURE.md
 - Database design: architecture/DATABASE-DESIGN.md
 - API specification: api/API-SPECIFICATION.md
