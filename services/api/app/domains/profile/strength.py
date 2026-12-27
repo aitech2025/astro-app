@@ -4,8 +4,8 @@ from typing import Any
 
 import numpy as np
 
-from app.domains.astronomy.ashtakavarga import benefic_points
-from app.domains.astronomy.chart import EXALTATION, SIGNS
+from app.domains.astronomy.ashtakavarga import BENEFIC_PLACES, benefic_points
+from app.domains.astronomy.chart import EXALTATION, SIGN_LORDS, SIGNS, house_from
 from app.domains.astronomy.ephemeris import PLANETS
 from app.domains.profile.moment import Moment
 from app.domains.profile.panchanga import weekday
@@ -67,7 +67,7 @@ def dig(m: Moment, planet: str) -> float:
     return _arc(m.chart.longitude[planet], weakest) / 3
 
 
-def _equatorial(m: Moment, longitude: float, latitude: float) -> tuple[float, float]:
+def equatorial(m: Moment, longitude: float, latitude: float) -> tuple[float, float]:
     """Right ascension and declination, in degrees, from sidereal ecliptic coordinates."""
     lon, lat, eps = np.radians([longitude + m.ayanamsha, latitude, m.obliquity])
     ra = np.arctan2(np.sin(lon) * np.cos(eps) - np.tan(lat) * np.sin(eps), np.cos(lon))
@@ -77,7 +77,7 @@ def _equatorial(m: Moment, longitude: float, latitude: float) -> tuple[float, fl
 
 def ayana(m: Moment, planet: str) -> float:
     """Strength from declination, before the Sun's is doubled in the time strength."""
-    _, declination = _equatorial(m, m.chart.longitude[planet], m.latitude[planet])
+    _, declination = equatorial(m, m.chart.longitude[planet], m.latitude[planet])
     if planet == "Mercury":
         declination = abs(declination)
     elif planet in ("Moon", "Saturn"):
@@ -104,8 +104,8 @@ def _period_lords(m: Moment) -> dict[str, str | None]:
 
 
 def _kala(m: Moment, planet: str) -> dict[str, float | None]:
-    sun_ra, _ = _equatorial(m, m.chart.longitude["Sun"], 0)
-    noon_ra, _ = _equatorial(m, m.midheaven, 0)
+    sun_ra, _ = equatorial(m, m.chart.longitude["Sun"], 0)
+    noon_ra, _ = equatorial(m, m.midheaven, 0)
     from_noon = _arc(noon_ra, sun_ra)
     lords = _period_lords(m)
     if m.day is None:
@@ -225,6 +225,18 @@ def _vimshopaka(m: Moment, planet: str, weights: dict[int, float]) -> float:
     return total
 
 
+def _conditions(m: Moment, planet: str, kind: str) -> list[str]:
+    """The nine states of Parashara 45.7-10. More than one can hold, and the text does not rank them."""
+    held = {"own": "Svastha (at ease)", "great_friend": "Pramudita (delighted)", "friend": "Shanta (calm)",
+            "neutral": "Dina (subdued)", "enemy": "Duhkhita (distressed)", "great_enemy": "Khala (harsh)"}[kind]
+    states = ["Dipta (radiant)" if m.chart.sign(planet) == EXALTATION[planet] else held]
+    if any(m.together(planet, other) for other in m.chart.malefics() | {"Rahu", "Ketu"} if other != planet):
+        states.append("Vikala (impaired)")
+    if m.chart.is_combust(planet):
+        states.append("Kopa (hidden by the Sun)")
+    return states
+
+
 def _avasthas(m: Moment, planet: str) -> dict[str, str]:
     """States by degree (Parashara 45.3) and by sign (45.5)."""
     fifth = int(m.chart.longitude[planet] % 30 // 6)
@@ -238,7 +250,10 @@ def _avasthas(m: Moment, planet: str) -> dict[str, str]:
         waking = "Sushupti (asleep)"
     else:
         waking = "Swapna (dreaming)"
-    return {"by_degree": ("Bala (infant)", "Kumara (youthful)", "Yuva (adult)", "Vriddha (old)",
+    third = int(m.chart.longitude[planet] % 30 // 10)
+    by_third = ("Jagrat (awake)", "Swapna (dreaming)", "Sushupti (asleep)")[2 - third if sign % 2 else third]
+    return {"by_third": by_third, "by_condition": _conditions(m, planet, kind),
+            "by_degree": ("Bala (infant)", "Kumara (youthful)", "Yuva (adult)", "Vriddha (old)",
                           "Mrita (spent)")[fifth], "by_sign": waking}
 
 
@@ -255,5 +270,46 @@ def other_strengths(m: Moment) -> list[dict[str, Any]]:
 def ashtakavarga(m: Moment) -> dict[str, Any]:
     """Points in each sign from Aries, for each planet and in total."""
     each = {p: [benefic_points(m.chart, p, sign) for sign in range(12)] for p in PLANETS}
-    return {"signs": list(SIGNS), "bhinnashtakavarga": each,
+    given_by = {p: {place: [int(house_from(m.chart.sign(place), sign) in houses) for sign in range(12)]
+                    for place, houses in BENEFIC_PLACES[p].items()} for p in PLANETS}
+    return {"signs": list(SIGNS), "bhinnashtakavarga": each, "prastarashtakavarga": given_by,
             "sarvashtakavarga": [sum(column) for column in zip(*each.values())]}
+
+
+# Which angle each kind of sign is weakest at (Parashara 27.26-29): the 7th, 4th, ascendant or 10th house.
+_BIPED, _QUADRUPED, _CENTIPEDE, _WATER = 7, 4, 1, 10
+
+
+def _weakest_angle(middle: float) -> int:
+    sign, first_half = int(middle // 30) % 12, middle % 30 < 15
+    if sign == 8:
+        return _BIPED if first_half else _QUADRUPED
+    if sign == 9:
+        return _QUADRUPED if first_half else _WATER
+    return {2: _BIPED, 5: _BIPED, 6: _BIPED, 10: _BIPED, 0: _QUADRUPED, 1: _QUADRUPED, 4: _QUADRUPED,
+            3: _CENTIPEDE, 7: _CENTIPEDE, 11: _WATER}[sign]
+
+
+_RISES_HEAD_FIRST = (2, 4, 5, 6, 7, 10)
+_RISES_BACK_FIRST = (0, 1, 3, 8, 9)
+
+
+def bhava_bala(m: Moment, middles: list[float], strengths: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """House strength in points of a sixtieth of a rupa (Parashara 27.26-31). Birth at twilight is not separated."""
+    totals = {row["planet"]: row["total"] for row in strengths}
+    good = m.chart.benefics()
+    rows = []
+    for house, middle in enumerate(middles, 1):
+        sign = int(middle // 30) % 12
+        seen = {p: sight(p, (middle - m.chart.longitude[p]) % 360) for p in PLANETS}
+        aspect = sum((1 if p in good else -1) * s for p, s in seen.items()) / 4 + seen["Mercury"] + seen["Jupiter"]
+        there = [p for p in PLANETS if m.house(p) == house]
+        occupants = sum(60 if p in ("Jupiter", "Mercury") else -60 if p in ("Saturn", "Mars", "Sun") else 0
+                        for p in there)
+        rising = None if m.born_by_day is None else \
+            15 * (sign in (_RISES_HEAD_FIRST if m.born_by_day else _RISES_BACK_FIRST))
+        parts = {"lord": totals[SIGN_LORDS[sign]], "direction": _arc(middle, middles[_weakest_angle(middle) - 1]) / 3,
+                 "aspect": aspect, "occupants": occupants, "rising": rising}
+        total = None if None in parts.values() else sum(parts.values())
+        rows.append({"house": house, **parts, "total": total, "rupas": None if total is None else total / 60})
+    return rows

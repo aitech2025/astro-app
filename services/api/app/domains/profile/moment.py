@@ -1,5 +1,5 @@
 """One possible birth moment: the sky, and the Hindu day it falls in."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from functools import cached_property
 
@@ -7,7 +7,7 @@ import numpy as np
 
 from app.domains.astronomy.birth_time import BirthWindow, pinned_zone
 from app.domains.astronomy.chart import ENEMIES, FRIENDS, SIGN_LORDS, Chart, charts_from, house_from
-from app.domains.astronomy.ephemeris import new_moon, sky_at, sunrise_sunset
+from app.domains.astronomy.ephemeris import new_moon, outer_planets_at, sky_at, sunrise_sunset
 from app.domains.profile.tables import ASPECTS
 
 SYNODIC_MONTH = 29.530589
@@ -45,6 +45,8 @@ class Moment:
     # None near the polar circles, on dates when the Sun does not rise or set.
     day: SunDay | None
     month: LunarMonth
+    # Longitude and daily speed of Uranus, Neptune and Pluto.
+    outer: dict[str, tuple[float, float]] = field(default_factory=dict)
 
     def house(self, planet: str) -> int:
         return self.chart.house(planet, "Lagna")
@@ -112,7 +114,7 @@ def _lunar_months(first: datetime, elongation: float, last: datetime) -> list[Lu
 
 def moments(window: BirthWindow, latitude: float, longitude: float, zone_name: str) -> list[Moment]:
     sky = sky_at(window.samples, latitude, longitude)
-    charts = charts_from(sky)
+    charts, outer = charts_from(sky), outer_planets_at(window.samples)
     first, last = window.samples[0], window.samples[-1]
     days = _sun_days(first, last, latitude, longitude, zone_name)
     months = _lunar_months(first, (charts[0].longitude["Moon"] - charts[0].longitude["Sun"]) % 360, last)
@@ -120,5 +122,6 @@ def moments(window: BirthWindow, latitude: float, longitude: float, zone_name: s
         instant, chart, {k: float(v[i]) for k, v in sky.latitude.items()}, float(sky.cusps[9, i]),
         float(sky.ayanamsha[i]), float(np.atleast_1d(sky.obliquity)[i]),
         next((d for d in days if d.sunrise <= instant < d.next_sunrise), None),
-        next(m for m in months if m.start <= instant < m.end))
+        next(m for m in months if m.start <= instant < m.end),
+        {name: (float(at[i]), float(speed[i])) for name, (at, speed) in outer.items()})
         for i, (instant, chart) in enumerate(zip(window.samples, charts))]

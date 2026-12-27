@@ -3,7 +3,7 @@ import { apiUrl } from "@/lib/api";
 import { fromThisSite } from "@/lib/same-origin";
 import { sessionToken } from "@/lib/session";
 
-const ALLOWED = new Set(["places", "birth-profiles", "readings"]);
+const ALLOWED = new Set(["places", "birth-profiles", "readings", "vedic-profiles"]);
 
 /** Passes a browser request to the API with the person's token, which the page itself never sees. */
 async function forward(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {

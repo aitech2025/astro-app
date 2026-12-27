@@ -73,7 +73,7 @@ Initial foundation scaffold:
 - Local PostgreSQL container definition.
 - Product, feature and development documentation.
 
-The API can check sign-in tokens and save birth profiles, and the web app uses it for sign-in, birth details and saved readings. A first calculation and prediction engine runs in the API with draft Parāśari and KP rules and combines their conclusions. Praśna, AI answers, payments and paid reports are not yet implemented. Placeholder UI must not be presented as a real personalised prediction.
+The API can check sign-in tokens and save birth profiles, and the web app uses it for sign-in, birth details, saved readings and Vedic profiles with drawn charts. A first calculation and prediction engine runs in the API with draft Parāśari and KP rules and combines their conclusions. Praśna, AI answers, payments and paid reports are not yet implemented. Placeholder UI must not be presented as a real personalised prediction.
 
 ## Product and technical source of truth
 
