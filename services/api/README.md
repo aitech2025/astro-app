@@ -32,8 +32,11 @@ On the first authenticated request, Astro provisions a user and a personal works
 - `GET /api/v1/birth-profiles` — list birth profiles in the caller's personal workspace.
 - `POST /api/v1/birth-profiles` — create the caller's own birth profile.
 - `PATCH /api/v1/birth-profiles/{profile_id}` — replace editable fields on a profile in the caller's workspace.
-- `DELETE /api/v1/birth-profiles/{profile_id}` — delete the person, their birth details and their readings.
+- `DELETE /api/v1/birth-profiles/{profile_id}` — delete the person, their birth details, readings and Vedic profiles.
 - `POST /api/v1/birth-profiles/{profile_id}/readings` — calculate and save today's reading; asking again the same day returns the same one.
+- `POST /api/v1/birth-profiles/{profile_id}/vedic-profile` — the person's current Vedic profile, recalculated only when something it depends on changed.
+- `GET /api/v1/birth-profiles/{profile_id}/vedic-profiles` — every saved version.
+- `GET /api/v1/vedic-profiles/{id}` and `GET /api/v1/vedic-profiles/{id}/dashas?path=Moon/Mercury` — one version, and the life periods inside a path.
 - `GET /api/v1/readings` and `GET /api/v1/readings/{reading_id}` — saved readings. They never change, even if the profile is edited.
 
 All profile queries are scoped to the authenticated account's workspace. Do not add endpoints that accept a workspace ID as an authorization substitute.
@@ -71,6 +74,14 @@ An uncertain or unknown time is never replaced with a guess. The engine tests ev
 Code: `app/domains`. Rules: `app/rule_packs`. Planet positions are checked against Swiss Ephemeris reference charts in `tests/fixtures`.
 
 Place data: [GeoNames](https://www.geonames.org), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), trimmed. Any screen that uses it must credit GeoNames.
+
+## Vedic profile
+
+The person's complete birth profile: identity, Panchanga, planets, houses, sixteen divisional charts, life periods, strengths, yogas and advanced factors. Choices, checks and gaps are in [VEDIC-PROFILE.md](../../architecture/VEDIC-PROFILE.md).
+
+```bash
+python -m app.cli --name Asha --date 1990-01-01 --time 12:00 --place "Hyderabad, Telangana" --vedic-profile
+```
 
 ## Birth-time behavior
 

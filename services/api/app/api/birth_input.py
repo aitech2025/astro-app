@@ -9,6 +9,7 @@ from app.db.models import BirthProfile
 from app.domains.astronomy.birth_time import BirthTimeError, pinned_zone, resolve_local
 from app.domains.astronomy.ephemeris import UnsupportedDate, check_year
 from app.domains.interpretation.engine import BirthInput, UnsupportedPlace, check_place, predict
+from app.domains.profile.profile import build_profile
 from app.schemas.birth_profile import BirthProfileCreate
 
 
@@ -45,6 +46,19 @@ def birth_input(profile: BirthProfile) -> BirthInput:
                       profile.longitude, profile.iana_timezone)
 
 
+def birth_snapshot(profile: BirthProfile) -> dict[str, Any]:
+    """The details a saved result was made from, without the person's name."""
+    return {
+        "birth_date": profile.birth_date.isoformat(),
+        "local_birth_time": profile.local_birth_time.isoformat() if profile.local_birth_time else None,
+        "time_precision": profile.time_precision,
+        "time_uncertainty_minutes": profile.time_uncertainty_minutes,
+        "dst_fold": profile.dst_fold,
+        "place": {"label": profile.place_label, "latitude": profile.latitude,
+                  "longitude": profile.longitude, "iana_timezone": profile.iana_timezone},
+    }
+
+
 def calculate(payload: BirthProfileCreate) -> dict[str, Any]:
     birth = BirthInput(
         payload.birth_date, payload.local_birth_time, payload.time_precision.value,
@@ -58,6 +72,14 @@ def calculate_for(birth: BirthInput) -> dict[str, Any]:
     check_adult(birth.birth_date, today)
     try:
         return predict(birth, datetime.combine(today, time(0), timezone.utc), settings.allow_draft_rules)
+    except (BirthTimeError, UnsupportedDate, UnsupportedPlace) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+def calculate_vedic_profile(profile: BirthProfile) -> dict[str, Any]:
+    check_adult(profile.birth_date, _today())
+    try:
+        return build_profile(birth_input(profile), profile.place_label, settings.allow_draft_rules)
     except (BirthTimeError, UnsupportedDate, UnsupportedPlace) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
