@@ -52,9 +52,8 @@ export function SkyRing({ planets, rising, movements, today }: { planets: ChartP
   const planet = planets.find((p) => p.name === chosen)!;
   const moved = movements.find((m) => m.planet === chosen);
   const [title, lines] = view === "birth"
-    ? [planet.possible_signs.join(" or "), [
-      planet.longitude === null ? "Exact place needs a birth time" : `${(planet.longitude % 30).toFixed(1)}°${planet.house ? `, house ${planet.house}` : ""}`,
-      planet.nakshatra ?? ""]]
+    ? [planet.possible_signs.join(" or "), planet.longitude === null ? ["Exact place needs", "a birth time"]
+      : [`${(planet.longitude % 30).toFixed(1)}°${planet.house ? `, house ${planet.house}` : ""}`, planet.nakshatra ?? ""]]
     : [moved?.sign ?? "Not shown", [moved?.house ? `House ${moved.house} from yours` : "", ""]];
 
   return (
@@ -116,7 +115,7 @@ export function SkyRing({ planets, rising, movements, today }: { planets: ChartP
             className={`min-h-11 rounded-full px-3.5 text-base font-medium transition-colors duration-200 ${p.name === chosen ? "bg-gold text-ink" : "bg-canvas text-ink-soft hover:text-ink"}`}>{p.name}</button>
         ))}
       </div>
-      <p className="sr-only" aria-live="polite">{`${chosen}: ${title}. ${lines.filter(Boolean).join(". ")}`}</p>
+      <p className="sr-only" aria-live="polite">{`${chosen}: ${title}. ${lines.filter(Boolean).join(planet.longitude === null ? " " : ". ")}`}</p>
       <p className="mt-4 text-center text-ink-soft">{view === "today" ? "Placed by sign only, without Rahu and Ketu. Today's sky does not change the readings below."
         : rising ? `The gold part is ${rising}, the sign that was rising.` : "The rising sign needs a birth time."}</p>
     </div>

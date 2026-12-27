@@ -13,7 +13,7 @@ export function PageTitle({ title, children, aside }: { title: ReactNode; childr
     <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
       <div className="min-w-0 max-w-2xl">
         <h1 className="display break-words text-[clamp(2rem,1.4rem+2.6vw,3.25rem)]">{title}</h1>
-        {children && <div className="mt-3 text-lg leading-7 text-ink-soft">{children}</div>}
+        {children && <div className="mt-3 text-pretty text-lg leading-7 text-ink-soft">{children}</div>}
       </div>
       {aside}
     </div>

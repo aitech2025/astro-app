@@ -78,6 +78,7 @@ One line per session, newest first.
 
 | Date | Done | Result |
 |---|---|---|
+| 2026-12-27 | Redesigned the web app and added motion (M2.8) | Type check and build pass; the journey from home page to reading passed in Chromium with a stand-in sign-in provider |
 | 2026-12-27 | Compared a profile with a commercial report; fixed the Sun's Shadbala and a tie in Chara Dasha (engine 0.1.1) | 248 tests pass; every remaining difference in that chart has a known cause |
 | 2026-12-27 | Built the Vedic profile engine, its storage and API | 243 tests pass; 60 invented births compared with Swiss Ephemeris and PyJHora |
 | 2026-12-27 | Set up private hosting on Vercel and Supabase; added migration `0003` | 158 tests pass as the limited database user; the hosted database accepts that user and refuses schema changes. Sign-in and saving are untested there |

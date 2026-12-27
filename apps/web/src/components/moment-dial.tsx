@@ -127,7 +127,7 @@ export function MomentDial({ date, time, precision, margin = 0, note, busy = fal
 
       <circle cx="200" cy="200" r={small ? 62 : 84} fill="#fff" />
       {!small && (
-        <g textAnchor="middle" fill="#0E2230" aria-hidden>
+        <g textAnchor="middle" fill="#0E2230" aria-hidden pointerEvents="none">
           <text key={dateLabel} className="roll" x="200" y={hasTime || unknown ? 181 : 198} fontSize="20" fontWeight="600">{valid ? dateLabel : "Date of birth"}</text>
           {hasTime && <text x="200" y="217" fontSize="35" fontWeight="650" style={{ fontVariantNumeric: "tabular-nums", fontStretch: "112%" }}>{timeLabel}</text>}
           {unknown && <text key="unknown" className="roll" x="200" y="209" fontSize="19" fontWeight="600" fill="#875000">Time not known</text>}

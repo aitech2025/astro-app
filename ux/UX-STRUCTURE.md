@@ -93,5 +93,11 @@ Initial UI locales English, Hindi and Telugu; Sanskrit terminology layer. Store 
 ## Design system
 Consumer-first, editorial and reassuring. Clear hierarchy, readable cards, warm but restrained celestial accents, strong typography and accessible contrast. Avoid neon gradients, glowing zodiac wheels, alarmist warning colors and cluttered technical dashboards. Web WCAG 2.2 AA; mobile dynamic type and screen-reader labels.
 
+### In the web app
+- Colours and type are in `apps/web/tailwind.config.ts` and `globals.css`: pale sky background, white cards, dark ink, and marigold for the sun and the current choice. Teal, marigold and brick mark favourable, mixed and take care, always with words. The typeface is Anek, which also has Devanagari and Telugu versions for later.
+- Shared pieces are in `src/components/ui.tsx` and `tabs.tsx`. Use them for new pages. The menu and footer are in the root layout, so they stay still between pages.
+- The birth dial (`moment-dial.tsx`) shows only the date and time entered. The sky ring (`sky-ring.tsx`) shows only positions the engine calculated.
+- Motion shows what changed: one main movement at a time, mostly under half a second. All of it stops when the person's device asks for reduced motion.
+
 ## Language and safety
 Prefer "traditional interpretation", "may indicate", "this period may be useful for". Avoid guaranteed/certain, diagnosis, cure, assured investment or legal outcome. Every prediction/report carries a concise disclaimer. Do not use anxiety, fear or urgency to drive engagement or purchases.

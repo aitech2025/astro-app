@@ -21,7 +21,7 @@ export function SiteHeader() {
   const current = useCurrent();
   const { track, marker } = useSlider(current);
   return (
-    <header className="sticky top-0 z-20 bg-canvas/95">
+    <header className="sticky top-0 z-20 bg-canvas">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link href="/" className="heading flex min-h-11 items-center gap-2.5 text-xl"><Mark />Astro</Link>
         <nav aria-label="Main" className="hidden lg:block">

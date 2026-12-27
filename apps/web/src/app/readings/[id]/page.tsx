@@ -101,7 +101,7 @@ function Answer({ answer, today }: { answer: SystemAnswer; today: string }) {
   const findings = applied(answer.findings);
   return (
     <>
-      {answer.abstention_reason && <p className="text-ink-soft">{REASON[answer.abstention_reason]}</p>}
+      {answer.abstention_reason && <p className="mb-4 text-ink-soft">{REASON[answer.abstention_reason]}</p>}
       <ul>
         {findings.map((f) => (
           <li key={f.rule_id} className="grid gap-x-5 gap-y-1.5 border-t border-line py-3.5 sm:grid-cols-[7.5rem_1fr]">
