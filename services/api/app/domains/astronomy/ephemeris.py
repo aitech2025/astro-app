@@ -118,12 +118,17 @@ def _placidus(ramc, obliquity, phi, ascendant):
     return np.array([(upper | opposite)[house] for house in range(1, 13)])
 
 
+def check_year(year: int) -> None:
+    first, last = SUPPORTED_YEARS
+    if not first <= year <= last:
+        raise UnsupportedDate(f"Dates from {first} to {last} are supported.")
+
+
 def sky_at(instants: tuple[datetime, ...], latitude: float, longitude: float,
            ayanamsha_at: Callable = lahiri_ayanamsha) -> Sky:
-    first, last = SUPPORTED_YEARS
     instants = tuple(i.astimezone(timezone.utc) for i in instants)
-    if any(not first <= i.year <= last for i in instants):
-        raise UnsupportedDate(f"Dates from {first} to {last} are supported.")
+    for instant in instants:
+        check_year(instant.year)
     t = _times(instants)
     earth = _kernel()["earth"]
     dpsi, deps = nutationlib.iau2000a_radians(t)

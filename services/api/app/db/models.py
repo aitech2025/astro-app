@@ -2,7 +2,7 @@
 import uuid
 from datetime import date, datetime, time
 from typing import Any
-from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, Numeric, String, Text, Time, UniqueConstraint, func
+from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, ForeignKeyConstraint, Index, Integer, Numeric, String, Text, Time, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 from app.db.base import Base
@@ -59,7 +59,10 @@ class Person(Base):
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = created_at()
     updated_at: Mapped[datetime] = updated_at()
-    __table_args__ = (Index("ix_people_workspace_created", "workspace_id", "created_at"),)
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "id", name="uq_people_workspace_id_id"),
+        Index("ix_people_workspace_created", "workspace_id", "created_at"),
+    )
 
 class BirthProfile(Base):
     __tablename__ = "birth_profiles"
@@ -81,6 +84,27 @@ class BirthProfile(Base):
     created_at: Mapped[datetime] = created_at()
     updated_at: Mapped[datetime] = updated_at()
     __table_args__ = (Index("ix_birth_profiles_workspace_person", "workspace_id", "person_id"),)
+
+class Reading(Base):
+    """One finished engine result, with the birth details it used. A database trigger refuses updates."""
+    __tablename__ = "readings"
+    id: Mapped[uuid.UUID] = uuid_pk()
+    workspace_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workspaces.id", ondelete="CASCADE"), nullable=False)
+    person_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    birth_snapshot: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    engine_version: Mapped[str] = mapped_column(String(48), nullable=False)
+    # Covers the birth details and the result, so asking twice gives the same reading.
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = created_at()
+    __table_args__ = (
+        # The person must be in the same workspace. Deleting the person deletes their readings.
+        ForeignKeyConstraint(["workspace_id", "person_id"], ["people.workspace_id", "people.id"],
+                             name="fk_readings_person_in_workspace", ondelete="CASCADE"),
+        UniqueConstraint("person_id", "content_hash", name="uq_readings_person_content"),
+        Index("ix_readings_workspace_created", "workspace_id", "created_at"),
+        Index("ix_readings_workspace_person", "workspace_id", "person_id"),
+    )
 
 class CalculationProfile(Base):
     __tablename__ = "calculation_profiles"

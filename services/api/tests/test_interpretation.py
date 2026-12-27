@@ -7,7 +7,7 @@ from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from app.api.routes.predictions import check_adult
+from app.api.birth_input import check_adult
 from app.core.auth import get_current_account
 from app.core.config import settings
 from app.domains.astronomy.chart import Chart

@@ -6,6 +6,7 @@
 
 - **Identity:** `users` maps an authenticated OIDC subject to an Astro account. The identity provider remains replaceable.
 - **Personal ownership:** one `workspaces` row per consumer account is the tenant boundary. The initial model intentionally does not expose team memberships or professional workspaces.
+- **Readings:** `readings` keeps each finished engine result with the birth details it used. A trigger refuses updates, and a reading must belong to a person in the same workspace.
 - **People:** `people` and `birth_profiles` separate a saved person from one set of birth inputs. A consumer can maintain their own profile and permitted family profiles.
 - **Calculation:** `calculation_profiles`, `charts`, `chart_calculations`, and `chart_facts` separate calculation configuration, chart identity, immutable calculation executions, and queryable derived facts.
 - **Knowledge:** `knowledge_sources`, `knowledge_rules`, and `knowledge_releases` hold source traceability and versioned publication state.
