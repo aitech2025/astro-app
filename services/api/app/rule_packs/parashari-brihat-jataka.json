@@ -1,0 +1,2543 @@
+{
+ "pack_id": "parashari-brihat-jataka",
+ "version": "0.1.0",
+ "system": "parashari",
+ "status": "draft",
+ "reviewed_by": [],
+ "note": "Draft for domain review. Wording is a plain-language paraphrase of the cited verses. Statements about health, death, children, caste, sexuality and physical appearance are left out on purpose. Directions, and the way they become a conclusion, have not been approved.",
+ "rules": [
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-LAGNA-SUN",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Income is linked with the father.",
+   "timing_planet": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-LAGNA-MOON",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Income is linked with the mother.",
+   "timing_planet": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-LAGNA-MARS",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mars",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Income is linked with rivals or competitors.",
+   "timing_planet": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-LAGNA-MERCURY",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Income is linked with friends.",
+   "timing_planet": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-LAGNA-JUPITER",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Jupiter",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Income is linked with brothers and sisters.",
+   "timing_planet": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-LAGNA-VENUS",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Venus",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Income is linked with a spouse or partner.",
+   "timing_planet": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-LAGNA-SATURN",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Income is linked with employees or people who serve.",
+   "timing_planet": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-MOON-SUN",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      10
+     ],
+     "reference": "Moon"
+    }
+   ],
+   "text": "Income is linked with the father.",
+   "timing_planet": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-MOON-MARS",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mars",
+     "houses": [
+      10
+     ],
+     "reference": "Moon"
+    }
+   ],
+   "text": "Income is linked with rivals or competitors.",
+   "timing_planet": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-MOON-MERCURY",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      10
+     ],
+     "reference": "Moon"
+    }
+   ],
+   "text": "Income is linked with friends.",
+   "timing_planet": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-MOON-JUPITER",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Jupiter",
+     "houses": [
+      10
+     ],
+     "reference": "Moon"
+    }
+   ],
+   "text": "Income is linked with brothers and sisters.",
+   "timing_planet": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-MOON-VENUS",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Venus",
+     "houses": [
+      10
+     ],
+     "reference": "Moon"
+    }
+   ],
+   "text": "Income is linked with a spouse or partner.",
+   "timing_planet": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.01.SOURCE-MOON-SATURN",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      10
+     ],
+     "reference": "Moon"
+    }
+   ],
+   "text": "Income is linked with employees or people who serve.",
+   "timing_planet": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "A person gets wealth from his father, mother, enemy, friend, brother, wife or servant according as the planet which occupies the 10th house"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-LAGNA-SUN",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Lagna",
+     "planet": "Sun"
+    }
+   ],
+   "text": "Suited work: medicine and healing, gold, fragrances or woollen cloth.",
+   "timing_planet": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "a person will get wealth by dealing in perfumes, gold, woollen fabric, medicine"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-LAGNA-MOON",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Lagna",
+     "planet": "Moon"
+    }
+   ],
+   "text": "Suited work: farming and land, products of water, or work for or with women.",
+   "timing_planet": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "he will get wealth by tilling lands, by dealing in the productions of water"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-LAGNA-MARS",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Lagna",
+     "planet": "Mars"
+    }
+   ],
+   "text": "Suited work: metals and minerals, fire and energy, weapons, or bold ventures.",
+   "timing_planet": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "dealing in metals or minerals, fire (d) weapons and will also acquire wealth by acts of boldness"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-LAGNA-MERCURY",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Lagna",
+     "planet": "Mercury"
+    }
+   ],
+   "text": "Suited work: writing, accounts, and skilled craft or design.",
+   "timing_planet": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "the person will be a writer, an accountant, and the like"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.03.WORK-LAGNA-JUPITER",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Lagna",
+     "planet": "Jupiter"
+    }
+   ],
+   "text": "Suited work: learned or religious institutions, mining, or service for good causes.",
+   "timing_planet": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "a person will get wealth through Brahmins, the Devas or learned men, through mines"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.03.WORK-LAGNA-VENUS",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Lagna",
+     "planet": "Venus"
+    }
+   ],
+   "text": "Suited work: gems, silver and other metals, or cattle.",
+   "timing_planet": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "the person will get wealth by dealing in gems, (d) silver and other metals"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.03.WORK-LAGNA-SATURN",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Lagna",
+     "planet": "Saturn"
+    }
+   ],
+   "text": "Suited work: hard physical work or carrying loads.",
+   "timing_planet": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "the person will acquire wealth by means of hard labour"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-MOON-SUN",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Moon",
+     "planet": "Sun"
+    }
+   ],
+   "text": "Suited work: medicine and healing, gold, fragrances or woollen cloth.",
+   "timing_planet": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "a person will get wealth by dealing in perfumes, gold, woollen fabric, medicine"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-MOON-MOON",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Moon",
+     "planet": "Moon"
+    }
+   ],
+   "text": "Suited work: farming and land, products of water, or work for or with women.",
+   "timing_planet": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "he will get wealth by tilling lands, by dealing in the productions of water"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-MOON-MARS",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Moon",
+     "planet": "Mars"
+    }
+   ],
+   "text": "Suited work: metals and minerals, fire and energy, weapons, or bold ventures.",
+   "timing_planet": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "dealing in metals or minerals, fire (d) weapons and will also acquire wealth by acts of boldness"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-MOON-MERCURY",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Moon",
+     "planet": "Mercury"
+    }
+   ],
+   "text": "Suited work: writing, accounts, and skilled craft or design.",
+   "timing_planet": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "the person will be a writer, an accountant, and the like"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.03.WORK-MOON-JUPITER",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Moon",
+     "planet": "Jupiter"
+    }
+   ],
+   "text": "Suited work: learned or religious institutions, mining, or service for good causes.",
+   "timing_planet": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "a person will get wealth through Brahmins, the Devas or learned men, through mines"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.03.WORK-MOON-VENUS",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Moon",
+     "planet": "Venus"
+    }
+   ],
+   "text": "Suited work: gems, silver and other metals, or cattle.",
+   "timing_planet": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "the person will get wealth by dealing in gems, (d) silver and other metals"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.03.WORK-MOON-SATURN",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Moon",
+     "planet": "Saturn"
+    }
+   ],
+   "text": "Suited work: hard physical work or carrying loads.",
+   "timing_planet": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "the person will acquire wealth by means of hard labour"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-SUN-SUN",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Sun",
+     "planet": "Sun"
+    }
+   ],
+   "text": "Suited work: medicine and healing, gold, fragrances or woollen cloth.",
+   "timing_planet": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "a person will get wealth by dealing in perfumes, gold, woollen fabric, medicine"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-SUN-MOON",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Sun",
+     "planet": "Moon"
+    }
+   ],
+   "text": "Suited work: farming and land, products of water, or work for or with women.",
+   "timing_planet": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "he will get wealth by tilling lands, by dealing in the productions of water"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-SUN-MARS",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Sun",
+     "planet": "Mars"
+    }
+   ],
+   "text": "Suited work: metals and minerals, fire and energy, weapons, or bold ventures.",
+   "timing_planet": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "dealing in metals or minerals, fire (d) weapons and will also acquire wealth by acts of boldness"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.02.WORK-SUN-MERCURY",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Sun",
+     "planet": "Mercury"
+    }
+   ],
+   "text": "Suited work: writing, accounts, and skilled craft or design.",
+   "timing_planet": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "the person will be a writer, an accountant, and the like"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.03.WORK-SUN-JUPITER",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Sun",
+     "planet": "Jupiter"
+    }
+   ],
+   "text": "Suited work: learned or religious institutions, mining, or service for good causes.",
+   "timing_planet": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "a person will get wealth through Brahmins, the Devas or learned men, through mines"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.03.WORK-SUN-VENUS",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Sun",
+     "planet": "Venus"
+    }
+   ],
+   "text": "Suited work: gems, silver and other metals, or cattle.",
+   "timing_planet": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "the person will get wealth by dealing in gems, (d) silver and other metals"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.03.WORK-SUN-SATURN",
+   "topics": [
+    "career"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "house_lord_navamsa_lord",
+     "house": 10,
+     "reference": "Sun",
+     "planet": "Saturn"
+    }
+   ],
+   "text": "Suited work: hard physical work or carrying loads.",
+   "timing_planet": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "the person will acquire wealth by means of hard labour"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-10.04.BENEFICS",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "benefics",
+     "houses": [
+      1,
+      2,
+      11
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "Income can come in several ways.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 10.4",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch10-avocation.md",
+    "quote": "powerful benefic planets occupy the llth house, the Lagna or the 2nd house, the person will acquire wealth in varicms ways"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.01.SUN-H2",
+   "topics": [
+    "money"
+   ],
+   "direction": "mixed",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      2
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Much wealth, with a risk of losing it to the authorities.",
+   "scaled_by": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will be greatly rich, will have his wealth carried away by the king"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.02.SUN-H5",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      5
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Money may be short.",
+   "scaled_by": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "he will have no sons and will be poor"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.03.SUN-H9",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      9
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Wealth and comfort.",
+   "scaled_by": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will have sons, wealth and comfort"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.03.SUN-H10",
+   "topics": [
+    "career"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Comfort and authority.",
+   "scaled_by": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will live in comfort and will be powerful"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.03.SUN-H11",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      11
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Strong gains.",
+   "scaled_by": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will be very rich"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MARS-H5",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mars",
+     "houses": [
+      5
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Money may be short.",
+   "scaled_by": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) he will produce the same effects as the Sun in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MARS-H10",
+   "topics": [
+    "career"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mars",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Comfort and authority.",
+   "scaled_by": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) he will produce the same effects as the Sun in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MARS-H11",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mars",
+     "houses": [
+      11
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Strong gains.",
+   "scaled_by": "Mars",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) he will produce the same effects as the Sun in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MERCURY-H9",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      9
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Wealth and comfort.",
+   "scaled_by": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "If he occupy the 9th, 10th, llth and 12th houses he will produce the same effects as the Sun"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MERCURY-H10",
+   "topics": [
+    "career"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Comfort and authority.",
+   "scaled_by": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "If he occupy the 9th, 10th, llth and 12th houses he will produce the same effects as the Sun"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MERCURY-H11",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      11
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Strong gains.",
+   "scaled_by": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "If he occupy the 9th, 10th, llth and 12th houses he will produce the same effects as the Sun"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.09.SATURN-H2",
+   "topics": [
+    "money"
+   ],
+   "direction": "mixed",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      2
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Much wealth, with a risk of losing it to the authorities.",
+   "scaled_by": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the effects will be the same as those of the Sun in the same places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.09.SATURN-H5",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      5
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Money may be short.",
+   "scaled_by": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the effects will be the same as those of the Sun in the same places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.09.SATURN-H9",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      9
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Wealth and comfort.",
+   "scaled_by": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the effects will be the same as those of the Sun in the same places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.09.SATURN-H10",
+   "topics": [
+    "career"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Comfort and authority.",
+   "scaled_by": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the effects will be the same as those of the Sun in the same places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.09.SATURN-H11",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      11
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Strong gains.",
+   "scaled_by": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the effects will be the same as those of the Sun in the same places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.05.MOON-H9",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      9
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Wealth, and the goodwill of others.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.5",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will be liked by all and will have sons, friends, kinsmen and wealth"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.05.MOON-H10",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Success in undertakings, with wealth and good judgement.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.5",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "he will be successful in all places, will be virtuous, wealthy, intelligent and valorous"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.05.MOON-H11",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      11
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Recognition and gains.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.5",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will be famous and will gain wealth and the like"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.04.MOON-H1-CANCER",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      1
+     ],
+     "reference": "Lagna"
+    },
+    {
+     "op": "in_sign",
+     "body": "Lagna",
+     "signs": [
+      "Cancer"
+     ]
+    }
+   ],
+   "text": "Wealth.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.4",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if the rising sign occupied by the Moon be Cancer, Aries or Taurus the person will be rich, will have many sons or will be wealthy respectively"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.04.MOON-H1-TAURUS",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Moon",
+     "houses": [
+      1
+     ],
+     "reference": "Lagna"
+    },
+    {
+     "op": "in_sign",
+     "body": "Lagna",
+     "signs": [
+      "Taurus"
+     ]
+    }
+   ],
+   "text": "Wealth.",
+   "scaled_by": "Moon",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.4",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if the rising sign occupied by the Moon be Cancer, Aries or Taurus the person will be rich, will have many sons or will be wealthy respectively"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MERCURY-H2",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      2
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Wealth.",
+   "scaled_by": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the 2nd house, the person will be wealthy"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.06.MERCURY-H5",
+   "topics": [
+    "career"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Mercury",
+     "houses": [
+      5
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "A senior advisory or government post.",
+   "scaled_by": "Mercury",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "he will be a minister under a king"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.07.JUPITER-H10",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Jupiter",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Wealth through work.",
+   "scaled_by": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.7",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.08.VENUS-H10",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Venus",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Wealth through work.",
+   "scaled_by": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.8",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) the effects will be the same as those of Jupiter in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.07.JUPITER-H11",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Jupiter",
+     "houses": [
+      11
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Steady gains.",
+   "scaled_by": "Jupiter",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.7",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "will be a devotee, will be possessed of wealth, will be full of gain and will be wicked"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.08.VENUS-H11",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Venus",
+     "houses": [
+      11
+     ],
+     "reference": "Lagna"
+    }
+   ],
+   "text": "Steady gains.",
+   "scaled_by": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.8",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if he occupy the remaining houses (a) the effects will be the same as those of Jupiter in those places"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.08.VENUS-PISCES",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Venus",
+     "signs": [
+      "Pisces"
+     ]
+    }
+   ],
+   "text": "Wealth.",
+   "scaled_by": "Venus",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.8",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if Venus occupy sign Pisces at the time of birth, the person will become rich"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.09.SATURN-H1-STRONG",
+   "topics": [
+    "career",
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      1
+     ],
+     "reference": "Lagna"
+    },
+    {
+     "op": "in_sign",
+     "body": "Lagna",
+     "signs": [
+      "Libra",
+      "Sagittarius",
+      "Capricorn",
+      "Aquarius",
+      "Pisces"
+     ]
+    }
+   ],
+   "text": "Comfort, learning and local leadership.",
+   "scaled_by": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "the person will be as happy as a king, will rule over a village or a town, will be learned"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.09.SATURN-H1-OTHER",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Saturn",
+     "houses": [
+      1
+     ],
+     "reference": "Lagna"
+    },
+    {
+     "op": "in_sign",
+     "body": "Lagna",
+     "signs": [
+      "Aries",
+      "Taurus",
+      "Gemini",
+      "Cancer",
+      "Leo",
+      "Virgo",
+      "Scorpio"
+     ]
+    }
+   ],
+   "text": "Money may be short.",
+   "scaled_by": "Saturn",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "If at the time of birth of a person Saturn occupy the Ascendant, such person will be poor"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.01.SUN-H1-LIBRA",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      1
+     ],
+     "reference": "Lagna"
+    },
+    {
+     "op": "in_sign",
+     "body": "Lagna",
+     "signs": [
+      "Libra"
+     ]
+    }
+   ],
+   "text": "Money may be short.",
+   "scaled_by": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if Libra be the rising sign and the Sun occupy it, the person will be blind and poor"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.01.SUN-H1-ARIES",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "in_house",
+     "planet": "Sun",
+     "houses": [
+      1
+     ],
+     "reference": "Lagna"
+    },
+    {
+     "op": "in_sign",
+     "body": "Lagna",
+     "signs": [
+      "Aries"
+     ]
+    }
+   ],
+   "text": "Wealth.",
+   "scaled_by": "Sun",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if Aries be the rising sign and the Sun occupy it, the person will be rich"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.BENEFIC-H10",
+   "topics": [
+    "career"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "benefics",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "A helpful planet supports work.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "benefic planets promote the Bhavas while malefic ones reduce them"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.MALEFIC-H10",
+   "topics": [
+    "career"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "malefics",
+     "houses": [
+      10
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "A difficult planet puts pressure on work.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "benefic planets promote the Bhavas while malefic ones reduce them"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.BENEFIC-H2",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "benefics",
+     "houses": [
+      2
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "A helpful planet supports savings.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "benefic planets promote the Bhavas while malefic ones reduce them"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.MALEFIC-H2",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "malefics",
+     "houses": [
+      2
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "A difficult planet puts pressure on savings.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "benefic planets promote the Bhavas while malefic ones reduce them"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.BENEFIC-H11",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "benefics",
+     "houses": [
+      11
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "A helpful planet supports gains.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "benefic planets promote the Bhavas while malefic ones reduce them"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.MALEFIC-H11",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "malefics",
+     "houses": [
+      11
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "A difficult planet puts pressure on gains.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "benefic planets promote the Bhavas while malefic ones reduce them"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.BENEFIC-H12",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "benefics",
+     "houses": [
+      12
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "Protection from losses.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if a benefic planet occupy the 12th house, there will be no loss to the person"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-20.10.MALEFIC-H12",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": "malefics",
+     "houses": [
+      12
+     ],
+     "reference": "Lagna",
+     "minimum": 1,
+     "maximum": 7
+    }
+   ],
+   "text": "Watch for losses.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 20.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch20-planets-in-the-houses-bhavas.md",
+    "quote": "if a malefic planet occupy it, there will be an increase of loss"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-13.05.SUNAPHA",
+   "topics": [
+    "money",
+    "nature"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mars",
+      "Mercury",
+      "Jupiter",
+      "Venus",
+      "Saturn"
+     ],
+     "houses": [
+      2
+     ],
+     "reference": "Moon",
+     "minimum": 1,
+     "maximum": 5
+    },
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mars",
+      "Mercury",
+      "Jupiter",
+      "Venus",
+      "Saturn"
+     ],
+     "houses": [
+      12
+     ],
+     "reference": "Moon",
+     "minimum": 0,
+     "maximum": 0
+    }
+   ],
+   "text": "Self-made wealth, intelligence and a good name.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 13.5",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch13-lunar-yogas.md",
+    "quote": "A person born in a Sunapha yoga will be possessed of self-acquired property"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-13.05.ANAPHA",
+   "topics": [
+    "nature"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mars",
+      "Mercury",
+      "Jupiter",
+      "Venus",
+      "Saturn"
+     ],
+     "houses": [
+      12
+     ],
+     "reference": "Moon",
+     "minimum": 1,
+     "maximum": 5
+    },
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mars",
+      "Mercury",
+      "Jupiter",
+      "Venus",
+      "Saturn"
+     ],
+     "houses": [
+      2
+     ],
+     "reference": "Moon",
+     "minimum": 0,
+     "maximum": 0
+    }
+   ],
+   "text": "Influence, self-control and a good reputation.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 13.5",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch13-lunar-yogas.md",
+    "quote": "A person born in an Anapha yoga will be a man of influence and authority"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-13.06.DURUDHURA",
+   "topics": [
+    "money",
+    "nature"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mars",
+      "Mercury",
+      "Jupiter",
+      "Venus",
+      "Saturn"
+     ],
+     "houses": [
+      2
+     ],
+     "reference": "Moon",
+     "minimum": 1,
+     "maximum": 5
+    },
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mars",
+      "Mercury",
+      "Jupiter",
+      "Venus",
+      "Saturn"
+     ],
+     "houses": [
+      12
+     ],
+     "reference": "Moon",
+     "minimum": 1,
+     "maximum": 5
+    }
+   ],
+   "text": "Comfort, wealth and generosity.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 13.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch13-lunar-yogas.md",
+    "quote": "A person born in a Durudhura yoga will be in the enjoyment of all manner of pleasures"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-13.06.KEMADRUMA",
+   "topics": [
+    "money"
+   ],
+   "direction": "cautionary",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mars",
+      "Mercury",
+      "Jupiter",
+      "Venus",
+      "Saturn"
+     ],
+     "houses": [
+      2,
+      12
+     ],
+     "reference": "Moon",
+     "minimum": 0,
+     "maximum": 0
+    },
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mercury",
+      "Jupiter",
+      "Venus"
+     ],
+     "houses": [
+      3,
+      6,
+      10,
+      11
+     ],
+     "reference": "Lagna",
+     "minimum": 0,
+     "maximum": 0
+    },
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mercury",
+      "Jupiter",
+      "Venus"
+     ],
+     "houses": [
+      3,
+      6,
+      10,
+      11
+     ],
+     "reference": "Moon",
+     "minimum": 0,
+     "maximum": 2
+    }
+   ],
+   "text": "Money and position may take longer to build.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 13.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch13-lunar-yogas.md",
+    "quote": "will do deeds not suited to his rank in life, will be poor, will serve under others"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-13.09.GROWTH-LAGNA-3",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mercury",
+      "Jupiter",
+      "Venus"
+     ],
+     "houses": [
+      3,
+      6,
+      10,
+      11
+     ],
+     "reference": "Lagna",
+     "minimum": 3,
+     "maximum": 3
+    }
+   ],
+   "text": "Strong growth in wealth.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 13.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch13-lunar-yogas.md",
+    "quote": "If all the benefic planets (a) occupy the Upachaya places (b) from the Ascendant at the time of birth, a person will be very rich"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-13.09.GROWTH-LAGNA-2",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mercury",
+      "Jupiter",
+      "Venus"
+     ],
+     "houses": [
+      3,
+      6,
+      10,
+      11
+     ],
+     "reference": "Lagna",
+     "minimum": 2,
+     "maximum": 2
+    }
+   ],
+   "text": "Moderate growth in wealth.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 13.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch13-lunar-yogas.md",
+    "quote": "If two of the planets occupy the Upachaya places, a person will be moderately wealthy"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-13.09.GROWTH-MOON-3",
+   "topics": [
+    "money"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mercury",
+      "Jupiter",
+      "Venus"
+     ],
+     "houses": [
+      3,
+      6,
+      10,
+      11
+     ],
+     "reference": "Moon",
+     "minimum": 3,
+     "maximum": 3
+    }
+   ],
+   "text": "Moderate growth in wealth.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 13.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch13-lunar-yogas.md",
+    "quote": "if they occupy the Upachaya places from the Moon, lie will be moderately rich"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-13.02.ADHI",
+   "topics": [
+    "career"
+   ],
+   "direction": "favourable",
+   "conditions": [
+    {
+     "op": "count_in_houses",
+     "planets": [
+      "Mercury",
+      "Jupiter",
+      "Venus"
+     ],
+     "houses": [
+      6,
+      7,
+      8
+     ],
+     "reference": "Moon",
+     "minimum": 3,
+     "maximum": 3
+    }
+   ],
+   "text": "Leadership or high office.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 13.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch13-lunar-yogas.md",
+    "quote": "A person born in this yoga will become a general, a minister or a king"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.01.MOON-ARIES",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Aries"
+     ]
+    }
+   ],
+   "text": "Quick to forgive, fond of travel, proud and restless.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.1",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will be of a quickly relenting nature, will be fond of travels"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.02.MOON-TAURUS",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Taurus"
+     ]
+    }
+   ],
+   "text": "Generous, patient, influential and loyal to friends.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.2",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will be of patient nature"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.03.MOON-GEMINI",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Gemini"
+     ]
+    }
+   ],
+   "text": "Sharp-minded, witty and well-spoken, with a love of music and learning.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.3",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will possess curling hairs and a sharp intellect"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.04.MOON-CANCER",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Cancer"
+     ]
+    }
+   ],
+   "text": "Attached to friends, won over by kind words, fond of water; money comes and goes.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.4",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will be capable of being won over by kind words"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.05.MOON-LEO",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Leo"
+     ]
+    }
+   ],
+   "text": "Principled, bold and generous, but quick to anger.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.5",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will be of fixed principles"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.06.MOON-VIRGO",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Virgo"
+     ]
+    }
+   ],
+   "text": "Modest, truthful and intelligent, with skill in music, art and writing.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.6",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will be truthful, will be skilled in dance, music painting and bookmaking"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.07.MOON-LIBRA",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Libra"
+     ]
+    }
+   ],
+   "text": "Intelligent, respectful and honest about others' property; suited to trade and travel.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.7",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will never covet the property of other men"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.08.MOON-SCORPIO",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Scorpio"
+     ]
+    }
+   ],
+   "text": "Private and guarded; respected by people in authority.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.8",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will be respected by the king's family"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.09.MOON-SAGITTARIUS",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Sagittarius"
+     ]
+    }
+   ],
+   "text": "Articulate, inventive and hard-working; responds to kindness, not pressure.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.9",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will never yield to compulsion but only to kind treatment"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.10.MOON-CAPRICORN",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Capricorn"
+     ]
+    }
+   ],
+   "text": "Devoted to family, quick to understand, well liked, and unhurried at work.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.10",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will readily understand what is spoken"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.11.MOON-AQUARIUS",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Aquarius"
+     ]
+    }
+   ],
+   "text": "Loyal to friends and tireless, with ups and downs in fortune.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.11",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will rise and fall by turns"
+   }
+  },
+  {
+   "rule_id": "PAR-BJ-17.12.MOON-PISCES",
+   "topics": [
+    "nature"
+   ],
+   "direction": "descriptive",
+   "conditions": [
+    {
+     "op": "in_sign",
+     "body": "Moon",
+     "signs": [
+      "Pisces"
+     ]
+    }
+   ],
+   "text": "Learned and well-off, close to a partner, and able to overcome rivals.",
+   "source": {
+    "source_id": "SRC-BRIHATJATAKA",
+    "locator": "Brihat Jataka (Aiyar, 1905) 17.12",
+    "file": "knowledge-base/classical-library/texts/vedic/brihat-jataka/ch17-the-moon-in-the-signs.md",
+    "quote": "will enjoy hidden treasure"
+   }
+  }
+ ]
+}

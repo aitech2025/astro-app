@@ -6,5 +6,7 @@ class Settings(BaseSettings):
     auth_issuer: str | None = None
     auth_audience: str | None = None
     auth_jwks_url: str | None = None
+    # Draft rules have no reviewer. Turn this on only for internal previews, never in production.
+    allow_draft_rules: bool = False
 
 settings = Settings()

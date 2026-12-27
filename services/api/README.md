@@ -35,6 +35,29 @@ On the first authenticated request, Astro provisions a user and a personal works
 
 All profile queries are scoped to the authenticated account's workspace. Do not add endpoints that accept a workspace ID as an authorization substitute.
 
+## Prediction engine
+
+Birth details go in; a chart and a draft Parāśari reading for career and money come out. KP and Praśna are listed as not answering yet.
+
+Try it without signing in. Nothing is saved:
+
+```bash
+python -m app.cli --name Asha --date 1990-01-01 --time 12:00 --place "Hyderabad, Telangana"
+```
+
+Leave out `--time` if it is not known. Add `--uncertainty 30` if it is only roughly known.
+
+- `GET /api/v1/places?q=` — place search with coordinates and timezone.
+- `POST /api/v1/predictions/preview` — same input as a birth profile; adults only; nothing is stored.
+
+`ASTRO_ALLOW_DRAFT_RULES` is off by default. The API then returns the chart without predictions. Turn it on only for internal previews: no reviewer has approved the rules.
+
+An uncertain or unknown time is never replaced with a guess. The engine tests every few minutes of the possible range and keeps only what holds throughout.
+
+Code: `app/domains`. Rules: `app/rule_packs`. Planet positions are checked against Swiss Ephemeris reference charts in `tests/fixtures`.
+
+Place data: [GeoNames](https://www.geonames.org), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), trimmed. Any screen that uses it must credit GeoNames.
+
 ## Birth-time behavior
 
 - Unknown time is stored as null and never replaced with noon.

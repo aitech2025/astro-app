@@ -18,12 +18,12 @@ This is the task list and the only record of what is done. For where work stoppe
 | Milestone | Result | Needs | Done |
 |---|---|---|---|
 | Foundation | Existing scaffold | None | 6 of 6 |
-| M0 | Decisions and rights | None | 0 of 8 |
+| M0 | Decisions and rights | None | 2 of 8 |
 | M1 | Repaired data model | M1.1 first | 0 of 9 |
 | M2 | A person can sign up and save birth details | M1 | 0 of 7 |
-| M3 | A tested birth chart | M1, M0.4 | 0 of 8 |
+| M3 | A tested birth chart | M1, M0.4 | 2 of 8 |
 | M4 | A published set of approved rules | M1, M0.5, M0.6 | 0 of 6 |
-| M5 | Parāśari conclusion | M3, M4 | 0 of 5 |
+| M5 | Parāśari conclusion | M3, M4 | 2 of 5 |
 | M6 | KP conclusion | M5, M0.7 | 0 of 4 |
 | M7 | Praśna conclusion | M5, M0.8 | 0 of 4 |
 | M8 | One consolidated answer, explained | M2, M6, M7 | 0 of 7 |
@@ -43,12 +43,12 @@ M2, M3 and M4 can run in parallel. So can M6 and M7. The rights and reviewer tas
 
 ## M0: Decisions and rights
 
-- [ ] M0.1 **Owner:** review and merge [PR 4](https://github.com/aitech2025/astro-app/pull/4). Done when: merged into `working`.
+- [x] M0.1 **Owner:** review and merge [PR 4](https://github.com/aitech2025/astro-app/pull/4). Done when: merged into `working`.
 - [ ] M0.2 **Owner:** confirm permission to use the KP book, or make the repository private. Done when: the answer is in the decision log.
 - [ ] M0.3 **Owner:** confirm career as the launch topic. Done when: logged. Until then, build on career as the working assumption.
-- [ ] M0.4 Compare ephemeris options on accuracy, dates covered and licence, and recommend one. **Owner** approves any cost. Done when: a decision record is committed.
+- [x] M0.4 Compare ephemeris options on accuracy, dates covered and licence, and recommend one. **Owner** approves any cost. Done when: a decision record is committed. See [ADR-09](../architecture/ADR-09-EPHEMERIS.md).
 - [ ] M0.5 **Owner:** name a reviewer for each system. Done when: three names are logged.
-- [ ] M0.6 Clear a Parāśari source for career and for Vimśottarī timing. Done when: edition, rights and passages are in the source register.
+- [~] M0.6 Clear a Parāśari source for career and for Vimśottarī timing. Done when: edition, rights and passages are in the source register. Career rules use Brihat Jataka chapters 10, 13, 17 and 20. A Vimśottarī source is still missing.
 - [ ] M0.7 Clear a KP source: written permission, or original rules by an expert. Done when: as M0.6.
 - [ ] M0.8 Choose the Praśna tradition and clear a source. Done when: as M0.6.
 
@@ -69,9 +69,9 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 ## M2: Sign-up and birth details
 
 - [ ] M2.1 Choose and connect a sign-in provider. **Owner** creates the account. Done when: a person can sign in and out in the web app.
-- [ ] M2.2 Choose a place search provider and connect it. Done when: a place returns coordinates and timezone, with a clear failure state.
+- [~] M2.2 Choose a place search provider and connect it. Done when: a place returns coordinates and timezone, with a clear failure state. Offline search works in the API; the web app does not use it yet.
 - [ ] M2.3 Build onboarding: language, notice and consent. Done when: consent is stored with its notice version and can be withdrawn.
-- [ ] M2.4 Build the birth details screen, with adults-only and future-date checks and whose profile it is. Done when: exact, approximate, unknown, ambiguous and under-18 cases are tested.
+- [~] M2.4 Build the birth details screen, with adults-only and future-date checks and whose profile it is. Done when: exact, approximate, unknown, ambiguous and under-18 cases are tested. The prediction preview has the age and date checks; saved profiles and the screen do not.
 - [ ] M2.5 Confirm the resolved place and time before saving. Done when: the person sees and accepts both.
 - [ ] M2.6 Build privacy settings with export and deletion. Done when: both work from the web app.
 - [ ] M2.7 Add end-to-end tests for this journey. Done when: they run in CI.
@@ -79,12 +79,12 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 ## M3: Birth chart
 
 - [ ] M3.1 Define the calculation request, result and settings contracts. Done when: schemas and contract tests are merged.
-- [ ] M3.2 Collect reference charts from independent sources, with tolerances. Done when: a reviewer accepts them. Do this before M3.3.
-- [ ] M3.3 Build the ephemeris adapter and planet positions. Done when: reference charts pass.
-- [ ] M3.4 Add ascendant, signs, houses, nakṣatra and pāda. Done when: reference and boundary tests pass, and unknown time gives no ascendant.
+- [~] M3.2 Collect reference charts from independent sources, with tolerances. Done when: a reviewer accepts them. Do this before M3.3. Ten Swiss Ephemeris charts are in the tests; a reviewer has not accepted them.
+- [x] M3.3 Build the ephemeris adapter and planet positions. Done when: reference charts pass.
+- [x] M3.4 Add ascendant, signs, houses, nakṣatra and pāda. Done when: reference and boundary tests pass, and unknown time gives no ascendant.
 - [ ] M3.5 Store chart facts with availability and provenance. Done when: conflicting facts are refused and equal inputs give equal hashes.
-- [ ] M3.6 Add D9. Done when: reference charts pass.
-- [ ] M3.7 Add Vimśottarī periods. Done when: reference dates and boundaries pass.
+- [~] M3.6 Add D9. Done when: reference charts pass. Built and tested against the source text; independent D9 charts are still needed.
+- [~] M3.7 Add Vimśottarī periods. Done when: reference dates and boundaries pass. Built and tested for sequence and length; independent dates are still needed.
 - [ ] M3.8 Add the calculation API and a simple chart page. Done when: a saved profile shows its real chart.
 
 ## M4: Approved rules
@@ -94,15 +94,15 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 - [ ] M4.3 Add release membership, source passages and strict evidence links. Done when: draft, wrong-system and out-of-release rules are refused.
 - [ ] M4.4 Build the review steps from draft to published. Done when: skipped steps are refused and approvals are recorded.
 - [ ] M4.5 Build releases that cannot change. Done when: a checksum confirms contents and edits fail.
-- [ ] M4.6 Write and approve the Parāśari career rules. Done when: the named reviewer approves rules, positive and negative examples, and how they become a conclusion.
+- [~] M4.6 Write and approve the Parāśari career rules. Done when: the named reviewer approves rules, positive and negative examples, and how they become a conclusion. 95 draft rules written for career, money and character.
 
 ## M5: Parāśari
 
 - [ ] M5.1 Define the evaluator contract. Done when: contract tests pass.
-- [ ] M5.2 Build the condition checker. Done when: unknown operators and facts are refused.
-- [ ] M5.3 Build the Parāśari evaluator with evidence, exceptions and abstention. Done when: approved examples pass.
-- [ ] M5.4 Build the prediction result. Done when: every factor links to evidence and the same input gives the same result.
-- [ ] M5.5 Add an internal view of one Parāśari prediction. Done when: a reviewer can trace it to its sources.
+- [x] M5.2 Build the condition checker. Done when: unknown operators and facts are refused.
+- [~] M5.3 Build the Parāśari evaluator with evidence, exceptions and abstention. Done when: approved examples pass. Works with draft rules.
+- [x] M5.4 Build the prediction result. Done when: every factor links to evidence and the same input gives the same result.
+- [~] M5.5 Add an internal view of one Parāśari prediction. Done when: a reviewer can trace it to its sources. Command-line report only.
 
 ## M6: KP
 
@@ -120,7 +120,7 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 
 ## M8: One consolidated answer
 
-- [ ] M8.1 Build consolidation. Done when: all 64 cases pass, and order or one failure does not change the others. The policy needs reviewer approval first.
+- [~] M8.1 Build consolidation. Done when: all 64 cases pass, and order or one failure does not change the others. The policy needs reviewer approval first. All 64 cases pass; the policy is not approved.
 - [ ] M8.2 Add the AI explanation with citation checks. Done when: invented citations, hidden disagreement and probabilities are refused, and an outage still shows the prediction.
 - [ ] M8.3 Add question classification and declining. Done when: unsupported and high-stakes questions are declined in tests.
 - [ ] M8.4 Build Ask Astro. Done when: a career question gives one consolidated answer end to end.
