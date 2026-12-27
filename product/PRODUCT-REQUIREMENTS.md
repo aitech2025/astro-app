@@ -7,7 +7,7 @@ Astro is a multilingual, consumer-first astrology and personal-guidance platform
 
 **Consumer promise:** Your life. Your questions. Your cosmic guidance.
 
-Consumers should not need to know or choose an astrology practice to use Astro. Technical details remain available through an optional **Astrology Details** view. The product must never conceal which method produced a result from users who choose to inspect it, or blend incompatible rules without provenance.
+Consumers should not need to know or choose an astrology practice to use Astro. Technical details remain available through an optional **Astrology Details** view. The product combines the separate conclusions of the three systems into one consolidated prediction, following the [consolidated prediction policy](CONSOLIDATED-PREDICTION-POLICY.md). It must never conceal what each system concluded, or mix their rules.
 
 Astrology is a traditional belief and interpretive practice; predictive claims are not scientifically established. Astro must not provide medical diagnosis, legal advice, investment advice or guaranteed outcomes.
 
@@ -22,7 +22,7 @@ Astrology is a traditional belief and interpretive practice; predictive claims a
 ## Product principles
 1. Lead with the consumer's question or life topic, not astrology terminology.
 2. Keep Parāśari, KP and Praśna engines and rules independent internally.
-3. A consumer does not have to select a system; the orchestrator selects only an applicable, supported workflow and records why.
+3. A consumer does not have to select a system; Astro runs every system the question supports and gives one consolidated answer.
 4. Separate astronomical calculation facts, rule evaluation and AI narrative.
 5. Every prediction is traceable to calculation settings, evaluator, knowledge release and evidence.
 6. AI explains structured results; it never invents astronomical facts or unapproved rules.
@@ -43,7 +43,7 @@ Astrology is a traditional belief and interpretive practice; predictive claims a
 - Invite the user to explore Astrology Details without making it mandatory.
 
 ### Home
-- Personalised daily outlook.
+- Latest consolidated prediction; daily outlook when released.
 - Today’s overview across selected life areas.
 - Relevant upcoming periods and saved questions.
 - Clear route to Ask Astro and deeper predictions.
@@ -63,7 +63,8 @@ Astrology is a traditional belief and interpretive practice; predictive claims a
 ### Ask Astro
 - Natural-language questions in supported languages.
 - Conversational follow-up with relevant user context and consent.
-- Distinguish birth-chart analysis from question-time Praśna analysis.
+- Confirm the question time and place, so that Praśna can be included alongside the birth-chart systems.
+- Give one consolidated answer with its agreement label; keep birth-chart and question-time results distinct in Astrology Details.
 - If the question is not suitable for a supported method or evidence is inadequate, explain the limitation and abstain.
 - Responses are grounded in structured calculation and approved evaluator evidence.
 - Provide concise answer first, then supporting context and optional technical detail.
@@ -99,8 +100,8 @@ Astrology is a traditional belief and interpretive practice; predictive claims a
 - Parāśari: chart factors, divisional charts, daśā, yogas, transits and approved topic-specific evaluators.
 - KP: cusps, sub-lords, significators, ruling planets, event-oriented evaluation and supported horary workflows.
 - Praśna: question, exact timestamp/timezone and location capture, chart generation and tradition-specific evaluation.
-- Engines remain separately versioned and testable. Consumer-facing orchestration must not combine their rules into an untraceable score.
-- A result may use one primary method or separately labelled corroborating analyses only when the product has a reviewed policy for doing so.
+- Engines remain separately versioned and testable. Consolidation combines their conclusions, never their rules, and never produces an untraceable score.
+- Question-led results consolidate all three systems. Results without a question, such as daily outlooks, consolidate Parāśari and KP.
 
 ## Calculation requirements
 - Capture date, local time, precision/uncertainty, place, coordinates and IANA timezone.
@@ -125,6 +126,7 @@ Astrology is a traditional belief and interpretive practice; predictive claims a
 ## Identity, privacy and security
 - Personal consumer account and user-owned profiles.
 - Family profiles with explicit access controls and consent safeguards.
+- Adults only at launch: decline accounts and birth profiles for people under 18. India's limits on tracking and targeting children start on 13 May 2027; get legal advice before allowing under-18 profiles.
 - MFA/session management where appropriate.
 - Tenant/user authorization on every read/write.
 - Encryption in transit and at rest; PII-redacted logs.
@@ -149,7 +151,7 @@ Astrology is a traditional belief and interpretive practice; predictive claims a
 - Preserve user data and export access on cancellation.
 
 ## Non-goals for initial release
-Astrologer marketplace, live consultations, professional CRM, team workspaces, social network, live video, automated health/legal/financial advice, guaranteed predictions, universal mixed-system judgment, or arbitrary code execution from knowledge records.
+Astrologer marketplace, live consultations, professional CRM, team workspaces, social network, live video, automated health/legal/financial advice, guaranteed predictions, mixing rules between systems, or arbitrary code execution from knowledge records.
 
 ## Quality attributes
 - Web accessibility target WCAG 2.2 AA; accessible mobile controls.
@@ -162,7 +164,9 @@ Astrologer marketplace, live consultations, professional CRM, team workspaces, s
 - Personalised predictions are reproducible from stored inputs, calculation settings and versioned knowledge.
 
 ## MVP boundary
-Responsive consumer web app; low-friction onboarding; birth profile; reliable core chart; selected Parāśari, KP and Praśna capabilities behind an internal orchestrator; daily and topic-based personalised predictions; Ask Astro; optional Astrology Details; saved history; basic compatibility; one or two high-quality reports; English launch with Hindi/Telugu-ready architecture and pilot translations; freemium entitlements and test-mode billing.
+Responsive consumer web app; low-friction onboarding; birth profile; reliable core chart; independent Parāśari, KP and Praśna evaluators for one launch topic (proposed: career); one consolidated prediction per question; Ask Astro for supported questions on that topic; optional Astrology Details showing each system; saved history; one high-quality report; English launch with Hindi/Telugu-ready architecture and pilot translations; freemium entitlements and test-mode billing.
+
+**Next after launch:** daily outlook, once transit calculations are tested; then more topics, weekly/monthly outlooks and compatibility.
 
 ## Success metrics
 - Onboarding completion and birth-profile completion.

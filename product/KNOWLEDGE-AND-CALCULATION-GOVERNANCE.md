@@ -24,6 +24,9 @@ Defaults are explicit and configurable. Never silently retroactively apply a new
 ## Calculation/interpretation/AI boundary
 Deterministic calculation produces immutable facts. Rules consume those facts and return evidence. AI explains structured evidence. AI cannot create astronomical facts or alter rule logic.
 
+## Consolidation boundary
+Each system is governed separately. Consolidation combines conclusions under a versioned policy ([details](CONSOLIDATED-PREDICTION-POLICY.md)) and is deterministic. It never mixes rules or creates a probability.
+
 ## Reproducibility
 Persist input/settings snapshots, engine versions, result hash and knowledge release. Historical reports remain tied to original snapshots.
 

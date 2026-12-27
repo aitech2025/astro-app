@@ -17,13 +17,13 @@ This catalogue decomposes the engine into capabilities, priorities, dependencies
 
 | Workstream | P0 | P1 | P2 |
 |---|---|---|---|
-| Input/context | Birth validation, timezone/DST, location, precision | Uncertainty refinement, place provenance | Rectification research only if approved |
-| Calculation | Ephemeris adapter, positions, Lagna, signs, houses, nakṣatra/pāda | D9/D10, Vimśottarī refinements, transits | Additional vargas/daśās |
+| Input/context | Birth validation, timezone/DST, location, precision, confirmed question time and place | Uncertainty refinement, place provenance | Rectification research only if approved |
+| Calculation | Ephemeris adapter, positions, Lagna, signs, houses, nakṣatra/pāda, Vimśottarī, D9, KP 249 subdivisions, question chart | D10, transits | Additional vargas/daśās |
 | Chart facts | Typed model, availability, provenance | Fact catalog expansion | Advanced fact graph |
 | Knowledge | Source registry, rule schema, validation, approval, release | Review UI, conflict management, terminology tools | Assisted extraction/search |
-| Evaluation | Evaluator contract, one evaluator, evidence | More topics, KP evaluator | Praśna, corroboration policy |
+| Evaluation | Evaluator contract, Parāśari, KP and Praśna evaluators, consolidation, evidence | More topics | KP horary |
 | Prediction | Result schema, composer, periods, abstention | Timeline and multi-period predictions | Advanced personalization |
-| AI | Grounded explanation, citation validation, locale contract | Ask Astro follow-up context, multilingual quality | Voice |
+| AI | Grounded explanation, citation validation, locale contract, question classification | Ask Astro follow-up context, multilingual quality | Voice |
 | Governance/ops | Version pinning, audit, golden tests, metrics | Replay, release comparison | Rule analytics/experimentation |
 
 ## 3. Detailed feature backlog
@@ -40,6 +40,8 @@ This catalogue decomposes the engine into capabilities, priorities, dependencies
 | IN-06 | Calculation profile selection | P0 | Resolve explicit versioned settings | Exact profile snapshot recorded |
 | IN-07 | Input revision history | P1 | Corrected details create new profile/calculation versions | Prior calculations unchanged |
 | IN-08 | Uncertainty propagation | P1 | Represent time uncertainty and affected fact availability | Affected outputs flagged |
+| IN-10 | Question context | P0 | Question, topic, confirmed time, timezone and place for Praśna | Server time and account location are never substituted |
+| IN-11 | Adult-only profiles | P0 | Decline accounts and birth profiles for people under 18 at launch | Under-18 birth dates rejected without being stored |
 | IN-09 | Rectification workflow | Later | Potential future birth-time rectification research | Excluded from initial consumer promise |
 
 ### B. Astronomical calculation engine
@@ -56,12 +58,13 @@ This catalogue decomposes the engine into capabilities, priorities, dependencies
 | CAL-08 | Nakṣatra and pāda | P0 | Derive from longitude | Exact boundary tests pass |
 | CAL-09 | Node mode | P0 | True/mean node selection | Mode persisted and tested |
 | CAL-10 | Vimśottarī daśā | P0 | Balance, sequence and period dates | Golden vectors and boundary tests pass |
-| CAL-11 | Divisional chart D9 | P1 | Navāṃśa calculation | Independently verified examples pass |
+| CAL-11 | Divisional chart D9 | P0 | Navāṃśa calculation; needed by the cleared Parāśari career source | Independently verified examples pass |
 | CAL-12 | Divisional chart D10 | P1 | Daśāṃśa calculation | Independently verified examples pass |
 | CAL-13 | Transit engine | P1 | Current/future transit facts | Timezone and period boundaries explicit |
 | CAL-14 | Additional vargas | P2 | Expand divisional chart coverage | Each has separate algorithm tests |
 | CAL-15 | Additional daśā systems | P2 | Add methods after method-specific review | Each system independently versioned/tested |
-| CAL-16 | KP 249 subdivisions | P1 | Algorithmic star/sub-lord/sub-sub-lord boundaries using applicable Vimśottarī proportions | Exact arc-boundary tests; no hand-rounded table as authority |
+| CAL-16 | KP cusps and 249 subdivisions | P0 | KP cusps, and algorithmic star/sub-lord/sub-sub-lord boundaries using applicable Vimśottarī proportions | Exact arc-boundary tests; no hand-rounded table as authority |
+| CAL-17 | Question chart | P0 | Chart for the confirmed question time and place under the Praśna profile | Independently verified examples pass |
 
 ### C. Chart facts and provenance
 
@@ -105,13 +108,13 @@ This catalogue decomposes the engine into capabilities, priorities, dependencies
 | EV-05 | Exception handling | P0 | Evaluate rule exceptions and applicability | Exception reason persisted |
 | EV-06 | Conflict representation | P0 | Preserve contradictory indicators | Conflicts not silently discarded |
 | EV-07 | Abstention | P0 | No conclusion when evidence insufficient | Reason and missing requirements returned |
-| EV-08 | First system evaluator | P0 | One selected method and bounded topic pack | Approved rule fixtures pass |
-| EV-09 | Parāśari evaluator | P1 | Independent Parāśari semantics and rules | No KP/Praśna rule leakage |
-| EV-10 | KP evaluator | P1 | Independent KP semantics and KP-specific facts | KP golden cases pass |
-| EV-11 | Praśna evaluator | P2 | Question-time chart and method-specific rules | Requires confirmed timestamp/location |
-| EV-12 | Cross-system comparison | Later | Separately labelled corroborating analyses | Requires explicit product policy |
+| EV-08 | Launch topic pack | P0 | One bounded topic supported by all three systems | Approved rule fixtures pass for each system |
+| EV-09 | Parāśari evaluator | P0 | Independent Parāśari semantics and rules; built first | No KP/Praśna rule leakage |
+| EV-10 | KP evaluator | P0 | Independent KP semantics and KP-specific facts; built second | KP golden cases pass |
+| EV-11 | Praśna evaluator | P0 | Question-time chart and method-specific rules; built third | Requires confirmed timestamp/location |
+| EV-12 | Consolidated prediction | P0 | Combine the three conclusions using the [consolidated prediction policy](CONSOLIDATED-PREDICTION-POLICY.md) | All 64 conclusion combinations return the expected label and outcome |
 
-EV-08 is the first implementation slot. Which tradition is first remains an open product/domain decision. EV-09/10 indicate expansion capabilities, not a forced order.
+All three evaluators are needed for the public launch. They are built and approved one at a time, in the order shown.
 
 ### F. Prediction composition and timing
 
@@ -140,7 +143,7 @@ EV-08 is the first implementation slot. Which tradition is first remains an open
 | AI-06 | Abstention response | P0 | Explain insufficient evidence | No fabricated conclusion |
 | AI-07 | Locale control | P0 | Generate in selected language | Meaning/evidence preserved |
 | AI-08 | Prompt/model versioning | P0 | Persist provider, model, prompt and settings | Explanation traceable |
-| AI-09 | Question classification | P1 | Route to supported topic/workflow | Ambiguous/unsupported questions ask or abstain |
+| AI-09 | Question classification | P0 | Route to supported topic/workflow | Ambiguous/unsupported questions ask or abstain |
 | AI-10 | Conversational context | P1 | Carry relevant prior context with consent | Context cannot override evidence |
 | AI-11 | Explanation regeneration | P1 | Regenerate language without re-evaluating chart | Prediction/evidence references unchanged |
 | AI-12 | Voice explanation | P2 | Spoken output for supported languages | Separate accessibility/safety review |
@@ -166,13 +169,17 @@ EV-08 is the first implementation slot. Which tradition is first remains an open
 
 | Epic | Features | Dependency | Exit gate |
 |---|---|---|---|
-| E0 — Audit and contracts | Existing code audit, IN-01..06, CAL-01..02, FACT-01 | None | Contracts and provider decision documented |
-| E1 — Core chart | CAL-03..10, FACT-02..05 | E0 | Golden chart tests pass |
+| E0 — Audit and contracts | Existing code audit, IN-01..06, IN-10..11, CAL-01..02, FACT-01, OPS-04, OPS-07 | None | Contracts, test harness and provider decision documented |
+| E1 — Core chart | CAL-03..11, FACT-02..05, OPS-01, OPS-03 | E0 | Golden chart tests pass, including D9 |
 | E2 — Knowledge foundation | KB-01..09, KB-14 | Source quality audit | Validated immutable release published |
-| E3 — First evaluator | EV-01..08, PRED-01..06 | E1 + E2 | Evidence-backed topic evaluation passes |
-| E4 — Consumer explanation | AI-01..08, OPS-01..07 | E3 | End-to-end grounded explanation |
-| E5 — First expansion | CAL-11..13, EV-09..10, PRED-08..09, AI-09..11 | E4 | Additional topic/method passes validation |
-| E6 — Advanced methods | CAL-14..16, EV-11, PRED-10 | E5 | Advanced capabilities independently approved |
+| E3 — Parāśari evaluator | EV-01..09, PRED-01..07 | E1 + E2 | Evidence-backed Parāśari career conclusion passes |
+| E4 — KP evaluator | CAL-16, EV-10 | E3 + cleared KP source | KP career conclusion passes |
+| E5 — Praśna evaluator | CAL-17, EV-11 | E3 + cleared Praśna source | Praśna career conclusion passes |
+| E6 — Consolidated launch | EV-12, AI-01..09, OPS-02, OPS-05..06 | E4 + E5 | End-to-end consolidated prediction with grounded explanation |
+| E7 — First expansion | CAL-12..13, PRED-08..09, AI-10..11, IN-07..08, FACT-06, KB-10..11, OPS-08..12 | E6 | Daily outlook and additional topics pass validation |
+| E8 — Advanced methods | CAL-14..15, PRED-10, AI-12, FACT-07, KB-12..13 | E7 | Advanced capabilities independently approved |
+
+E4 and E5 can run in parallel. Sourcing for both should start during E0, because rights and expert review take longest.
 
 ## 5. First release acceptance checklist
 
@@ -183,7 +190,9 @@ EV-08 is the first implementation slot. Which tradition is first remains an open
 - [ ] Golden calculation vectors approved.
 - [ ] Chart facts typed, versioned and traceable.
 - [ ] Knowledge corpus quality and rights statuses recorded.
-- [ ] First rule pack source-verified, reviewed and tested.
+- [ ] Launch-topic rule packs for Parāśari, KP and Praśna source-verified, reviewed and tested.
+- [ ] Consolidation passes all policy cases and always shows disagreement.
+- [ ] Under-18 accounts and profiles declined.
 - [ ] Production release contains approved rules only.
 - [ ] Evaluator emits applied/skipped/conflicting evidence.
 - [ ] Prediction composer can abstain.
@@ -194,8 +203,8 @@ EV-08 is the first implementation slot. Which tradition is first remains an open
 
 ## 6. Review questions
 
-1. Which astrological system should be the first production evaluator?
-2. Is career the right first vertical slice, or should the first topic be general daily outlook?
+1. Is the draft consolidated prediction policy approved by a reviewer for each system?
+2. Is career the right launch topic?
 3. Which calculation profile should be the initial default, and what should consumers see?
 4. Which ephemeris provider is commercially and technically acceptable?
 5. Which source editions/passages can legally support commercial rule packs?

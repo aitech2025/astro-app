@@ -5,8 +5,8 @@ This is the high-level milestone view. The detailed execution plan, workstreams,
 Planning baseline: two-week iterations. Estimates are sequencing guidance, not delivery commitments. The launch strategy is B2C freemium with a mass-market experience and premium subscription upsell. Hybrid experience: conversational AI plus structured predictions/reports. No astrologer marketplace or consultations in the initial release.
 
 ## Product delivery priorities
-- P0: consumer onboarding, birth profile, trustworthy core calculations, daily/topic predictions, Ask Astro, optional Astrology Details, saved history and basic subscription.
-- P1: life timeline, premium reports, compatibility, richer language coverage and notification preferences.
+- P0: consumer onboarding, birth profile, trustworthy core calculations, one consolidated Parāśari, KP and Praśna prediction on a launch topic, Ask Astro, optional Astrology Details, saved history and basic subscription.
+- P1: daily outlook, life timeline, premium reports, compatibility, richer language coverage and notification preferences.
 - P2: voice interaction, family profiles, personalised timing tools and internationalisation.
 - Deferred: astrologer marketplace, live consultations, professional CRM, team workspaces and social network.
 
@@ -29,7 +29,7 @@ Exit: a new user can complete onboarding and safely create a validated birth pro
 ## Phase 2 — Calculation foundation and first value
 - Ephemeris adapter and licensed production calculation approach.
 - Graha positions, Lagna, rāśi, bhāva/cusps, nakṣatra/pāda.
-- Selected divisional charts, daśā and transit calculations.
+- D9, Vimśottarī, KP cusps and subdivisions, and the Praśna question chart.
 - Consumer-friendly chart summary and accessible chart visualisation.
 - Golden test vectors, result hashes, immutable settings and provenance.
 Exit: deterministic, reproducible core chart; user receives first useful chart insight.
@@ -38,14 +38,15 @@ Exit: deterministic, reproducible core chart; user receives first useful chart i
 - Audit corpus for OCR, duplicates, editions, source and rights.
 - Canonical source/concept/rule records and review lifecycle.
 - Immutable knowledge release pipeline.
-- Separate Parāśari, KP and Praśna evaluator interfaces.
-- Narrow, reviewed rule packs for daily, career, relationship and general life topics.
+- Separate Parāśari, KP and Praśna evaluators, built in that order.
+- One reviewed rule pack per system for the launch topic (proposed: career).
+- Consolidation of the three conclusions under a versioned policy.
 - Result schema with plain-language summary, time window, evidence and uncertainty.
 Exit: every enabled prediction has approved rule provenance, tests and a reproducible result.
 
 ## Phase 4 — Consumer Ask Astro and Astrology Details
-- Question classification and supported-workflow routing.
-- Birth-chart question workflow; separate Praśna workflow only when applicable.
+- Question classification, and confirmation of the question time and place.
+- All three systems run for a supported question, giving one consolidated answer.
 - Structured evidence retrieval and answer generation.
 - Citation validation, abstention, language controls and safety boundaries.
 - Optional Astrology Details panel exposing selected method, chart factors, rule/source references and calculation settings.
@@ -53,7 +54,7 @@ Exit: every enabled prediction has approved rule provenance, tests and a reprodu
 Exit: end-to-end questions return useful, grounded answers; technical details are inspectable; unsupported questions abstain safely.
 
 ## Phase 5 — Retention and premium value
-- Daily/weekly/monthly predictions and personalised home.
+- Transit calculations, then daily/weekly/monthly predictions and personalised home.
 - Life timeline and upcoming periods.
 - Personal life, career and annual reports.
 - Saved predictions and report library.
@@ -93,7 +94,7 @@ Exit: launch checklist signed; support, privacy, billing and data-rights workflo
 4. Calculation contract and chart viewer.
 5. Golden calculation tests and provenance.
 6. Knowledge/source audit and immutable release pipeline.
-7. Independent Parāśari/KP/Praśna evaluator contracts.
+7. Independent Parāśari/KP/Praśna evaluators and consolidation.
 8. Consumer prediction API and structured result model.
 9. Ask Astro orchestration, evidence retrieval and citation validation.
 10. Astrology Details UI.
@@ -105,7 +106,7 @@ Exit: launch checklist signed; support, privacy, billing and data-rights workflo
 Documented requirement/API; unit/integration/E2E tests; authorization/privacy tests; accessibility/localization review; logs/metrics/audit; failure states; calculation/rule provenance; reproducible prediction tests; updated docs/migrations; no secrets or unreviewed copyrighted dumps.
 
 ## Risks
-- Corpus completeness/authority: approved rules only.
+- Corpus completeness/authority: approved rules only. KP and Praśna have no cleared source yet, and launch depends on both.
 - Ephemeris licensing: legal review before production choice.
 - Calculation disputes: explicit versioned settings and visible Astrology Details.
 - Birth-time uncertainty: preserve precision and show limitations.

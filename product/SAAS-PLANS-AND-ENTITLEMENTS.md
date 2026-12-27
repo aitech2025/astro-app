@@ -5,10 +5,10 @@ Status: Proposed consumer pricing hypotheses; validate through interviews and ch
 Subscriptions belong to a personal consumer account. The launch model is freemium with premium subscription upsell and optional one-time report purchases. Do not launch professional workspace plans or consultation marketplace monetisation in the initial release.
 
 ## Proposed consumer plans
-- **Free / Explorer — ₹0:** basic birth profile, daily overview, limited saved history and a small monthly Ask Astro allowance.
+- **Free / Explorer — ₹0:** basic birth profile, one full consolidated prediction at launch, daily overview once released, limited saved history and a small monthly Ask Astro allowance.
 - **Astro Plus — hypothesis ₹149/month:** expanded personalised predictions, weekly/monthly outlooks, more Ask Astro credits and additional saved history.
 - **Astro Premium — hypothesis ₹299/month:** full prediction categories, life timeline, premium reports, compatibility insights and higher AI/report allowances.
-- **Annual Premium — hypothesis ₹1,999/year:** annual option for Premium, subject to price testing.
+- **Annual Premium — hypothesis ₹2,990/year:** 12 months of Premium for the price of 10, subject to price testing. The earlier ₹1,999 was only ₹211 more than 12 months of Plus, which would have undercut Plus.
 - **One-time reports:** optional purchases for specific life, career, annual or compatibility reports.
 
 These prices are initial India-market experiments, not validated willingness-to-pay or competitor price claims. Test annual discount, free limits and AI-credit packaging before committing.
@@ -23,6 +23,7 @@ profiles.max, charts.monthly, predictions.daily, predictions.topic, predictions.
 - Use account-scoped idempotency key.
 - Historical usage is append-only; corrections are compensating events.
 - UI shows usage and reset date; backend is authoritative.
+- Never sell a prediction with a system removed: every plan gets the full three-system consolidation.
 - Do not degrade core calculation correctness to enforce free-tier limits.
 
 ## Lifecycle

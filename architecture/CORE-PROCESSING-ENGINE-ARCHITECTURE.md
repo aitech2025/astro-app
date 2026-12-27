@@ -11,7 +11,7 @@ Provide a deterministic, versioned processing pipeline that transforms validated
 
 The enforced boundary is:
 
-**Input normalization → Astronomy calculation → Chart facts → Rule evaluation → Prediction composition → AI explanation**
+**Input normalization → Astronomy calculation → Chart facts → Rule evaluation per system → Consolidation → Prediction composition → AI explanation**
 
 The LLM is not part of the deterministic calculation path and cannot execute or author production rules.
 
@@ -75,7 +75,10 @@ The LLM is not part of the deterministic calculation path and cannot execute or 
        +---------------+---------------+
                        |
                        v
-              Structured Evaluation
+         Separate System Conclusions
+                       |
+                       v
+             Consolidation (versioned)
                        |
                        v
                Prediction Composer
@@ -210,7 +213,11 @@ Implement:
 - KPEvaluator
 - PrashnaEvaluator
 
-The orchestrator chooses a compatible evaluator based on explicit workflow and capability registry and records the selection reason. It must not silently blend methods or turn multiple outputs into an opaque score.
+The orchestrator runs every evaluator the request supports: all three for a question with a confirmed time and place, and Parāśari and KP when there is no question. Each runs separately, with its own calculation profile, and cannot read another's output.
+
+### 5.5a Consolidation
+
+A pure function takes the evaluation results for one topic and period and returns the agreement label, consolidated outcome and shared time windows defined in the [consolidated prediction policy](../product/CONSOLIDATED-PREDICTION-POLICY.md). It records the policy version, keeps every system result, and never produces a numeric score. If one evaluator fails, the others continue and the failed system is listed as abstained.
 
 ### 5.6 Prediction composer
 
@@ -251,11 +258,11 @@ Pass only the context needed to explain the structured result. Avoid unnecessary
 ### 6.2 Prediction evaluation
 1. Authorize profile/calculation access.
 2. Validate topic, period and locale.
-3. Resolve workflow and compatible evaluator.
+3. Resolve which systems can run and the calculation profile for each.
 4. Pin evaluator version and immutable knowledge release.
 5. Load typed chart facts.
 6. Evaluate rules and collect applied/skipped/conflicting/exception evidence.
-7. Compose structured prediction.
+7. Consolidate the system conclusions, then compose the structured prediction.
 8. Persist interpretation and evidence links.
 9. Optionally enqueue explanation generation.
 10. Validate and store explanation separately.
@@ -265,7 +272,7 @@ Pass only the context needed to explain the structured result. Avoid unnecessary
 - Classify question into supported intent/topic.
 - Determine natal-chart or question-time Praśna workflow.
 - Request missing context rather than silently inferring it.
-- Select one approved workflow.
+- Run every approved system the question supports and consolidate the conclusions.
 - Retrieve structured facts and evaluation evidence.
 - Generate answer from evidence.
 - Validate references and abstain when unsupported.
@@ -319,7 +326,8 @@ Pass only the context needed to explain the structured result. Avoid unnecessary
 - Supporting/cautionary factors.
 - Timing indicators.
 - Uncertainty and limitations.
-- Calculation, evaluator and release references.
+- Per-system conclusion with calculation, evaluator and release references.
+- Agreement label and consolidation policy version.
 - Explanation reference and validation state.
 
 Use versioned Pydantic schemas and JSON Schema for shared contracts.
@@ -468,6 +476,7 @@ Initial targets are hypotheses to benchmark:
 - Golden evaluation fixtures per system.
 - Evidence completeness assertions.
 - Cross-system isolation tests.
+- All 64 consolidation cases, plus order-independence and single-system failure tests.
 - Missing-fact abstention tests.
 - Historical replay and release-pinning tests.
 
@@ -514,7 +523,7 @@ Do not include raw birth-profile values or raw user questions as metric labels.
 | ADR-07 | Async boundary | External AI and long-running jobs in worker |
 | ADR-08 | Database | Extend existing PostgreSQL schema |
 | ADR-09 | Ephemeris | Select after license and benchmark review |
-| ADR-10 | Cross-system fusion | Not enabled by default |
+| ADR-10 | Cross-system consolidation | Enabled: deterministic combination of separate conclusions; no rule mixing or numeric score |
 
 ## 17. Implementation sequence
 
@@ -525,10 +534,12 @@ Do not include raw birth-profile values or raw user questions as metric labels.
 5. Build typed chart-facts contract and immutable persistence.
 6. Establish golden calculation suite.
 7. Build knowledge schemas, validators and immutable release pipeline.
-8. Implement one evaluator and narrow approved rule pack.
+8. Implement the Parāśari evaluator and a narrow approved rule pack.
 9. Implement prediction composer and evidence persistence.
-10. Add AI explanation, citation validation and abstention.
-11. Add KP and Praśna as separate capabilities after their calculations/rules pass review.
+10. Add KP cusps and subdivisions, then the KP evaluator and rule pack.
+11. Add question-time charts, then the Praśna evaluator and rule pack.
+12. Implement consolidation.
+13. Add AI explanation, citation validation and abstention.
 
 ## 18. Related documents
 

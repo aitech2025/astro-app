@@ -19,7 +19,7 @@ Astro launches as a mass-market consumer astrology product with premium subscrip
 
 ## Product experience
 Five primary destinations:
-1. Home — personalised daily outlook and relevant highlights.
+1. Home — latest consolidated prediction and highlights; daily outlook when released.
 2. Predictions — daily/weekly/monthly/yearly and topic-based insights.
 3. Ask Astro — conversational chart-grounded assistant.
 4. Compatibility — relationship insights and matching.
@@ -47,9 +47,10 @@ Life overview, career, relationship and annual reports, with preview, clear pric
 Expose method, chart factors, calculation settings, approved rules and source references for interested users. Keep each system distinct and labelled.
 
 ## Internal system strategy
-Parāśari, KP and Praśna remain independent calculation/evaluation engines. The consumer does not select a practice by default. An internal orchestrator chooses an applicable workflow based on the question and available data, records the decision, and never silently mixes rule sets. If more than one method is used for corroboration, results remain separately labelled. AI narrates structured results; it does not calculate astronomical facts or invent rules.
+Parāśari, KP and Praśna remain independent calculation/evaluation engines. The consumer does not select a practice by default. Astro runs every system the question supports and consolidates their conclusions into one prediction, following the [consolidated prediction policy](CONSOLIDATED-PREDICTION-POLICY.md). Rule sets are never mixed, and each system's result stays visible in Astrology Details. AI narrates structured results; it does not calculate astronomical facts or invent rules.
 
 ## Competitive differentiation
+- One consolidated answer from three systems, showing where they agree and differ.
 - More personalised than a generic zodiac horoscope.
 - Simpler than a technical kundli application.
 - Conversational plus structured: answers and durable reports.
@@ -61,9 +62,10 @@ Parāśari, KP and Praśna remain independent calculation/evaluation engines. Th
 ## Signature features and priorities
 | Feature | Priority | Release intent |
 |---|---|---|
-| Personalised My Day | P0 | First daily retention loop |
+| Consolidated prediction | P0 | Signature feature: three systems, one answer |
+| Personalised My Day | P1 | First daily retention loop, after transits |
 | Ask Astro | P0 | Core conversational differentiator |
-| Prediction topic hubs | P0 | Career, relationships, money, family, education |
+| Prediction topic hubs | P0/P1 | One topic at launch; relationships, money, family, education next |
 | Astrology Details | P0 | Optional transparency on predictions |
 | Saved insights and chat history | P0 | Continuity and retention |
 | Personal life/career report | P1 | Premium conversion |
@@ -75,10 +77,10 @@ Parāśari, KP and Praśna remain independent calculation/evaluation engines. Th
 | Family profiles | P2 | Household expansion |
 
 ## B2C monetisation hypotheses
-- Free / Explorer: ₹0; basic profile, daily overview and limited Ask Astro.
+- Free / Explorer: ₹0; basic profile, one full consolidated prediction at launch, daily overview once released, and limited Ask Astro.
 - Astro Plus: proposed ₹149/month; expanded predictions and more AI credits.
 - Astro Premium: proposed ₹299/month; premium topics, life timeline, reports, compatibility and higher usage.
-- Annual Premium: proposed ₹1,999/year.
+- Annual Premium: proposed ₹2,990/year.
 - One-time report purchases for selected life, career, annual and compatibility reports.
 
 Prices are hypotheses for India-market testing, not validated market averages. Validate through interviews, price experiments, retention and AI unit economics. Keep entitlements configurable.
@@ -97,7 +99,7 @@ Avoid fear-based notifications, deterministic predictions, spam and dark pattern
 - Birth profile with accurate place/timezone and uncertainty support.
 - Verified core chart calculation.
 - Narrow reviewed prediction domains.
-- Personalised daily outlook.
+- Consolidated prediction from Parāśari, KP and Praśna.
 - Ask Astro grounded in evaluator output.
 - Optional Astrology Details.
 - Saved predictions and conversation history.
@@ -110,11 +112,11 @@ Avoid fear-based notifications, deterministic predictions, spam and dark pattern
 2. Onboarding, profile and timezone accuracy.
 3. Deterministic calculation foundation.
 4. Source-governed rule packs and prediction result model.
-5. Daily predictions and home.
-6. Ask Astro and optional technical details.
+5. Parāśari, KP and Praśna evaluators, then consolidation.
+6. Ask Astro, home and optional technical details.
 7. Saved history and premium reports.
 8. Subscription, credits and billing.
-9. Compatibility and life timeline.
+9. Daily outlook, then compatibility and life timeline.
 10. Localization, mobile and growth experiments.
 
 ## Success metrics

@@ -21,7 +21,7 @@ Astro competes for consumer attention and subscription spend currently served by
 | Business model | B2C freemium with premium subscriptions and optional one-time reports |
 | Prediction experience | Hybrid: conversational AI plus structured predictions/reports |
 | Consultations | Excluded; no astrologer marketplace or live consultations |
-| Astrology systems | Parāśari, KP and Praśna remain independent internal capabilities |
+| Astrology systems | Parāśari, KP and Praśna are evaluated independently, then consolidated into one prediction (decided 2026-12-27) |
 | Consumer presentation | Prediction-first; consumers do not need to choose or learn a system |
 | Technical transparency | Optional "Astrology Details" tab/panel on supported results |
 | Initial languages | English, Hindi and Telugu |
@@ -63,17 +63,17 @@ Wants to inspect chart placements, methods and supporting factors, but should no
 
 ### In scope for initial release
 - Consumer identity, onboarding and birth profile.
-- Daily and selected topic-based predictions.
+- Consolidated Parāśari, KP and Praśna prediction on one launch topic.
 - Ask Astro with grounded answers.
 - Optional Astrology Details.
 - Saved predictions and conversation history.
-- One or two paid reports.
+- One paid report.
 - Freemium plans, subscription checkout and usage limits.
 - English-first launch with Hindi/Telugu-ready architecture and reviewed pilot translations.
 - Privacy, consent, export and deletion.
 
 ### Later scope
-- Weekly/monthly/annual horizons and life timeline.
+- Daily outlook (first after launch), then weekly/monthly/annual horizons and life timeline.
 - Compatibility and additional reports.
 - Hindi/Telugu full journeys.
 - Mobile apps and push notifications.
@@ -93,7 +93,8 @@ Wants to inspect chart placements, methods and supporting factors, but should no
 | BR-01 | User can create an account and complete onboarding | P0 | Signup-to-profile flow works on supported devices |
 | BR-02 | User can create a birth profile with exact, approximate or unknown time | P0 | Precision is preserved; no invented default time |
 | BR-03 | User receives a useful first personalised prediction | P0 | First value delivered in onboarding journey |
-| BR-04 | User can view daily and selected topic predictions | P0 | Each enabled result has a time window and evidence record |
+| BR-04 | User receives one consolidated prediction from three systems on the launch topic | P0 | Each system's conclusion, the agreement label, time window and evidence are recorded |
+| BR-16 | User can view a daily outlook and further topics | P1 | Transit calculations and topic rule packs approved |
 | BR-05 | User can ask natural-language questions | P0 | Answer grounded in structured evaluator evidence or safely abstains |
 | BR-06 | User can inspect optional Astrology Details | P0 | Method, evidence and limitations are traceable |
 | BR-07 | User can save and revisit results | P0 | Account-scoped history and deletion controls |
@@ -131,6 +132,7 @@ Targets must be baselined in beta and then set from observed cohorts; avoid trea
 
 ## 10. Non-functional and governance requirements
 
+- Adults only at launch: no accounts or birth profiles for people under 18.
 - Personal/birth data is sensitive personal information: minimise collection, secure it and provide meaningful consent and deletion.
 - Every result is reproducible from input snapshot, calculation settings, engine version and knowledge release.
 - Astrology is presented as traditional belief/interpretive practice, not scientifically established forecasting.
@@ -148,7 +150,7 @@ Targets must be baselined in beta and then set from observed cohorts; avoid trea
 | Weak trust in predictions | Narrow validated scope, provenance, transparent limitations and feedback |
 | AI cost exceeds subscription value | Credits, model routing, caching only non-personal assets and cost dashboards |
 | Birth-time inaccuracies | Capture precision and uncertainty; abstain from unsupported analysis |
-| Copyright/source rights | Metadata-first corpus, rights review and original summaries |
+| Copyright/source rights | Metadata-first corpus, rights review and original summaries. Launch needs cleared sources for all three systems; KP and Praśna have none yet |
 | Privacy concerns | Data minimisation, access controls, export/deletion and security testing |
 | Feature sprawl | Gate roadmap by retention, quality and willingness-to-pay |
 

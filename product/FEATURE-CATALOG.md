@@ -18,14 +18,14 @@ Primary navigation: **Home · Predictions · Ask Astro · Compatibility · Profi
 | F-003 | Birth profile and time precision | Personalise results responsibly | P0 | Foundation |
 | F-004 | Place/timezone resolution | Correct time/location context | P0 | Foundation |
 | F-005 | Personalised first insight | Deliver value immediately | P0 | Activation |
-| F-006 | My Day / daily outlook | Reason to return daily | P0 | Free-to-paid funnel |
-| F-007 | Topic predictions: career, relationships, family, education, money themes, wellbeing themes | Answer common life interests | P0, staged by validated rule packs | Premium categories |
+| F-006 | My Day / daily outlook | Reason to return daily | P1, first after launch | Free-to-paid funnel |
+| F-007 | Topic predictions: career, relationships, family, education, money themes, wellbeing themes | Answer common life interests | P0 for one launch topic; others P1 as rule packs pass | Premium categories |
 | F-008 | Ask Astro chat | Ask personal questions naturally | P0 | AI credits/subscription |
-| F-009 | Follow-up context and conversation history | Maintain continuity | P0 | Retention |
+| F-009 | Conversation history, then follow-up context | Maintain continuity | P0 history; P1 follow-ups | Retention |
 | F-010 | Astrology Details | Optional method/evidence transparency | P0 | Trust |
 | F-011 | Save/share prediction privately | Revisit useful insights | P0 | Retention |
 | F-012 | Basic personal chart summary | Connect profile to personal insights | P0 | Activation |
-| F-013 | One or two premium reports | Deeper structured value | P0 | One-time/subscription |
+| F-013 | One premium report | Deeper structured value | P0 | One-time/subscription |
 | F-014 | Subscription, entitlement and usage centre | Understand and manage premium | P0 | Monetisation |
 | F-015 | Weekly/monthly outlook | Longer planning horizon | P1 | Premium |
 | F-016 | Life timeline | Explore upcoming periods | P1 | Premium |
@@ -41,6 +41,7 @@ Primary navigation: **Home · Predictions · Ask Astro · Compatibility · Profi
 | F-026 | Shareable report links with revocation | Share selected content safely | P1 | Acquisition |
 | F-027 | Referral experiments | Invite family/friends | P2 | Acquisition |
 | F-028 | SEO public content pages | Search discovery | P1 | Acquisition |
+| F-029 | Consolidated prediction | One answer from Parāśari, KP and Praśna, showing where they agree and differ | P0 | Signature feature |
 
 ## 3. P0 feature requirements
 
@@ -52,8 +53,8 @@ Primary navigation: **Home · Predictions · Ask Astro · Compatibility · Profi
 - Confirm the resolved location and time details before calculation.
 - Allow users to edit birth details and understand that changed inputs may change results.
 
-### Home and My Day
-- Personalised greeting and daily overview.
+### Home, and My Day when released
+- Personalised greeting; daily overview when released.
 - Selected life-area summaries.
 - Clear time window and balanced language.
 - Prominent Ask Astro entry point.
@@ -61,15 +62,16 @@ Primary navigation: **Home · Predictions · Ask Astro · Compatibility · Profi
 - Notification prompts only after value is demonstrated and consent is obtained.
 
 ### Topic predictions
-- Start with a narrow set of topics whose rule packs have passed source review, expert review and tests.
+- Start with one launch topic, then add topics whose rule packs have passed source review, expert review and tests.
 - Each prediction contains summary, time window, supporting themes, reflective guidance, limitations and Astrology Details.
 - Do not show a topic as supported until its evidence pack is approved.
 
 ### Ask Astro
 - Natural-language questions and suggested prompts.
 - Answer-first format with optional follow-up.
-- Classify question and select only a supported workflow.
-- Use birth-chart analysis by default where applicable; use Praśna only when required inputs and approved method are available.
+- Classify the question; decline topics without approved rule packs.
+- Confirm the question time and place, then run Parāśari, KP and Praśna and return one consolidated answer.
+- If a system cannot run, still answer from the others and show how many were used.
 - Persist question, workflow, evidence IDs, model/prompt version and answer.
 - Abstain or ask for missing information when evidence is inadequate.
 - Give feedback controls (helpful/not helpful) and report an issue.
@@ -79,7 +81,7 @@ Primary navigation: **Home · Predictions · Ask Astro · Compatibility · Profi
 - Show relevant chart factors and time periods.
 - Show approved rule/source references and calculation settings.
 - Explain terms in plain language.
-- Label multiple method outputs separately; never imply they are a blended certainty score.
+- Show each system's conclusion separately under the consolidated answer; never imply agreement is a certainty score.
 
 ### Reports and commerce
 - Preview report contents and price before purchase.
@@ -123,4 +125,4 @@ Each content pack must define supported input requirements, applicable system/ev
 - Remedy/gemstone marketplace.
 - User-selectable system complexity as a mandatory onboarding step.
 - AI-generated chart calculations or unsupported rules.
-- One opaque score combining Parāśari, KP and Praśna.
+- A numeric or opaque score combining Parāśari, KP and Praśna. The consolidated prediction uses labelled agreement instead.
