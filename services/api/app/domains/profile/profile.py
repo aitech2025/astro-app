@@ -17,7 +17,7 @@ from app.domains.profile.settle import settle
 from app.domains.profile.vargas import VERSION as VARGA_VERSION
 from app.domains.profile.yogas import RELEASE, describe
 
-ENGINE_VERSION = "vedic-profile-0.1.0"
+ENGINE_VERSION = "vedic-profile-0.1.1"
 _PRECISION = 9
 _TESTED_MINUTES = (1, 5, 15)
 _COMPATIBILITY = {"moon_sign": "moon_sign", "moon_sign_lord": "moon_sign_lord", "moon_sign_element": "moon_sign_element",

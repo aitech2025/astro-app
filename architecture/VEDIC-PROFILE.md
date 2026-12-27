@@ -46,14 +46,14 @@ Each saved profile is one row in `vedic_profiles` that the database refuses to c
 | Stationary, sandhi | Slower than a tenth of mean motion; within 1° of a sign edge | Engineering choice |
 | Divisional charts | Parashara's scheme for all sixteen | BPHS 6 |
 | Vimshottari | 365.25-day year | Same as the prediction engine |
-| Shadbala | Six parts, with the Sun's ayana and the Moon's paksha also counted as motion. Drekkana strength goes to male, female, then neuter planets | BPHS 27. Some authors swap the last two |
+| Shadbala | Six parts. The Sun's ayana is doubled, then counted once more as motion, as the Moon's paksha is. Drekkana strength goes to male, female, then neuter planets | BPHS 27. Some authors swap the last two |
 | Aspect strength in Shadbala | A quarter of the net aspect | BPHS also adds all of Jupiter's and Mercury's aspect; left out, as most software does |
 | Ishta and Kashta | Average of exaltation and motion; the rest of 60 | BPHS 28. Sripati uses a square root |
 | Ashtakavarga | Tables from BJ 9 | Same as the prediction engine. BPHS differs in four places, for the Moon and Venus |
 | House strength | The lord's Shadbala and the sign's points, side by side | No combined score is invented |
 | Jaimini | Seven karakas; the seven classical lords for arudhas. Kept in their own section | BPHS 29 and 32 |
 | Ashtottari | With Abhijit; says whether the text recommends it for the chart | BPHS 46.17-22. Programs divide Saturn's period around Abhijit differently, by up to 10 months |
-| Chara Dasha | At most 12 years a sign | BPHS 46. Methods vary widely |
+| Chara Dasha | At most 12 years a sign. Scorpio and Aquarius count to the stronger of their two lords' signs, or take the longer count if equal | BPHS 46. Methods vary widely |
 
 ## Yogas and doshas
 
@@ -71,8 +71,11 @@ Yogas, doshas and lucky attributes appear only when `ASTRO_ALLOW_DRAFT_RULES` is
 | Vimshottari and Ashtottari | PyJHora | Same lord every time. Dates within 4 days, except Ashtottari births under Saturn |
 | Arudhas | PyJHora | Agree, except Scorpio and Aquarius, where it uses two lords |
 | Shadbala | PyJHora | Natural, exaltation, angular-house, year, month and weekday parts agree. Directional and aspect parts agree in most cases. Totals differ, because the programs define the other parts differently |
+| One full chart, item by item | A commercial astrology report | All but 5 of 160 divisional placements, all ashtakavarga points, chalit, karakas and all twelve Chara Dasha periods agree. The 5 come from its planet positions, up to 109 arcseconds from Swiss Ephemeris, and its D7 boundaries. One of them, a Moon in D45, is within an arcsecond of the line |
 
-D2, karakas and Chara Dasha periods were not confirmed independently. Six of these births are in `tests/fixtures/profile_reference.json`. A reviewer should check Shadbala against a worked example in print. Neither program is part of the app.
+That report's Shadbala differs in four choices: 22.5, 15, 7.5, 3.75 and 1.875 points for friendships with 45 for any own sign in the birth chart (ours follow BPHS), Mercury as a benefic beside the Sun, declination without latitude, and 300 rather than 390 as the Sun's minimum. The reviewer should confirm ours.
+
+D2, karakas and Chara Dasha periods were checked on that one chart only. Six of these births are in `tests/fixtures/profile_reference.json`. A reviewer should check Shadbala against a worked example in print. Neither program is part of the app.
 
 ## Not included
 

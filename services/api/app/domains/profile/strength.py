@@ -76,7 +76,7 @@ def _equatorial(m: Moment, longitude: float, latitude: float) -> tuple[float, fl
 
 
 def ayana(m: Moment, planet: str) -> float:
-    """Before the Sun's is doubled."""
+    """Strength from declination, before the Sun's is doubled in the time strength."""
     _, declination = _equatorial(m, m.chart.longitude[planet], m.latitude[planet])
     if planet == "Mercury":
         declination = abs(declination)
@@ -123,7 +123,8 @@ def _kala(m: Moment, planet: str) -> dict[str, float | None]:
             "paksha": paksha(m, planet),
             "tribhaga": 60 if planet == "Jupiter" else None if third is None else 60 * (third == planet),
             "abda": lord("abda", 15), "masa": lord("masa", 30), "vara": lord("vara", 45), "hora": lord("hora", 60),
-            "ayana": ayana(m, planet)}
+            # The Sun's is doubled (translator's note to Parashara 27.15-17), and verse 18 counts it again as motion.
+            "ayana": ayana(m, planet) * (2 if planet == "Sun" else 1)}
 
 
 def _motion_arc(m: Moment, planet: str) -> float:
