@@ -65,7 +65,7 @@ Initial foundation scaffold:
 - Local PostgreSQL container definition.
 - Product, feature and development documentation.
 
-Authentication, birth-profile persistence, chart calculations, knowledge evaluation, AI answers, payments and reports are not yet implemented. Placeholder UI must not be presented as a real personalised prediction.
+The API can check sign-in tokens and save birth profiles, but the web app is not connected to it yet. Chart calculations, knowledge evaluation, AI answers, payments and reports are not yet implemented. Placeholder UI must not be presented as a real personalised prediction.
 
 ## Product and technical source of truth
 
@@ -81,6 +81,9 @@ Authentication, birth-profile persistence, chart calculations, knowledge evaluat
 - Database design: architecture/DATABASE-DESIGN.md
 - API specification: api/API-SPECIFICATION.md
 - UX structure: ux/UX-STRUCTURE.md
+- Resume work here: delivery/HANDOFF.md
+- Task list and progress: delivery/PROGRESS.md
+- Data model review: architecture/DATA-MODEL-REVIEW.md
 - Development plan: delivery/DEVELOPMENT-PLAN.md
 - Implementation roadmap: delivery/IMPLEMENTATION-ROADMAP.md
 

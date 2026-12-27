@@ -1,6 +1,6 @@
 # Astro Data Model Implementation
 
-**Status:** Initial SQLAlchemy schema committed; database migration and application wiring require local verification.
+**Status:** The migration and tests pass on PostgreSQL 16. Repairs are needed before new tables or real user data: see the [data model review](DATA-MODEL-REVIEW.md).
 
 ## Domain boundaries
 
@@ -41,8 +41,7 @@ Use string values at the API boundary and validate against enums in application 
 
 ## Deliberately deferred
 
-- Authentication provider integration and verified-token middleware.
-- Database-backed API endpoints and ownership authorization.
+- Authentication provider setup and web sign-in. Token checks and the first account and birth-profile endpoints are built.
 - PostgreSQL RLS policies, composite workspace foreign keys and retention jobs.
 - Praśna question/revision persistence and its event-time location snapshot.
 - Conversation threads/messages and AI answer feedback.
@@ -66,4 +65,4 @@ The first migration is a bootstrap baseline generated from the initial SQLAlchem
 
 ## Implementation status
 
-The ORM metadata currently includes identity, personal workspace, consent, people/birth profiles, calculation profiles, charts/calculations/facts, knowledge source/rule/release, interpretation/evidence, reports, plans/entitlements/subscriptions/usage, AI runs and audit events. The migration and model import have not yet been run against PostgreSQL in this environment.
+The ORM metadata currently includes identity, personal workspace, consent, people/birth profiles, calculation profiles, charts/calculations/facts, knowledge source/rule/release, interpretation/evidence, reports, plans/entitlements/subscriptions/usage, AI runs and audit events. The migration and tests were run against PostgreSQL 16 on 2026-12-27.

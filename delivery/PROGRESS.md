@@ -1,0 +1,165 @@
+# Astro Development Progress
+
+This is the task list and the only record of what is done. For where work stopped and what to do next, read [HANDOFF.md](HANDOFF.md). For the reasons behind the phases, read [DEVELOPMENT-PLAN.md](DEVELOPMENT-PLAN.md).
+
+**Last updated:** 2026-12-27
+
+## How to use it
+
+- `[ ]` not started · `[~]` in progress · `[x]` done · `[!]` blocked, with the reason
+- One task is one pull request, or less. Split any task that will not fit.
+- Tick a task only when its "Done when" is met and checked. Add the pull request number.
+- Update the overview counts in the same commit.
+- Do not reuse or renumber task IDs. Add new ones at the end of a milestone.
+- **Owner** marks a step only the product owner can take.
+
+## Overview
+
+| Milestone | Result | Needs | Done |
+|---|---|---|---|
+| Foundation | Existing scaffold | None | 6 of 6 |
+| M0 | Decisions and rights | None | 0 of 8 |
+| M1 | Repaired data model | M1.1 first | 0 of 9 |
+| M2 | A person can sign up and save birth details | M1 | 0 of 7 |
+| M3 | A tested birth chart | M1, M0.4 | 0 of 8 |
+| M4 | A published set of approved rules | M1, M0.5, M0.6 | 0 of 6 |
+| M5 | Parāśari conclusion | M3, M4 | 0 of 5 |
+| M6 | KP conclusion | M5, M0.7 | 0 of 4 |
+| M7 | Praśna conclusion | M5, M0.8 | 0 of 4 |
+| M8 | One consolidated answer, explained | M2, M6, M7 | 0 of 7 |
+| M9 | Paid plan and one report | M8 | 0 of 4 |
+| M10 | Closed beta, then launch | M9 | 0 of 6 |
+
+M2, M3 and M4 can run in parallel. So can M6 and M7. The rights and reviewer tasks in M0 take the longest and hold up M4, M6 and M7, so start them first.
+
+## Foundation (already built)
+
+- [x] F.1 Web app shell with placeholder pages
+- [x] F.2 API service with health check
+- [x] F.3 Sign-in token checks; first sign-in creates an account and workspace
+- [x] F.4 Create, list and update birth profiles, with daylight-saving handling
+- [x] F.5 First database schema of 21 tables
+- [x] F.6 CI builds the web app, runs the migration and runs 13 API tests; passing
+
+## M0: Decisions and rights
+
+- [ ] M0.1 **Owner:** review and merge [PR 4](https://github.com/aitech2025/astro-app/pull/4). Done when: merged into `working`.
+- [ ] M0.2 **Owner:** confirm permission to use the KP book, or make the repository private. Done when: the answer is in the decision log.
+- [ ] M0.3 **Owner:** confirm career as the launch topic. Done when: logged. Until then, build on career as the working assumption.
+- [ ] M0.4 Compare ephemeris options on accuracy, dates covered and licence, and recommend one. **Owner** approves any cost. Done when: a decision record is committed.
+- [ ] M0.5 **Owner:** name a reviewer for each system. Done when: three names are logged.
+- [ ] M0.6 Clear a Parāśari source for career and for Vimśottarī timing. Done when: edition, rights and passages are in the source register.
+- [ ] M0.7 Clear a KP source: written permission, or original rules by an expert. Done when: as M0.6.
+- [ ] M0.8 Choose the Praśna tradition and clear a source. Done when: as M0.6.
+
+## M1: Data model repairs
+
+Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.md).
+
+- [ ] M1.1 Rewrite migration `0001` as explicit operations. Done when: schema dumps before and after match, and CI upgrades an empty database and finds no model differences.
+- [ ] M1.2 Add workspace-scoped foreign keys and row-level security with a limited app role. Done when: tests using that role cannot read, write or link another account's records.
+- [ ] M1.3 Add birth profile versions. Done when: an edit creates a version and old calculations keep theirs.
+- [ ] M1.4 Add calculation status, errors and a defined `request_hash`. Done when: three systems can calculate the same birth, retries reuse one run, and failures are stored.
+- [ ] M1.5 Write the deletion policy and build erasure. Done when: a test finds no birth details left after deleting a person or an account. **Owner** gets legal advice on retention.
+- [ ] M1.6 Protect finished calculations, published releases and calculation profiles from changes; remove hidden defaults. Done when: update attempts fail in tests.
+- [ ] M1.7 Add value checks and the needed indexes. Done when: every invalid example in the review is refused.
+- [ ] M1.8 Add questions, revisions, consolidated predictions and members, and extend interpretations and charts. Done when: a stored three-system example, including one abstention, can be read back.
+- [ ] M1.9 Add conversations, messages, feedback and jobs, then update the database and API documents to match. Done when: every documented table is either built or marked planned.
+
+## M2: Sign-up and birth details
+
+- [ ] M2.1 Choose and connect a sign-in provider. **Owner** creates the account. Done when: a person can sign in and out in the web app.
+- [ ] M2.2 Choose a place search provider and connect it. Done when: a place returns coordinates and timezone, with a clear failure state.
+- [ ] M2.3 Build onboarding: language, notice and consent. Done when: consent is stored with its notice version and can be withdrawn.
+- [ ] M2.4 Build the birth details screen, with adults-only and future-date checks and whose profile it is. Done when: exact, approximate, unknown, ambiguous and under-18 cases are tested.
+- [ ] M2.5 Confirm the resolved place and time before saving. Done when: the person sees and accepts both.
+- [ ] M2.6 Build privacy settings with export and deletion. Done when: both work from the web app.
+- [ ] M2.7 Add end-to-end tests for this journey. Done when: they run in CI.
+
+## M3: Birth chart
+
+- [ ] M3.1 Define the calculation request, result and settings contracts. Done when: schemas and contract tests are merged.
+- [ ] M3.2 Collect reference charts from independent sources, with tolerances. Done when: a reviewer accepts them. Do this before M3.3.
+- [ ] M3.3 Build the ephemeris adapter and planet positions. Done when: reference charts pass.
+- [ ] M3.4 Add ascendant, signs, houses, nakṣatra and pāda. Done when: reference and boundary tests pass, and unknown time gives no ascendant.
+- [ ] M3.5 Store chart facts with availability and provenance. Done when: conflicting facts are refused and equal inputs give equal hashes.
+- [ ] M3.6 Add D9. Done when: reference charts pass.
+- [ ] M3.7 Add Vimśottarī periods. Done when: reference dates and boundaries pass.
+- [ ] M3.8 Add the calculation API and a simple chart page. Done when: a saved profile shows its real chart.
+
+## M4: Approved rules
+
+- [ ] M4.1 Define one typed rule format with allowed operators. Done when: the file schema and table are tested against each other.
+- [ ] M4.2 Make source and rule files pass validation, and check it in CI. Done when: an invalid file fails CI.
+- [ ] M4.3 Add release membership, source passages and strict evidence links. Done when: draft, wrong-system and out-of-release rules are refused.
+- [ ] M4.4 Build the review steps from draft to published. Done when: skipped steps are refused and approvals are recorded.
+- [ ] M4.5 Build releases that cannot change. Done when: a checksum confirms contents and edits fail.
+- [ ] M4.6 Write and approve the Parāśari career rules. Done when: the named reviewer approves rules, positive and negative examples, and how they become a conclusion.
+
+## M5: Parāśari
+
+- [ ] M5.1 Define the evaluator contract. Done when: contract tests pass.
+- [ ] M5.2 Build the condition checker. Done when: unknown operators and facts are refused.
+- [ ] M5.3 Build the Parāśari evaluator with evidence, exceptions and abstention. Done when: approved examples pass.
+- [ ] M5.4 Build the prediction result. Done when: every factor links to evidence and the same input gives the same result.
+- [ ] M5.5 Add an internal view of one Parāśari prediction. Done when: a reviewer can trace it to its sources.
+
+## M6: KP
+
+- [ ] M6.1 Add cusps and the 249 subdivisions. Done when: exact boundary tests pass.
+- [ ] M6.2 Add KP reference charts and significators. Done when: the reviewer accepts them.
+- [ ] M6.3 Write and approve the KP career rules. Done when: as M4.6, for KP.
+- [ ] M6.4 Build the KP evaluator. Done when: approved examples pass, and it abstains without a birth time.
+
+## M7: Praśna
+
+- [ ] M7.1 Build question capture with confirmed time and place. Done when: edits create revisions and server time is never assumed.
+- [ ] M7.2 Add question charts. Done when: reviewed reference charts pass.
+- [ ] M7.3 Write and approve the Praśna career rules. Done when: as M4.6, for Praśna.
+- [ ] M7.4 Build the Praśna evaluator. Done when: approved examples pass, and it works without birth details.
+
+## M8: One consolidated answer
+
+- [ ] M8.1 Build consolidation. Done when: all 64 cases pass, and order or one failure does not change the others. The policy needs reviewer approval first.
+- [ ] M8.2 Add the AI explanation with citation checks. Done when: invented citations, hidden disagreement and probabilities are refused, and an outage still shows the prediction.
+- [ ] M8.3 Add question classification and declining. Done when: unsupported and high-stakes questions are declined in tests.
+- [ ] M8.4 Build Ask Astro. Done when: a career question gives one consolidated answer end to end.
+- [ ] M8.5 Build Astrology Details. Done when: each system's conclusion, settings and sources are shown, including why one abstained.
+- [ ] M8.6 Add history, saving and feedback. Done when: past answers stay unchanged after a new release.
+- [ ] M8.7 Add logs, cost and failure tracking without personal data. Done when: a test finds none in the logs.
+
+## M9: Paid plan and report
+
+- [ ] M9.1 Add prices, purchases, invoices and webhook records. Done when: duplicate webhooks have no effect and two live subscriptions are refused.
+- [ ] M9.2 Connect a payment provider in test mode. **Owner** creates the account. Done when: buy, renew, fail, cancel and refund pass.
+- [ ] M9.3 Build one paid report from a stored prediction. Done when: web and PDF versions match it.
+- [ ] M9.4 Enforce plan limits on the server and show usage. Done when: limits cannot be bypassed through the API.
+
+## M10: Beta and launch
+
+- [ ] M10.1 Set up hosting, secrets, backups and monitoring. Done when: a restore has been rehearsed.
+- [ ] M10.2 Complete a security and privacy review. Done when: no critical finding is open.
+- [ ] M10.3 Complete accessibility and performance checks. Done when: the gates in the development plan pass.
+- [ ] M10.4 Review wording and pilot Hindi and Telugu text with people. Done when: reviewers sign off.
+- [ ] M10.5 Run a closed beta. Done when: agreed blockers are fixed.
+- [ ] M10.6 **Owner:** approve the launch. Done when: the launch checklist is signed.
+
+## After launch
+
+Break these into tasks when M10 is near: transits and daily outlook, more topics, life timeline, compatibility, full Hindi and Telugu, notifications, mobile apps, KP horary.
+
+## How this maps to the other plans
+
+The two older documents number their phases differently. If the order differs, this file is the one to follow.
+
+| Here | [Development plan](DEVELOPMENT-PLAN.md) | [Roadmap](IMPLEMENTATION-ROADMAP.md) | [Engine epics](../product/CORE-PROCESSING-ENGINE-FEATURES.md) |
+|---|---|---|---|
+| M0, M1 | Phase 0 | Phase 0 | E0 |
+| M2 | Phase 1 | Phase 1 | E0 (inputs) |
+| M3 | Phase 2 | Phase 2 | E0, E1 |
+| M4, M5 | Phase 3 | Phase 3 | E2, E3 |
+| M6, M7 | Phases 2 and 3 | Phases 2 and 3 | E4, E5 |
+| M8 | Phases 3 and 4 | Phases 3 and 4 | E6 |
+| M9 | Phase 5 | Phases 5 and 6 | None |
+| M10 | Phase 8 | Phase 8 | None |
+| After launch | Phases 6 and 7 | Phases 5 to 7 | E7, E8 |
