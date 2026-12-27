@@ -6,7 +6,7 @@ This is the project's memory between work sessions. Read it first when resuming.
 
 **Updated:** 2026-12-27
 **State:** A signed-in person can enter birth details, get a draft reading from Parāśari and KP, save it, reopen it and delete it. They can also open a complete Vedic profile with drawn charts ([how](../architecture/VEDIC-PROFILE.md)). The app is hosted as a private test on Vercel with a Supabase database ([hosting](../infra/HOSTING.md)), but nobody can sign in there until the Google client exists.
-**In progress:** A redesign of the whole web app is under way on branch `claude/project-thread-zs7vuh`; it will restyle the Vedic pages too. Tasks marked `[~]` in PROGRESS.md say what each still needs.
+**In progress:** Nothing half-finished. The web app was redesigned (M2.8); how the look works is in [UX-STRUCTURE.md](../ux/UX-STRUCTURE.md#in-the-web-app). Tasks marked `[~]` in PROGRESS.md say what each still needs.
 **Next task:** once the owner supplies the Google client ID and adds its secret in Vercel, set the ID, redeploy and test saving a reading there (M2.1). Until then, M1.2 (keep accounts apart in the database itself), which is needed before real users.
 **Hosted database:** has migration `0004` and the access rules for it ([steps](../infra/HOSTING.md)).
 **Try it:** see "Run the web app" in the root README, and "Prediction engine" and "Vedic profile" in `services/api/README.md`.
