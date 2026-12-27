@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { Problem } from "@/components/notices";
+import { Note, PageTitle } from "@/components/ui";
+import { ViewNav } from "@/components/vedic/view-nav";
 import { read } from "@/lib/api";
 import type { BirthProfile } from "@/lib/types";
 import type { Transits, VedicProfile, YearChart } from "@/lib/vedic";
@@ -42,23 +44,15 @@ export default async function VedicProfilePage({ params, searchParams }: { param
   }
   return (
     <AppShell>
-      <article className="max-w-5xl">
-        <Link href="/profile" className="text-sm text-slate-600 underline">Birth profiles</Link>
-        <h1 className="mt-3 break-words text-3xl font-semibold">Vedic profile{name && ` for ${name}`}</h1>
-        <p className="mt-2 text-sm leading-6 text-slate-600">Born {birthText(birth)}.</p>
-        {!result.saturn_periods && (
-          <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">This is an older version. Open the profile again from <Link className="underline" href="/profile">Birth profiles</Link> to see everything Astro now calculates.</p>
-        )}
-        {result.reliability.warnings.map((w) => <p key={w.code} className="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">{w.text}</p>)}
-        <nav aria-label="Vedic profile" className="mt-6 flex flex-wrap gap-2">
-          {VIEWS.map(([key, label]) => (
-            <Link key={key} href={`/vedic/${id}?view=${key}`} aria-current={view === key ? "page" : undefined}
-              className={`rounded-full border px-4 py-2 text-sm font-medium ${view === key ? "border-midnight bg-midnight text-white" : "border-slate-300 bg-white text-slate-700"}`}>{label}</Link>
-          ))}
-        </nav>
-        {body}
-        <p className="mt-6 text-xs leading-5 text-slate-500">Positions are calculated. What they are said to mean is traditional belief, not proven fact.</p>
-      </article>
+      <Link href="/profile" className="link inline-block py-2">Birth profiles</Link>
+      <PageTitle title={`Vedic profile${name ? ` for ${name}` : ""}`}>Born {birthText(birth)}.</PageTitle>
+      {!result.saturn_periods && (
+        <Note className="mb-4">This is an older version. Open the profile again from <Link className="link" href="/profile">Birth profiles</Link> to see everything Astro now calculates.</Note>
+      )}
+      {result.reliability.warnings.map((w) => <Note key={w.code} className="mb-4">{w.text}</Note>)}
+      <ViewNav base={`/vedic/${id}`} views={VIEWS} current={view} />
+      <div key={view} className="enter pt-6 [&>:first-child]:mt-0">{body}</div>
+      <p className="mt-6 text-ink-soft">Positions are calculated. What they are said to mean is traditional belief, not proven fact.</p>
     </AppShell>
   );
 }

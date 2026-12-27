@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Fact, More, Pairs, Section, Table } from "@/components/vedic/blocks";
 import { DashaTree } from "@/components/vedic/dasha-tree";
 import { KundliCharts } from "@/components/vedic/kundli";
+import { Now } from "@/components/vedic/now";
 import { YearCharts } from "@/components/vedic/year-chart";
 import { SIGNS, type Kundli as Drawing } from "@/lib/kundli";
 import type { Dasha, ListedPeriod, Transits, VedicPlanet, VedicProfile, VedicResult, YearChart } from "@/lib/vedic";
@@ -20,8 +21,8 @@ function show(value: unknown, empty = "–"): string {
 }
 const plain = (key: string) => { const text = key.replaceAll("_", " "); return text[0].toUpperCase() + text.slice(1); };
 const today = () => new Date().toISOString().slice(0, 10);
-const Note = ({ children }: { children: ReactNode }) => <p className="text-sm leading-6 text-slate-600">{children}</p>;
-const Heading = ({ children }: { children: ReactNode }) => <h3 className="mt-6 text-sm font-semibold">{children}</h3>;
+const Note = ({ children }: { children: ReactNode }) => <p className="max-w-3xl text-ink-soft">{children}</p>;
+const Heading = ({ children }: { children: ReactNode }) => <h3 className="heading mt-8 text-lg">{children}</h3>;
 const degrees = (p: { degree: number | null; minute: number | null; second: number | null }) =>
   p.degree === null ? "–" : `${p.degree}° ${String(p.minute).padStart(2, "0")}′ ${String(p.second).padStart(2, "0")}″`;
 const star = (p: { nakshatra: string | null; nakshatra_pada: number | null }) => p.nakshatra ? `${p.nakshatra} ${p.nakshatra_pada ?? ""}`.trim() : "–";
@@ -56,14 +57,14 @@ export function Identity({ profile: { result: r, current_periods } }: Props) {
   const sign = (key: string) => i[`${key}_sign`] ? `${i[`${key}_sign`]} (${i[`${key}_sign_sanskrit`]})` : id(`${key}_sign`);
   return (
     <>
-      <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Fact term="Moon sign (Janma Rashi)">{sign("moon")}</Fact>
         <Fact term="Rising sign (Lagna)">{sign("ascendant")}</Fact>
         <Fact term="Birth star (Janma Nakshatra)">{id("nakshatra")}{i.nakshatra && i.nakshatra_pada ? `, quarter ${i.nakshatra_pada}` : ""}</Fact>
         <Fact term="Sun sign (Surya Rashi)">{sign("sun")}</Fact>
       </dl>
       {current_periods.length > 0 && (
-        <Section title="Running now"><Table label="Periods running now" head={["Level", "Planet", "Dates"]} rows={current_periods.map((c) => [c.level, c.planet, spanText(c)])} /></Section>
+        <Section title="Running now"><RunningNow periods={current_periods} /></Section>
       )}
       <Section title="Birth chart"><KundliCharts large charts={[lagna(r), varga(r, "D9", "Navamsa")]} /></Section>
       <Section title="Signs and star">
@@ -84,6 +85,23 @@ export function Identity({ profile: { result: r, current_periods } }: Props) {
           ["Season", m.ritu ? `${m.ritu_english} (${m.ritu})` : UNSETTLED], ["Ayana", day("ayana")]]} />
       </Section>
     </>
+  );
+}
+
+/** The nested periods, longest first. The bar shows how much of each has passed by today. */
+function RunningNow({ periods }: { periods: VedicProfile["current_periods"] }) {
+  const now = Date.now();
+  return (
+    <ul>{periods.map((c) => {
+      const from = Date.parse(c.start ?? ""), to = Date.parse(c.end ?? "");
+      return (
+        <li key={c.level} className="grid gap-x-6 border-t border-line py-3 sm:grid-cols-[1fr_1fr_1.4fr] sm:items-center">
+          <span className="text-ink-soft">{c.level}</span><span className="heading text-lg">{c.planet}</span>
+          <span className="tabular-nums">{spanText(c)}
+            {to > from && <span aria-hidden className="mt-1.5 block h-2 overflow-hidden rounded-full bg-canvas"><span className="grow-x block h-full rounded-full bg-gold" style={{ width: `${Math.min(100, Math.max(0, (now - from) / (to - from) * 100)).toFixed(1)}%` }} /></span>}</span>
+        </li>
+      );
+    })}</ul>
   );
 }
 
@@ -121,17 +139,16 @@ function PeriodList({ dasha, name }: { dasha: Dasha; name: (p: ListedPeriod) => 
   const now = today();
   return (
     <ul>{dasha.periods.map((p) => {
-      const line = <span className="inline-flex w-[calc(100%-1.5rem)] flex-wrap justify-between gap-x-4 align-top"><span className="font-medium">{name(p)}{p.start <= now && now < p.end && <Now />}</span><span className="text-slate-600">{spanText(p)}</span></span>;
+      const line = <span className="inline-flex w-[calc(100%-1.5rem)] flex-wrap justify-between gap-x-4 align-top"><span className="font-semibold">{name(p)}{p.start <= now && now < p.end && <Now />}</span><span className="text-ink-soft">{spanText(p)}</span></span>;
       return (
-        <li key={p.start} className="border-t py-2.5 text-sm">
-          {p.sub_periods ? <details><summary className="cursor-pointer">{line}</summary><ul className="mt-2 border-l-2 border-gold/50 pl-3">{p.sub_periods.map((s) => (
-            <li key={s.start} className="flex flex-wrap justify-between gap-x-4 py-1"><span>{name(s)}{s.start <= now && now < s.end && <Now />}</span><span className="text-slate-600">{spanText(s)}</span></li>))}</ul></details> : line}
+        <li key={p.start} className="border-t border-line py-2.5">
+          {p.sub_periods ? <details className="group"><summary className="cursor-pointer">{line}</summary><ul className="mt-2 border-l-2 border-gold pl-3">{p.sub_periods.map((s) => (
+            <li key={s.start} className="flex flex-wrap justify-between gap-x-4 py-1"><span>{name(s)}{s.start <= now && now < s.end && <Now />}</span><span className="text-ink-soft">{spanText(s)}</span></li>))}</ul></details> : line}
         </li>
       );
     })}</ul>
   );
 }
-const Now = () => <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-950">Now</span>;
 
 export function Dashas({ profile: { id, result: r } }: Props) {
   const v = r.dashas.vimshottari, s = r.saturn_periods, now = today();
@@ -153,7 +170,7 @@ export function Dashas({ profile: { id, result: r } }: Props) {
           {s.periods ? <>
             <Table label="Sade Sati and Small Panoti" head={["Period", "Dates", "Saturn in"]} rows={s.periods.map((p) => [
               <span key="k">{p.kind}{p.phase && `, ${p.phase.toLowerCase()}`}{p.start <= now && (!p.end || now < p.end) && <Now />}</span>, p.end ? spanText(p) : `from ${dateText(p.start)}`, p.saturn_sign])} />
-            <p className="mt-3 text-xs text-slate-500">Listed up to {dateText(s.until)}, the last date the planet data covers.</p>
+            <p className="mt-4 text-ink-soft">Listed up to {dateText(s.until)}, the last date the planet data covers.</p>
           </> : <div className="mt-3"><Note>The birth time decides the Moon sign on this day, so these cannot be listed.</Note></div>}
         </Section>
       )}
@@ -206,18 +223,18 @@ export function Planets({ profile: { result: r } }: Props) {
         {!found ? <Note>These appear once an astrologer has approved the rules.</Note> : <>
           <Note>Draft rules, not yet approved by an astrologer. Each is a pattern in the chart, not a prediction.</Note>
           <ul className="mt-3">{found.map((y) => (
-            <li key={y.id} className="border-t py-3 text-sm leading-6">
-              <p className="flex flex-wrap justify-between gap-x-4"><span className="font-medium">{y.name}</span><span className="text-slate-600">{YOGA[y.status]}</span></p>
-              <p className="text-slate-600">{y.rule}{!!y.exceptions_met?.length && ` Exception that applies: ${y.exceptions_met.join("; ")}.`}</p>
-              <p className="text-xs text-slate-500">{y.source}</p>
+            <li key={y.id} className="border-t border-line py-3.5">
+              <p className="flex flex-wrap justify-between gap-x-4"><span className="font-semibold">{y.name}</span><span className="text-ink-soft">{YOGA[y.status]}</span></p>
+              <p className="text-ink-soft">{y.rule}{!!y.exceptions_met?.length && ` Exception that applies: ${y.exceptions_met.join("; ").replace(/\.$/, "")}.`}</p>
+              <p className="text-base text-ink-soft">{y.source}</p>
             </li>))}</ul>
-          <p className="mt-3 text-xs leading-5 text-slate-500">Checked and not present: {r.yogas.findings!.filter((y) => y.status === "absent").map((y) => y.name).join(", ") || "none"}.</p>
+          <p className="mt-4 text-ink-soft">Checked and not present: {r.yogas.findings!.filter((y) => y.status === "absent").map((y) => y.name).join(", ") || "none"}.</p>
         </>}
       </Section>
       <Section title="Planet strength (Shadbala)">
         <Table label="Shadbala" head={["Planet", "Total (rupas)", "Needed", "Position", "Direction", "Time", "Motion", "Natural", "Aspects"]} rows={r.shadbala.map((s) => [
           s.planet, show(s.rupas), show(s.required_rupas), show(s.sthana), show(s.dig), show(s.kala), show(s.cheshta), show(s.naisargika), show(s.drik)])} />
-        <p className="mt-3 text-xs text-slate-500">The parts are in sixtieths of a rupa.</p>
+        <p className="mt-4 text-ink-soft">The parts are in sixtieths of a rupa.</p>
         <More title="Other measures and states"><Table label="Other measures" head={["Planet", "Ishta", "Kashta", "Vimshopaka (of 20)", "State by degree", "By sign", "By third", "By condition"]} rows={r.other_strengths.map((o) => [
           o.planet, show(o.ishta_phala), show(o.kashta_phala), show(o.vimshopaka.shodashavarga), show(o.avasthas.by_degree), show(o.avasthas.by_sign), show(o.avasthas.by_third), show(o.avasthas.by_condition)])} /></More>
       </Section>
@@ -315,7 +332,7 @@ export function Calculation({ profile: { result: r, created_at } }: Props) {
           ["Date", dateText(b.date)], ["Time", b.time?.slice(0, 8) ?? "Not known"], ["Birth time is", plain(r.reliability.birth_time)], ["Universal time", b.utc ? b.utc.slice(0, 19).replace("T", " ") : "–"],
           ["Place", b.place.label], ["Latitude and longitude", `${b.latitude.toFixed(4)}, ${b.longitude.toFixed(4)}`], ["Timezone", b.timezone], ["Daylight saving", show(b.daylight_saving)],
           ["Place found in our list", show(b.place.verified)], ["Timezone matches the place", show(b.place.timezone_verified)]]} />
-        {moved && <p className="mt-4 text-sm leading-6 text-slate-600">If the birth time were wrong by five minutes, this would change: {moved.map((m) => m.replace("divisional_charts.", "").replaceAll(".", " ").replaceAll("_", " ")).join(", ") || "none of the main facts"}.</p>}
+        {moved && <p className="mt-5 max-w-3xl text-ink-soft">If the birth time were wrong by five minutes, this would change: {moved.map((m) => m.replace("divisional_charts.", "").replaceAll(".", " ").replaceAll("_", " ")).join(", ") || "none of the main facts"}.</p>}
       </Section>
       <Section title="Method">
         <Pairs rows={[...Object.entries(r.settings).map(([k, v]): [string, ReactNode] => [plain(k), show(v)]),

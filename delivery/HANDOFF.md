@@ -6,9 +6,9 @@ This is the project's memory between work sessions. Read it first when resuming.
 
 **Updated:** 2026-12-27
 **State:** A signed-in person can enter birth details, get a draft reading from Parāśari and KP, save it, reopen it and delete it. They can also open a complete Vedic profile with drawn charts ([how](../architecture/VEDIC-PROFILE.md)). The app is hosted as a private test on Vercel with a Supabase database ([hosting](../infra/HOSTING.md)). Google sign-in works there, and the owner has saved a first reading.
-**In progress:** A redesign of the whole web app is under way on branch `claude/project-thread-zs7vuh`; it will restyle the Vedic pages too. Tasks marked `[~]` in PROGRESS.md say what each still needs.
+**In progress:** Nothing half-finished. The web app was redesigned (M2.8); how the look works is in [UX-STRUCTURE.md](../ux/UX-STRUCTURE.md#in-the-web-app). Tasks marked `[~]` in PROGRESS.md say what each still needs.
 **Next task:** M1.2 (keep accounts apart in the database itself), which is needed before real users. M2.1 only needs signing out checked on the test site.
-**Hosted test:** last updated to `02c07ab` (PR 12), with the database at migration `0004`. It does not update by itself: after a merge, follow [the steps](../infra/HOSTING.md).
+**Hosted test:** last updated to `cdd03f9` (PR 13), with the database at migration `0004`. It does not update by itself: after a merge, follow [the steps](../infra/HOSTING.md).
 **Try it:** see "Run the web app" in the root README, and "Prediction engine" and "Vedic profile" in `services/api/README.md`.
 
 **Waiting on the owner**
@@ -71,7 +71,7 @@ Add new rows at the bottom. To change a decision, add a row that replaces it.
 - PyJHora is a useful comparison but not an answer key: it does not wrap angles past 180° in two strengths and differs on hora lords. Keep it out of the app; its licence is AGPL.
 - Comparing one chart with a commercial report found two mistakes that PyJHora had not: the Sun's ayana strength was not doubled, and equal lords of Scorpio or Aquarius were settled by degree instead of the longer count.
 - Python 3.12 changed how `sum` rounds. The profile rounds before hashing so versions agree.
-- A long page without a `loading.tsx` sometimes failed to hydrate, because React started before all its HTML had arrived. Add one to long pages.
+- Do not add a `loading.tsx` (Next 15.5). With one, moving between the Vedic profile's views did nothing about 4 times in 10 in a production build, although the reply had arrived. Without it, all 18 tries worked. Links show their own waiting mark (`link-pending.tsx`). On a slow connection the longest views sometimes log React error 418 on first load, because React starts before all the HTML has arrived. They then redraw themselves and work.
 - KP often gives a cautious answer because one retrograde planet withholds the promise (vol. 3, PDF p. 317). Ask the reviewer if that is meant so strictly for birth charts.
 
 ## Session log
@@ -80,6 +80,7 @@ One line per session, newest first.
 
 | Date | Done | Result |
 |---|---|---|
+| 2026-12-27 | Redesigned the web app and added motion (M2.8) | Type check and build pass; the journey from home page to reading passed in Chromium with a stand-in sign-in provider |
 | 2026-12-27 | Added Sade Sati, Yogini Dasha, house strength, yearly chart, transits, KP and other tables (engine 0.2.0); built the Vedic profile pages with drawn charts | 259 API tests pass; seven views checked in Chromium at phone and desktop widths for exact, approximate and unknown birth times |
 | 2026-12-27 | Compared a profile with a commercial report; fixed the Sun's Shadbala and a tie in Chara Dasha (engine 0.1.1) | 248 tests pass; every remaining difference in that chart has a known cause |
 | 2026-12-27 | Built the Vedic profile engine, its storage and API | 243 tests pass; 60 invented births compared with Swiss Ephemeris and PyJHora |

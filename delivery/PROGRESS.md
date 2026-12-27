@@ -20,7 +20,7 @@ This is the task list and the only record of what is done. For where work stoppe
 | Foundation | Existing scaffold | None | 6 of 6 |
 | M0 | Decisions and rights | None | 2 of 8 |
 | M1 | Repaired data model | M1.1 first | 1 of 9 |
-| M2 | A person can sign up and save birth details | M1 | 0 of 7 |
+| M2 | A person can sign up and save birth details | M1 | 1 of 8 |
 | M3 | A tested birth chart | M1, M0.4 | 7 of 11 |
 | M4 | A published set of approved rules | M1, M0.5, M0.6 | 0 of 6 |
 | M5 | Parāśari conclusion | M3, M4 | 3 of 5 |
@@ -75,6 +75,7 @@ Findings and evidence: [DATA-MODEL-REVIEW.md](../architecture/DATA-MODEL-REVIEW.
 - [~] M2.5 Confirm the resolved place and time before saving. Done when: the person sees and accepts both. The chosen place and its timezone are shown before saving; the converted time is not.
 - [ ] M2.6 Build privacy settings with export and deletion. Done when: both work from the web app.
 - [ ] M2.7 Add end-to-end tests for this journey. Done when: they run in CI.
+- [x] M2.8 Redesign the web app: shared look, motion, birth dial and sky ring. Done when: every page works on a phone and a computer, by keyboard, and with reduced motion. Tried in Chromium only.
 
 ## M3: Birth chart
 
