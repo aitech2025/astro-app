@@ -40,6 +40,7 @@ class BirthProfileCreate(BaseModel):
     local_birth_time: time | None = None
     time_precision: TimePrecision
     time_uncertainty_minutes: int | None = Field(default=None, ge=0, le=720)
+    dst_fold: int | None = Field(default=None, ge=0, le=1)
     place: BirthPlace
 
     @model_validator(mode="after")
@@ -52,4 +53,6 @@ class BirthProfileCreate(BaseModel):
             raise ValueError("Approximate birth time requires an uncertainty in minutes.")
         if self.time_precision in (TimePrecision.EXACT, TimePrecision.ROUNDED) and self.time_uncertainty_minutes is not None:
             raise ValueError("Uncertainty is only accepted for approximate birth times.")
+        if self.time_precision == TimePrecision.UNKNOWN and self.dst_fold is not None:
+            raise ValueError("DST fold is not applicable when birth time is unknown.")
         return self
